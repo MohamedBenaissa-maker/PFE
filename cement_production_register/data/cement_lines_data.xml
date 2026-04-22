@@ -1,3 +1,218 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data noupdate="1">
+
+        <!-- ══════════════════════════════════════════════════════
+             SEQUENCE
+        ══════════════════════════════════════════════════════ -->
+        <record id="seq_cement_register" model="ir.sequence">
+            <field name="name">Registre de Poste Cimenterie</field>
+            <field name="code">cement.register</field>
+            <field name="prefix">REG/%(year)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             LIGNE 1
+        ══════════════════════════════════════════════════════ -->
+        <record id="ligne_1" model="cement.line">
+            <field name="name">Ligne 1</field>
+            <field name="code">L1</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="zone_cru_l1" model="cement.zone">
+            <field name="name">Zone Cru</field>
+            <field name="code">CRU-L1</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_type">cru</field>
+        </record>
+
+        <record id="zone_cuisson_l1" model="cement.zone">
+            <field name="name">Zone Cuisson</field>
+            <field name="code">CUI-L1</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_type">cuisson</field>
+        </record>
+
+        <record id="zone_ciment_l1" model="cement.zone">
+            <field name="name">Zone Ciment</field>
+            <field name="code">CIM-L1</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_type">ciment</field>
+        </record>
+
+        <!-- Zone Cru L1 — Ball Mills -->
+        <record id="bc1" model="cement.equipment">
+            <field name="name">BC1</field>
+            <field name="code">BC1</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_id" ref="zone_cru_l1"/>
+            <field name="equipment_type">ball_mill_cru</field>
+            <field name="theoretical_capacity">120.0</field>
+        </record>
+
+        <record id="bc2" model="cement.equipment">
+            <field name="name">BC2</field>
+            <field name="code">BC2</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_id" ref="zone_cru_l1"/>
+            <field name="equipment_type">ball_mill_cru</field>
+            <field name="theoretical_capacity">120.0</field>
+        </record>
+
+        <record id="bc3" model="cement.equipment">
+            <field name="name">BC3</field>
+            <field name="code">BC3</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_id" ref="zone_cru_l1"/>
+            <field name="equipment_type">ball_mill_cru</field>
+            <field name="theoretical_capacity">110.0</field>
+        </record>
+
+        <!-- Zone Cuisson L1 — Kiln -->
+        <record id="four_l1" model="cement.equipment">
+            <field name="name">Four Ligne 1</field>
+            <field name="code">FOUR-L1</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_id" ref="zone_cuisson_l1"/>
+            <field name="equipment_type">kiln</field>
+            <field name="theoretical_capacity">3500.0</field>
+        </record>
+
+        <!-- Zone Ciment L1 — Cement Mills -->
+        <record id="bk1_l1" model="cement.equipment">
+            <field name="name">BK1 Ligne 1</field>
+            <field name="code">BK1-L1</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_id" ref="zone_ciment_l1"/>
+            <field name="equipment_type">ball_mill_ciment</field>
+            <field name="theoretical_capacity">80.0</field>
+        </record>
+
+        <record id="bk2_l1" model="cement.equipment">
+            <field name="name">BK2 Ligne 1</field>
+            <field name="code">BK2-L1</field>
+            <field name="line_id" ref="ligne_1"/>
+            <field name="zone_id" ref="zone_ciment_l1"/>
+            <field name="equipment_type">ball_mill_ciment</field>
+            <field name="theoretical_capacity">80.0</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             LIGNE 2
+        ══════════════════════════════════════════════════════ -->
+        <record id="ligne_2" model="cement.line">
+            <field name="name">Ligne 2</field>
+            <field name="code">L2</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="zone_cru_l2" model="cement.zone">
+            <field name="name">Zone Cru</field>
+            <field name="code">CRU-L2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_type">cru</field>
+        </record>
+
+        <record id="zone_cuisson_l2" model="cement.zone">
+            <field name="name">Zone Cuisson</field>
+            <field name="code">CUI-L2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_type">cuisson</field>
+        </record>
+
+        <record id="zone_ciment_l2" model="cement.zone">
+            <field name="name">Zone Ciment</field>
+            <field name="code">CIM-L2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_type">ciment</field>
+        </record>
+
+        <!-- Zone Cru L2 — Vertical Roller Mills -->
+        <record id="vrm1" model="cement.equipment">
+            <field name="name">VRM1</field>
+            <field name="code">VRM1</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_id" ref="zone_cru_l2"/>
+            <field name="equipment_type">vrm</field>
+            <field name="theoretical_capacity">280.0</field>
+        </record>
+
+        <record id="vrm2" model="cement.equipment">
+            <field name="name">VRM2</field>
+            <field name="code">VRM2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_id" ref="zone_cru_l2"/>
+            <field name="equipment_type">vrm</field>
+            <field name="theoretical_capacity">280.0</field>
+        </record>
+
+        <!-- Zone Cuisson L2 — Kiln -->
+        <record id="four_l2" model="cement.equipment">
+            <field name="name">Four Ligne 2</field>
+            <field name="code">FOUR-L2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_id" ref="zone_cuisson_l2"/>
+            <field name="equipment_type">kiln</field>
+            <field name="theoretical_capacity">4500.0</field>
+        </record>
+
+        <!-- Zone Ciment L2 — Cement Mills -->
+        <record id="bk1_l2" model="cement.equipment">
+            <field name="name">BK1 Ligne 2</field>
+            <field name="code">BK1-L2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_id" ref="zone_ciment_l2"/>
+            <field name="equipment_type">ball_mill_ciment</field>
+            <field name="theoretical_capacity">90.0</field>
+        </record>
+
+        <record id="bk2_l2" model="cement.equipment">
+            <field name="name">BK2 Ligne 2</field>
+            <field name="code">BK2-L2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_id" ref="zone_ciment_l2"/>
+            <field name="equipment_type">ball_mill_ciment</field>
+            <field name="theoretical_capacity">90.0</field>
+        </record>
+
+        <record id="bk3_l2" model="cement.equipment">
+            <field name="name">BK3 Ligne 2</field>
+            <field name="code">BK3-L2</field>
+            <field name="line_id" ref="ligne_2"/>
+            <field name="zone_id" ref="zone_ciment_l2"/>
+            <field name="equipment_type">ball_mill_ciment</field>
+            <field name="theoretical_capacity">85.0</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════
+             SHIFT GROUPS A / B / C / D
+        ══════════════════════════════════════════════════════ -->
+        <record id="group_a" model="cement.shift.group">
+            <field name="name">Groupe A</field>
+            <field name="code">A</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="group_b" model="cement.shift.group">
+            <field name="name">Groupe B</field>
+            <field name="code">B</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="group_c" model="cement.shift.group">
+            <field name="name">Groupe C</field>
+            <field name="code">C</field>
+            <field name="color">10</field>
+        </record>
+
+        <record id="group_d" model="cement.shift.group">
+            <field name="name">Groupe D</field>
+            <field name="code">D</field>
+            <field name="color">11</field>
+        </record>
+
+    </data>
 </odoo>

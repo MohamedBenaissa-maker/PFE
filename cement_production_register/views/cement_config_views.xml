@@ -1,3 +1,394 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <!-- =============== CEMENT LINE =============== -->
+        <record id="view_cement_line_tree" model="ir.ui.view">
+            <field name="name">cement.line.tree</field>
+            <field name="model">cement.line</field>
+            <field name="arch" type="xml">
+                <tree string="Lignes de Production">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_line_form" model="ir.ui.view">
+            <field name="name">cement.line.form</field>
+            <field name="model">cement.line</field>
+            <field name="arch" type="xml">
+                <form string="Ligne de Production">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box"/>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Ex: Ligne 1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="active"/>
+                                <field name="color"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Zones">
+                                <field name="zone_ids">
+                                    <tree editable="bottom">
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="zone_type"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Équipements">
+                                <field name="equipment_ids">
+                                    <tree>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="zone_id"/>
+                                        <field name="equipment_type"/>
+                                        <field name="theoretical_capacity"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cement_line_kanban" model="ir.ui.view">
+            <field name="name">cement.line.kanban</field>
+            <field name="model">cement.line</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_small_column" default_group_by="active">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="color"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_color_#{kanban_getcolor(record.color.raw_value)}">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                        <small class="text-muted"><field name="code"/></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="action_cement_line" model="ir.actions.act_window">
+            <field name="name">Lignes de Production</field>
+            <field name="res_model">cement.line</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+
+        <!-- =============== CEMENT ZONE =============== -->
+        <record id="view_cement_zone_tree" model="ir.ui.view">
+            <field name="name">cement.zone.tree</field>
+            <field name="model">cement.zone</field>
+            <field name="arch" type="xml">
+                <tree string="Zones">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="line_id"/>
+                    <field name="zone_type"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_zone_form" model="ir.ui.view">
+            <field name="name">cement.zone.form</field>
+            <field name="model">cement.zone</field>
+            <field name="arch" type="xml">
+                <form string="Zone">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="line_id"/>
+                            </group>
+                            <group>
+                                <field name="zone_type"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Équipements">
+                                <field name="equipment_ids">
+                                    <tree>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="equipment_type"/>
+                                        <field name="theoretical_capacity"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cement_zone" model="ir.actions.act_window">
+            <field name="name">Zones</field>
+            <field name="res_model">cement.zone</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- =============== CEMENT EQUIPMENT =============== -->
+        <record id="view_cement_equipment_tree" model="ir.ui.view">
+            <field name="name">cement.equipment.tree</field>
+            <field name="model">cement.equipment</field>
+            <field name="arch" type="xml">
+                <tree string="Équipements">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="line_id"/>
+                    <field name="zone_id"/>
+                    <field name="equipment_type"/>
+                    <field name="theoretical_capacity"/>
+                    <field name="availability_rate"/>
+                    <field name="mtbf"/>
+                    <field name="mttr"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_equipment_form" model="ir.ui.view">
+            <field name="name">cement.equipment.form</field>
+            <field name="model">cement.equipment</field>
+            <field name="arch" type="xml">
+                <form string="Équipement">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Ex: Broyeur Cru BC-01"/></h1>
+                        </div>
+                        <group>
+                            <group string="Identification">
+                                <field name="code"/>
+                                <field name="line_id"/>
+                                <field name="zone_id" domain="[('line_id', '=', line_id)]"/>
+                                <field name="equipment_type"/>
+                                <field name="theoretical_capacity"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="KPI (Données Validées)">
+                                <field name="availability_rate" widget="progressbar"/>
+                                <field name="mtbf"/>
+                                <field name="mttr"/>
+                                <field name="total_failures"/>
+                                <field name="total_downtime"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Silos &amp; Produits">
+                                <group>
+                                    <field name="silo_ids" widget="many2many_tags"/>
+                                    <field name="product_ids" widget="many2many_tags"/>
+                                </group>
+                            </page>
+                            <page string="Événements">
+                                <field name="event_ids" readonly="1">
+                                    <tree>
+                                        <field name="date"/>
+                                        <field name="shift_type"/>
+                                        <field name="event_type"/>
+                                        <field name="stop_type"/>
+                                        <field name="duration_hours"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cement_equipment_search" model="ir.ui.view">
+            <field name="name">cement.equipment.search</field>
+            <field name="model">cement.equipment</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="line_id"/>
+                    <field name="zone_id"/>
+                    <filter string="Actifs" name="active" domain="[('active', '=', True)]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Ligne" context="{'group_by': 'line_id'}"/>
+                        <filter string="Zone" context="{'group_by': 'zone_id'}"/>
+                        <filter string="Type" context="{'group_by': 'equipment_type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cement_equipment" model="ir.actions.act_window">
+            <field name="name">Équipements</field>
+            <field name="res_model">cement.equipment</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cement_equipment_search"/>
+        </record>
+
+        <!-- =============== CEMENT SILO =============== -->
+        <record id="view_cement_silo_tree" model="ir.ui.view">
+            <field name="name">cement.silo.tree</field>
+            <field name="model">cement.silo</field>
+            <field name="arch" type="xml">
+                <tree string="Silos"
+                      colors="red:state=='full';orange:state=='warning';green:state=='normal'">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="line_id"/>
+                    <field name="product_id"/>
+                    <field name="capacity_tonnes"/>
+                    <field name="current_stock"/>
+                    <field name="fill_percentage"/>
+                    <field name="state"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_silo_form" model="ir.ui.view">
+            <field name="name">cement.silo.form</field>
+            <field name="model">cement.silo</field>
+            <field name="arch" type="xml">
+                <form string="Silo">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="line_id"/>
+                                <field name="product_id"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Capacité &amp; État">
+                                <field name="capacity_tonnes"/>
+                                <field name="warning_threshold_pct"/>
+                                <field name="current_stock"/>
+                                <field name="fill_percentage" widget="progressbar"/>
+                                <field name="state"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cement_silo_kanban" model="ir.ui.view">
+            <field name="name">cement.silo.kanban</field>
+            <field name="model">cement.silo</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="current_stock"/>
+                    <field name="capacity_tonnes"/>
+                    <field name="fill_percentage"/>
+                    <field name="state"/>
+                    <field name="product_id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                    <small class="text-muted"><field name="code"/></small>
+                                </div>
+                                <div>Produit : <field name="product_id"/></div>
+                                <div>
+                                    Stock : <field name="current_stock"/> / <field name="capacity_tonnes"/> t
+                                </div>
+                                <div>
+                                    <field name="fill_percentage" widget="progressbar"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="action_cement_silo" model="ir.actions.act_window">
+            <field name="name">Silos</field>
+            <field name="res_model">cement.silo</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+
+        <!-- =============== CEMENT INCIDENT TYPE =============== -->
+        <record id="view_cement_incident_type_tree" model="ir.ui.view">
+            <field name="name">cement.incident.type.tree</field>
+            <field name="model">cement.incident.type</field>
+            <field name="arch" type="xml">
+                <tree string="Types d'Arrêts / Incidents" editable="bottom">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="requires_description"/>
+                    <field name="requires_dropdown"/>
+                    <field name="color"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_incident_type_form" model="ir.ui.view">
+            <field name="name">cement.incident.type.form</field>
+            <field name="model">cement.incident.type</field>
+            <field name="arch" type="xml">
+                <form string="Type d'Arrêt">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="category"/>
+                            </group>
+                            <group>
+                                <field name="requires_description"/>
+                                <field name="requires_dropdown"/>
+                                <field name="color"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cement_incident_type" model="ir.actions.act_window">
+            <field name="name">Types d'Arrêts</field>
+            <field name="res_model">cement.incident.type</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
 </odoo>

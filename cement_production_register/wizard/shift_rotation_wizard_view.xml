@@ -1,3 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <record id="view_shift_rotation_wizard_form" model="ir.ui.view">
+            <field name="name">cement.shift.rotation.wizard.form</field>
+            <field name="model">cement.shift.rotation.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Planification des Rotations de Poste">
+                    <group>
+                        <group string="Paramètres de Génération">
+                            <field name="line_id"/>
+                            <field name="start_date"/>
+                            <field name="nb_cycles"
+                                   help="Chaque cycle = 12 jours (9 actifs + 3 repos)"/>
+                            <field name="group_a_start"/>
+                        </group>
+                        <group string="Informations">
+                            <div class="text-muted" colspan="2">
+                                <p>
+                                    Ce wizard génère le planning de rotation sur
+                                    <strong>12 jours par cycle</strong>
+                                    (9 jours actifs + 3 jours de repos) pour les 4 groupes (A, B, C, D).
+                                </p>
+                                <p>
+                                    Pattern par groupe :
+                                    Jours 1-3 Nuit · Jours 4-6 Matin ·
+                                    Jours 7-9 Après-Midi · Jours 10-12 Repos
+                                </p>
+                                <p class="text-danger">
+                                    <strong>Attention :</strong> les rotations existantes sur la
+                                    période générée seront supprimées et recréées.
+                                </p>
+                            </div>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_generate_rotations"
+                                string="Générer le Planning"
+                                type="object"
+                                class="btn-primary"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_shift_rotation_wizard" model="ir.actions.act_window">
+            <field name="name">Planification Rotations de Poste</field>
+            <field name="res_model">cement.shift.rotation.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_shift_rotation_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
 </odoo>

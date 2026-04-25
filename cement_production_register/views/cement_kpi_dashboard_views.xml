@@ -1,3 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <!-- =============== KPI EQUIPMENT - TREE =============== -->
+        <record id="view_cement_kpi_equipment_tree" model="ir.ui.view">
+            <field name="name">cement.kpi.equipment.tree</field>
+            <field name="model">cement.kpi.equipment</field>
+            <field name="arch" type="xml">
+                <tree string="KPI Équipements">
+                    <field name="equipment_id"/>
+                    <field name="month"/>
+                    <field name="avg_oee"/>
+                    <field name="avg_availability"/>
+                    <field name="total_production"/>
+                    <field name="total_downtime"/>
+                    <field name="mtbf"/>
+                    <field name="mttr"/>
+                    <field name="nb_incidents"/>
+                    <field name="worst_stop_type"/>
+                    <button name="action_refresh" string="Actualiser"
+                            type="object" icon="fa-refresh"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =============== KPI EQUIPMENT - FORM =============== -->
+        <record id="view_cement_kpi_equipment_form" model="ir.ui.view">
+            <field name="name">cement.kpi.equipment.form</field>
+            <field name="model">cement.kpi.equipment</field>
+            <field name="arch" type="xml">
+                <form string="KPI Mensuel Équipement">
+                    <header>
+                        <button name="action_refresh"
+                                string="Actualiser les KPI"
+                                type="object"
+                                class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="display_name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group string="Identification">
+                                <field name="equipment_id"/>
+                                <field name="month"/>
+                            </group>
+                            <group string="Performance">
+                                <field name="avg_oee" widget="progressbar"/>
+                                <field name="avg_availability" widget="progressbar"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Production">
+                                <field name="total_production"/>
+                                <field name="total_downtime"/>
+                            </group>
+                            <group string="Fiabilité">
+                                <field name="mtbf"/>
+                                <field name="mttr"/>
+                                <field name="nb_incidents"/>
+                                <field name="worst_stop_type"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- =============== KPI EQUIPMENT - SEARCH =============== -->
+        <record id="view_cement_kpi_equipment_search" model="ir.ui.view">
+            <field name="name">cement.kpi.equipment.search</field>
+            <field name="model">cement.kpi.equipment</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="equipment_id"/>
+                    <field name="month"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Équipement" context="{'group_by': 'equipment_id'}"/>
+                        <filter string="Mois" context="{'group_by': 'month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cement_kpi_equipment" model="ir.actions.act_window">
+            <field name="name">KPI Équipements</field>
+            <field name="res_model">cement.kpi.equipment</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cement_kpi_equipment_search"/>
+        </record>
+
+        <!-- =============== KPI DASHBOARD (board.board) =============== -->
+        <record id="view_cement_kpi_dashboard" model="ir.ui.view">
+            <field name="name">cement.kpi.dashboard</field>
+            <field name="model">board.board</field>
+            <field name="arch" type="xml">
+                <form string="Tableau de Bord KPI Cimenterie">
+                    <board style="2-1">
+                        <column>
+                            <action string="Registres du Jour"
+                                    name="%(action_cement_register_today)d"
+                                    limit="10"
+                                    view_mode="list"/>
+                            <action string="KPI Équipements"
+                                    name="%(action_cement_kpi_equipment)d"
+                                    limit="20"
+                                    view_mode="list"/>
+                            <action string="Événements Machines"
+                                    name="%(action_cement_event)d"
+                                    limit="15"
+                                    view_mode="list"
+                                    domain="[('event_type','=','arret')]"/>
+                        </column>
+                        <column>
+                            <action string="État des Silos"
+                                    name="%(action_cement_silo)d"
+                                    limit="10"
+                                    view_mode="list"/>
+                            <action string="Planning Rotations"
+                                    name="%(action_cement_shift_rotation)d"
+                                    limit="10"
+                                    view_mode="list"/>
+                        </column>
+                    </board>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cement_kpi_dashboard" model="ir.actions.act_window">
+            <field name="name">Tableau de Bord KPI</field>
+            <field name="res_model">board.board</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_cement_kpi_dashboard"/>
+            <field name="target">inline</field>
+        </record>
+
+    </data>
 </odoo>

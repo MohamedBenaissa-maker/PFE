@@ -1,0 +1,6 @@
+acl = env.ref('cement_production_register.access_cement_register_operator')
+acl.write({'perm_write': True})
+env['ir.model.access'].call_cache_clearing_methods()
+env.cr.commit()
+print("ACL_OK: operator now has perm_write=True on cement.register (id=%d)" % acl.id)
+exit()

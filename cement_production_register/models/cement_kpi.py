@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from odoo import models, fields, api
 
 
@@ -114,3 +116,8 @@ class CementKpiEquipment(models.Model):
                     'month': month_str,
                 })
             record._refresh_single()
+
+    @api.model
+    def cron_refresh_previous_month(self):
+        last_month = date.today().replace(day=1) - timedelta(days=1)
+        self.refresh_month(last_month.strftime('%Y-%m'))

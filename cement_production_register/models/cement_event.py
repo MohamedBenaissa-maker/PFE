@@ -90,21 +90,33 @@ class CementEvent(models.Model):
             else:
                 rec.duration_hours = 0.0
 
-    @api.constrains('product_before', 'product_after', 'event_type')
+    @api.constrains('product_before', 'product_after', 'event_type', 'start_datetime')
     def _check_renassage_rule(self):
         """
-        Rénassage rule: N→R is FORBIDDEN (requires prior vidange); R→N is allowed.
+        Rénassage rule: N→R requires a prior vidange (same register, same equipment,
+        before this event's start_datetime). R→N is always allowed.
         Product codes ending in 'R' = Résistance Rapide (premium), 'N' = Normal.
         """
         for rec in self:
-            if rec.event_type == 'renassage' and rec.product_before and rec.product_after:
-                before_code = (rec.product_before.default_code or '').upper()
-                after_code = (rec.product_after.default_code or '').upper()
-                if before_code.endswith('N') and after_code.endswith('R'):
-                    raise ValidationError(
-                        "Rénassage INTERDIT : Passage N -> R non autorisé.\n"
-                        "La qualité R ne peut être produite qu'après vidange complète du broyeur.\n"
-                        "Veuillez créer un événement Vidange avant ce changement de type.")
+            if rec.event_type != 'renassage' or not (rec.product_before and rec.product_after):
+                continue
+            before_code = (rec.product_before.default_code or '').upper()
+            after_code = (rec.product_after.default_code or '').upper()
+            if not (before_code.endswith('N') and after_code.endswith('R')):
+                continue
+            prior_vidange = self.search([
+                ('register_id', '=', rec.register_id.id),
+                ('equipment_id', '=', rec.equipment_id.id),
+                ('event_type', '=', 'vidange'),
+                ('start_datetime', '<', rec.start_datetime),
+                ('id', '!=', rec.id),
+            ], limit=1)
+            if not prior_vidange:
+                raise ValidationError(
+                    "Rénassage INTERDIT : Passage N -> R non autorisé sans vidange préalable.\n"
+                    "La qualité R ne peut être produite qu'après vidange complète du broyeur.\n"
+                    "Veuillez créer un événement Vidange (sur le même équipement, "
+                    "avant cet horaire) avant ce changement de type.")
 
     @api.constrains('end_datetime', 'start_datetime')
     def _check_datetime_order(self):

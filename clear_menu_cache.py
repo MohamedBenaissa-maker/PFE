@@ -1,0 +1,6 @@
+env['ir.ui.menu'].clear_caches()
+env['ir.ui.view'].clear_caches()
+env['ir.model.access'].call_cache_clearing_methods()
+env.cr.commit()
+print("CACHE_CLEARED")
+exit()

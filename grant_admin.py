@@ -1,0 +1,6 @@
+g_admin = env.ref('cement_production_register.group_cement_admin')
+admin_user = env['res.users'].browse(1)
+admin_user.write({'groups_id': [(4, g_admin.id)]})
+env.cr.commit()
+print("GRANT_OK: Administrator added to Cimenterie admin group (id=%d)" % g_admin.id)
+exit()

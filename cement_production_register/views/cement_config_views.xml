@@ -211,11 +211,12 @@
                             <page string="Événements">
                                 <field name="event_ids" readonly="1">
                                     <tree>
-                                        <field name="date"/>
-                                        <field name="shift_type"/>
+                                        <field name="start_datetime"/>
+                                        <field name="end_datetime"/>
                                         <field name="event_type"/>
                                         <field name="stop_type"/>
                                         <field name="duration_hours"/>
+                                        <field name="register_id"/>
                                     </tree>
                                 </field>
                             </page>

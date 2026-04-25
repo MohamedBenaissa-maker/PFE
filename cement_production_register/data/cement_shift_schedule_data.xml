@@ -1,3 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <!-- =============== EMAIL TEMPLATE =============== -->
+    <data noupdate="1">
+
+        <record id="email_template_daily_report" model="mail.template">
+            <field name="name">Rapport Journalier Cimenterie</field>
+            <field name="model_id" ref="model_cement_daily_report"/>
+            <field name="subject">Rapport Journalier — ${object.line_id.name} — ${object.date}</field>
+            <field name="email_to">${object.message_follower_ids.mapped('partner_id.email') | join(',')}</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 700px; margin: auto;">
+    <h2 style="color: #2c3e50;">Rapport Journalier de Production</h2>
+    <p>Bonjour,</p>
+    <p>
+        Le rapport journalier pour la ligne <strong>${object.line_id.name}</strong>
+        du <strong>${object.date}</strong> a été généré automatiquement.
+    </p>
+    <table style="width:100%; border-collapse:collapse; margin: 20px 0;">
+        <tr style="background-color:#2c3e50; color:white;">
+            <th style="padding:8px; text-align:left;">Indicateur</th>
+            <th style="padding:8px; text-align:right;">Valeur</th>
+        </tr>
+        <tr>
+            <td style="padding:8px; border-bottom:1px solid #ddd;">Production Journalière</td>
+            <td style="padding:8px; border-bottom:1px solid #ddd; text-align:right;">
+                ${'{:.2f}'.format(object.total_production_day)} t
+            </td>
+        </tr>
+        <tr style="background-color:#f9f9f9;">
+            <td style="padding:8px; border-bottom:1px solid #ddd;">Temps Arrêt Total</td>
+            <td style="padding:8px; border-bottom:1px solid #ddd; text-align:right;">
+                ${'{:.2f}'.format(object.total_downtime_day)} h
+            </td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border-bottom:1px solid #ddd;">OEE Moyen</td>
+            <td style="padding:8px; border-bottom:1px solid #ddd; text-align:right;">
+                ${'{:.1f}'.format(object.avg_oee_day)} %
+            </td>
+        </tr>
+        <tr style="background-color:#f9f9f9;">
+            <td style="padding:8px;">Nombre d'Incidents</td>
+            <td style="padding:8px; text-align:right;">${object.total_incidents}</td>
+        </tr>
+    </table>
+    <p>
+        Le rapport PDF complet est disponible en pièce jointe ou dans l'application Odoo.
+    </p>
+    <p style="color:#7f8c8d; font-size:12px;">
+        Ce message est généré automatiquement par le système de gestion de production.
+    </p>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+
+    <!-- =============== CRON JOBS =============== -->
+    <data>
+
+        <record id="cron_cement_kpi_monthly_refresh" model="ir.cron">
+            <field name="name">Cimenterie : Actualisation KPI Mensuel</field>
+            <field name="model_id" ref="model_cement_kpi_equipment"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_refresh_previous_month()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+    </data>
+
+    <!-- =============== RECORD RULES =============== -->
+    <data noupdate="0">
+
+        <!-- Operators see only registers where they are chef or listed as operator -->
+        <record id="rule_cement_register_operator" model="ir.rule">
+            <field name="name">Registre : Opérateur voit ses propres postes</field>
+            <field name="model_id" ref="model_cement_register"/>
+            <field name="groups" eval="[(4, ref('group_cement_operator'))]"/>
+            <field name="domain_force">
+                ['|', '|',
+                    ('create_uid', '=', user.id),
+                    ('chef_poste_id.user_id', '=', user.id),
+                    ('operator_ids.user_id', 'in', [user.id])]
+            </field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Chef de Poste sees registers for their shift group -->
+        <record id="rule_cement_register_chef_poste" model="ir.rule">
+            <field name="name">Registre : Chef de Poste voit son groupe</field>
+            <field name="model_id" ref="model_cement_register"/>
+            <field name="groups" eval="[(4, ref('group_cement_chef_poste'))]"/>
+            <field name="domain_force">
+                ['|', '|',
+                    ('create_uid', '=', user.id),
+                    ('chef_poste_id.user_id', '=', user.id),
+                    ('shift_group_id.chef_poste_id.user_id', '=', user.id)]
+            </field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+    </data>
+
 </odoo>

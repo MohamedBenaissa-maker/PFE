@@ -1,3 +1,335 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <!-- =============== CEMENT REGISTER - FORM =============== -->
+        <record id="view_cement_register_form" model="ir.ui.view">
+            <field name="name">cement.register.form</field>
+            <field name="model">cement.register</field>
+            <field name="arch" type="xml">
+                <form string="Registre de Poste">
+                    <header>
+                        <button name="action_start"
+                                string="Démarrer le Poste"
+                                type="object"
+                                class="btn-primary"
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"
+                                groups="cement_production_register.group_cement_operator"/>
+                        <button name="action_submit_validation"
+                                string="Soumettre à Validation"
+                                type="object"
+                                class="btn-primary"
+                                attrs="{'invisible': [('state', '!=', 'in_progress')]}"/>
+                        <button name="action_chef_validate"
+                                string="✔ Valider"
+                                type="object"
+                                class="btn-success"
+                                attrs="{'invisible': [('state', '!=', 'chef_validation')]}"
+                                groups="cement_production_register.group_cement_chef_poste"/>
+                        <button name="action_reset_draft"
+                                string="Remettre en Brouillon"
+                                type="object"
+                                attrs="{'invisible': [('state', 'not in', ['cancelled'])]}"
+                                groups="cement_production_register.group_cement_chef_service"/>
+                        <button name="action_cancel"
+                                string="Annuler"
+                                type="object"
+                                attrs="{'invisible': [('state', 'not in', ['draft', 'in_progress'])]}"
+                                groups="cement_production_register.group_cement_chef_service"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,in_progress,chef_validation,validated,report_generated"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="Identification">
+                                <field name="name" readonly="1"/>
+                                <field name="date"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="shift_type"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="line_id"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            </group>
+                            <group string="Équipe">
+                                <field name="shift_group_id"/>
+                                <field name="chef_poste_id"/>
+                                <field name="operator_ids" widget="many2many_tags"/>
+                                <field name="created_by" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Horaires du Poste">
+                                <field name="shift_start"/>
+                                <field name="shift_end"/>
+                            </group>
+                            <group string="Équipements du Poste">
+                                <field name="equipment_ids" widget="many2many_tags"
+                                       domain="[('line_id', '=', line_id)]"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <!-- Tab 1: Événements Machines -->
+                            <page string="Événements Machines" name="events">
+                                <field name="event_ids">
+                                    <tree editable="bottom"
+                                          decoration-danger="event_type == 'arret'"
+                                          decoration-success="event_type == 'en_service'"
+                                          decoration-warning="event_type == 'demarrage'"
+                                          decoration-info="event_type == 'delestage'">
+                                        <field name="equipment_id"
+                                               domain="[('line_id', '=', parent.line_id)]"/>
+                                        <field name="event_type"/>
+                                        <field name="start_datetime"/>
+                                        <field name="end_datetime"/>
+                                        <field name="duration_hours" readonly="1"/>
+                                        <field name="stop_type"
+                                               attrs="{'invisible': [('event_type', '!=', 'arret')]}"/>
+                                        <field name="incident_sub_type"
+                                               attrs="{'invisible': [('event_type', '!=', 'arret')]}"/>
+                                        <field name="storage_location_id"
+                                               attrs="{'invisible': [('event_type', 'not in', ['demarrage', 'en_service'])]}"/>
+                                        <field name="product_out_id"
+                                               attrs="{'invisible': [('event_type', 'not in', ['demarrage', 'en_service'])]}"/>
+                                        <field name="delestage_type"
+                                               attrs="{'invisible': [('event_type', '!=', 'delestage')]}"/>
+                                        <field name="product_before"
+                                               attrs="{'invisible': [('event_type', '!=', 'renassage')]}"/>
+                                        <field name="product_after"
+                                               attrs="{'invisible': [('event_type', '!=', 'renassage')]}"/>
+                                        <field name="vidange_cause"
+                                               attrs="{'invisible': [('event_type', '!=', 'vidange')]}"/>
+                                        <field name="description"/>
+                                    </tree>
+                                    <form string="Événement Machine">
+                                        <group>
+                                            <group string="Identification">
+                                                <field name="equipment_id"/>
+                                                <field name="event_type"/>
+                                                <field name="start_datetime"/>
+                                                <field name="end_datetime"/>
+                                                <field name="duration_hours" readonly="1"/>
+                                            </group>
+                                            <group string="Détails Arrêt"
+                                                   attrs="{'invisible': [('event_type', '!=', 'arret')]}">
+                                                <field name="stop_type"/>
+                                                <field name="incident_sub_type"/>
+                                                <field name="description"/>
+                                            </group>
+                                        </group>
+                                        <group attrs="{'invisible': [('event_type', 'not in', ['demarrage', 'en_service'])]}">
+                                            <field name="storage_location_id"/>
+                                            <field name="product_out_id"/>
+                                        </group>
+                                        <group attrs="{'invisible': [('event_type', '!=', 'delestage')]}">
+                                            <field name="delestage_type"/>
+                                        </group>
+                                        <group attrs="{'invisible': [('event_type', '!=', 'renassage')]}">
+                                            <field name="product_before"/>
+                                            <field name="product_after"/>
+                                            <field name="renassage_qty_finale"/>
+                                        </group>
+                                        <group attrs="{'invisible': [('event_type', '!=', 'vidange')]}">
+                                            <field name="vidange_cause"/>
+                                        </group>
+                                        <group>
+                                            <field name="maintenance_request_id" readonly="1"/>
+                                        </group>
+                                        <footer>
+                                            <button name="action_create_maintenance_request"
+                                                    string="Créer BT Maintenance"
+                                                    type="object"
+                                                    class="btn-warning"
+                                                    attrs="{'invisible': [('event_type', '!=', 'arret')]}"/>
+                                            <button string="Fermer" class="btn-secondary" special="cancel"/>
+                                        </footer>
+                                    </form>
+                                </field>
+                            </page>
+                            <!-- Tab 2: Production & Stock -->
+                            <page string="Production &amp; Stock" name="production">
+                                <separator string="Saisies de Production"/>
+                                <field name="production_entry_ids">
+                                    <tree editable="bottom">
+                                        <field name="equipment_id"/>
+                                        <field name="product_id"/>
+                                        <field name="silo_id"/>
+                                        <field name="target_quantity"/>
+                                        <field name="quantity_produced"/>
+                                        <field name="realisation" readonly="1"/>
+                                        <field name="operating_hours_input"/>
+                                        <field name="downtime_hours_input"/>
+                                    </tree>
+                                </field>
+                                <separator string="Stocks Fin de Poste"/>
+                                <field name="stock_entry_ids">
+                                    <tree editable="bottom">
+                                        <field name="silo_id"/>
+                                        <field name="product_id" readonly="1"/>
+                                        <field name="stock_start_tonnes"/>
+                                        <field name="stock_end_tonnes"/>
+                                        <field name="stock_difference" readonly="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <!-- Tab 3: Consignes -->
+                            <page string="Consignes" name="consignes">
+                                <group>
+                                    <field name="incoming_consigne"
+                                           string="Consignes Reçues du Poste Précédent"
+                                           placeholder="Consignes transmises par le poste précédent..."/>
+                                </group>
+                                <separator string="Consignes à Transmettre"/>
+                                <field name="consigne_ids">
+                                    <tree editable="bottom"
+                                          decoration-danger="priority == 'urgent'"
+                                          decoration-warning="priority == 'important'">
+                                        <field name="consigne_type"/>
+                                        <field name="content"/>
+                                        <field name="priority"/>
+                                        <field name="author_id" readonly="1"/>
+                                        <field name="acknowledged"/>
+                                        <button name="action_acknowledge"
+                                                string="Acquitter" type="object"
+                                                icon="fa-check"
+                                                attrs="{'invisible': [('acknowledged', '=', True)]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <!-- Tab 4: KPIs du Poste -->
+                            <page string="KPIs du Poste" name="kpis">
+                                <group>
+                                    <group string="Production">
+                                        <field name="total_production" readonly="1"/>
+                                    </group>
+                                    <group string="Disponibilité">
+                                        <field name="operating_hours" readonly="1"/>
+                                        <field name="total_downtime_hours" readonly="1"/>
+                                        <field name="availability_rate" readonly="1"
+                                               widget="progressbar"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group string="Performance Globale">
+                                        <field name="oee" readonly="1" widget="progressbar"/>
+                                    </group>
+                                    <group string="Rapport &amp; Validation">
+                                        <field name="chef_validation_date" readonly="1"/>
+                                        <field name="chef_signature" readonly="1"/>
+                                        <field name="daily_report_id" readonly="1"/>
+                                    </group>
+                                </group>
+                                <group string="PDF Rapport">
+                                    <field name="pdf_report" widget="binary"
+                                           filename="pdf_filename" readonly="1"/>
+                                    <field name="pdf_filename" readonly="1" invisible="1"/>
+                                </group>
+                            </page>
+                            <!-- Tab 5: Remarques -->
+                            <page string="Remarques" name="remarques">
+                                <field name="remarques"
+                                       placeholder="Remarques générales sur le poste..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- =============== CEMENT REGISTER - TREE =============== -->
+        <record id="view_cement_register_tree" model="ir.ui.view">
+            <field name="name">cement.register.tree</field>
+            <field name="model">cement.register</field>
+            <field name="arch" type="xml">
+                <tree string="Registres de Poste"
+                      decoration-danger="state == 'cancelled'"
+                      decoration-success="state in ('validated', 'report_generated')"
+                      decoration-warning="state == 'chef_validation'"
+                      decoration-info="state == 'in_progress'">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="line_id"/>
+                    <field name="shift_type"/>
+                    <field name="shift_group_id"/>
+                    <field name="chef_poste_id"/>
+                    <field name="total_production"/>
+                    <field name="total_downtime_hours"/>
+                    <field name="availability_rate"/>
+                    <field name="oee"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =============== CEMENT REGISTER - SEARCH =============== -->
+        <record id="view_cement_register_search" model="ir.ui.view">
+            <field name="name">cement.register.search</field>
+            <field name="model">cement.register</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="line_id"/>
+                    <field name="chef_poste_id"/>
+                    <field name="shift_group_id"/>
+                    <filter string="Mes Registres" name="my_registers"
+                            domain="[('created_by', '=', uid)]"/>
+                    <filter string="Aujourd'hui" name="today"
+                            domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <filter string="Brouillon" name="draft"
+                            domain="[('state', '=', 'draft')]"/>
+                    <filter string="En Cours" name="in_progress"
+                            domain="[('state', '=', 'in_progress')]"/>
+                    <filter string="Validation Chef" name="chef_validation"
+                            domain="[('state', '=', 'chef_validation')]"/>
+                    <filter string="Validés" name="validated"
+                            domain="[('state', 'in', ['validated', 'report_generated'])]"/>
+                    <separator/>
+                    <filter string="Matin" name="matin"
+                            domain="[('shift_type', '=', 'matin')]"/>
+                    <filter string="Après-Midi" name="apres_midi"
+                            domain="[('shift_type', '=', 'apres_midi')]"/>
+                    <filter string="Nuit" name="nuit"
+                            domain="[('shift_type', '=', 'nuit')]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Ligne" context="{'group_by': 'line_id'}"/>
+                        <filter string="Date" context="{'group_by': 'date'}"/>
+                        <filter string="Type de Poste" context="{'group_by': 'shift_type'}"/>
+                        <filter string="État" context="{'group_by': 'state'}"/>
+                        <filter string="Groupe" context="{'group_by': 'shift_group_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =============== ACTIONS =============== -->
+        <record id="action_cement_register_form" model="ir.actions.act_window">
+            <field name="name">Nouveau Registre de Poste</field>
+            <field name="res_model">cement.register</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_cement_register_form"/>
+            <field name="target">current</field>
+        </record>
+
+        <record id="action_cement_register_list" model="ir.actions.act_window">
+            <field name="name">Tous les Registres</field>
+            <field name="res_model">cement.register</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cement_register_search"/>
+        </record>
+
+        <record id="action_cement_register_today" model="ir.actions.act_window">
+            <field name="name">Registres du Jour</field>
+            <field name="res_model">cement.register</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('date', '=', context_today().strftime('%Y-%m-%d'))]</field>
+            <field name="search_view_id" ref="view_cement_register_search"/>
+        </record>
+
+    </data>
 </odoo>

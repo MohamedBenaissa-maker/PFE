@@ -1,3 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <!-- =============== ROOT MENU =============== -->
+        <menuitem id="menu_cement_root"
+                  name="Cimenterie"
+                  sequence="50"/>
+
+        <!-- =============== REGISTRES DE POSTE =============== -->
+        <menuitem id="menu_cement_registers"
+                  name="Registres de Poste"
+                  parent="menu_cement_root"
+                  sequence="10"/>
+
+        <menuitem id="menu_cement_register_new"
+                  name="Nouveau Registre"
+                  parent="menu_cement_registers"
+                  action="action_cement_register_form"
+                  sequence="10"
+                  groups="cement_production_register.group_cement_operator"/>
+
+        <menuitem id="menu_cement_register_today"
+                  name="Registres du Jour"
+                  parent="menu_cement_registers"
+                  action="action_cement_register_today"
+                  sequence="20"/>
+
+        <menuitem id="menu_cement_register_all"
+                  name="Tous les Registres"
+                  parent="menu_cement_registers"
+                  action="action_cement_register_list"
+                  sequence="30"
+                  groups="cement_production_register.group_cement_chef_poste"/>
+
+        <!-- =============== TABLEAU DE BORD =============== -->
+        <menuitem id="menu_cement_dashboard"
+                  name="Tableau de Bord KPI"
+                  parent="menu_cement_root"
+                  action="action_cement_kpi_dashboard"
+                  sequence="20"/>
+
+        <!-- =============== RAPPORTS =============== -->
+        <menuitem id="menu_cement_reports"
+                  name="Rapports"
+                  parent="menu_cement_root"
+                  sequence="30"
+                  groups="cement_production_register.group_cement_chef_poste"/>
+
+        <menuitem id="menu_cement_daily_report"
+                  name="Rapports Journaliers"
+                  parent="menu_cement_reports"
+                  action="action_cement_daily_report"
+                  sequence="10"
+                  groups="cement_production_register.group_cement_chef_poste"/>
+
+        <menuitem id="menu_cement_report_wizard"
+                  name="Générer Rapport Journalier"
+                  parent="menu_cement_reports"
+                  action="action_report_daily_wizard"
+                  sequence="20"
+                  groups="cement_production_register.group_cement_chef_service"/>
+
+        <!-- =============== PLANIFICATION =============== -->
+        <menuitem id="menu_cement_planning"
+                  name="Planification"
+                  parent="menu_cement_root"
+                  sequence="40"
+                  groups="cement_production_register.group_cement_chef_poste"/>
+
+        <menuitem id="menu_cement_shift_group"
+                  name="Groupes de Quart"
+                  parent="menu_cement_planning"
+                  action="action_cement_shift_group"
+                  sequence="10"/>
+
+        <menuitem id="menu_cement_shift_rotation"
+                  name="Planning Rotations"
+                  parent="menu_cement_planning"
+                  action="action_cement_shift_rotation"
+                  sequence="20"/>
+
+        <menuitem id="menu_cement_shift_rotation_wizard"
+                  name="Planifier les Rotations"
+                  parent="menu_cement_planning"
+                  action="action_shift_rotation_wizard"
+                  sequence="30"
+                  groups="cement_production_register.group_cement_chef_service"/>
+
+        <!-- =============== ANALYTICS =============== -->
+        <menuitem id="menu_cement_analytics"
+                  name="Analytique KPI"
+                  parent="menu_cement_root"
+                  sequence="45"
+                  groups="cement_production_register.group_cement_chef_service"/>
+
+        <menuitem id="menu_cement_kpi_equipment"
+                  name="KPI par Équipement"
+                  parent="menu_cement_analytics"
+                  action="action_cement_kpi_equipment"
+                  sequence="10"/>
+
+        <menuitem id="menu_cement_events"
+                  name="Historique Événements"
+                  parent="menu_cement_analytics"
+                  action="action_cement_event"
+                  sequence="20"/>
+
+        <!-- =============== CONFIGURATION =============== -->
+        <menuitem id="menu_cement_config"
+                  name="Configuration"
+                  parent="menu_cement_root"
+                  sequence="90"
+                  groups="cement_production_register.group_cement_chef_service"/>
+
+        <menuitem id="menu_cement_line"
+                  name="Lignes de Production"
+                  parent="menu_cement_config"
+                  action="action_cement_line"
+                  sequence="10"/>
+
+        <menuitem id="menu_cement_zone"
+                  name="Zones"
+                  parent="menu_cement_config"
+                  action="action_cement_zone"
+                  sequence="20"/>
+
+        <menuitem id="menu_cement_equipment"
+                  name="Équipements"
+                  parent="menu_cement_config"
+                  action="action_cement_equipment"
+                  sequence="30"/>
+
+        <menuitem id="menu_cement_silo"
+                  name="Silos"
+                  parent="menu_cement_config"
+                  action="action_cement_silo"
+                  sequence="40"/>
+
+        <menuitem id="menu_cement_incident_type"
+                  name="Types d'Arrêts"
+                  parent="menu_cement_config"
+                  action="action_cement_incident_type"
+                  sequence="50"/>
+
+    </data>
 </odoo>

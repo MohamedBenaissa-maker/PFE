@@ -1,3 +1,246 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <template id="report_cement_register_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+
+                            <!-- HEADER -->
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <h2>REGISTRE DE POSTE</h2>
+                                    <h3><t t-esc="doc.display_name"/></h3>
+                                </div>
+                                <div class="col-xs-4 text-right">
+                                    <strong>Réf :</strong> <t t-esc="doc.name"/><br/>
+                                    <strong>Date :</strong> <t t-esc="doc.date"/><br/>
+                                    <strong>Poste :</strong>
+                                    <t t-esc="dict(doc.fields_get(['shift_type'])['shift_type']['selection'])[doc.shift_type]"/>
+                                </div>
+                            </div>
+                            <hr/>
+
+                            <!-- SECTION 1: IDENTIFICATION -->
+                            <h4>1. Identification du Poste</h4>
+                            <table class="table table-condensed table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Ligne de Production</strong></td>
+                                        <td><t t-esc="doc.line_id.name"/></td>
+                                        <td><strong>Groupe</strong></td>
+                                        <td><t t-esc="doc.shift_group_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Chef de Poste</strong></td>
+                                        <td><t t-esc="doc.chef_poste_id.name"/></td>
+                                        <td><strong>Saisi par</strong></td>
+                                        <td><t t-esc="doc.created_by.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Heure Début</strong></td>
+                                        <td><t t-esc="doc.shift_start"/></td>
+                                        <td><strong>Heure Fin</strong></td>
+                                        <td><t t-esc="doc.shift_end"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Opérateurs</strong></td>
+                                        <td colspan="3">
+                                            <t t-esc="', '.join(doc.operator_ids.mapped('name'))"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- SECTION 2: CONSIGNES REÇUES -->
+                            <h4>2. Consignes Reçues (Poste Précédent)</h4>
+                            <p><t t-esc="doc.incoming_consigne or 'Aucune consigne reçue.'"/></p>
+
+                            <!-- SECTION 3: ÉVÉNEMENTS MACHINES -->
+                            <h4>3. Événements Machines</h4>
+                            <t t-if="doc.event_ids">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Équipement</th>
+                                            <th>Type</th>
+                                            <th>Début</th>
+                                            <th>Fin</th>
+                                            <th>Durée (h)</th>
+                                            <th>Type Arrêt</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.event_ids" t-as="ev">
+                                            <tr>
+                                                <td><t t-esc="ev.equipment_id.name"/></td>
+                                                <td><t t-esc="dict(ev.fields_get(['event_type'])['event_type']['selection'])[ev.event_type]"/></td>
+                                                <td><t t-esc="ev.start_datetime"/></td>
+                                                <td><t t-esc="ev.end_datetime or '-'"/></td>
+                                                <td><t t-esc="'%.2f' % ev.duration_hours"/></td>
+                                                <td><t t-esc="ev.stop_type.name if ev.stop_type else '-'"/></td>
+                                                <td><t t-esc="ev.description or '-'"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted">Aucun événement enregistré pour ce poste.</p>
+                            </t>
+
+                            <!-- SECTION 4: PRODUCTION -->
+                            <h4>4. Saisies de Production</h4>
+                            <t t-if="doc.production_entry_ids">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Équipement</th>
+                                            <th>Produit</th>
+                                            <th>Silo</th>
+                                            <th>Objectif (t)</th>
+                                            <th>Produit (t)</th>
+                                            <th>Réalisation (%)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.production_entry_ids" t-as="pe">
+                                            <tr>
+                                                <td><t t-esc="pe.equipment_id.name"/></td>
+                                                <td><t t-esc="pe.product_id.name"/></td>
+                                                <td><t t-esc="pe.silo_id.name"/></td>
+                                                <td><t t-esc="'%.2f' % pe.target_quantity"/></td>
+                                                <td><t t-esc="'%.2f' % pe.quantity_produced"/></td>
+                                                <td><t t-esc="'%.1f' % pe.realisation"/>%</td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="4"><strong>Total Production</strong></td>
+                                            <td><strong><t t-esc="'%.2f' % doc.total_production"/> t</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted">Aucune saisie de production.</p>
+                            </t>
+
+                            <!-- SECTION 5: STOCKS FIN DE POSTE -->
+                            <h4>5. Stocks Fin de Poste</h4>
+                            <t t-if="doc.stock_entry_ids">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Silo</th>
+                                            <th>Produit</th>
+                                            <th>Stock Début (t)</th>
+                                            <th>Stock Fin (t)</th>
+                                            <th>Variation (t)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.stock_entry_ids" t-as="se">
+                                            <tr>
+                                                <td><t t-esc="se.silo_id.name"/></td>
+                                                <td><t t-esc="se.product_id.name if se.product_id else '-'"/></td>
+                                                <td><t t-esc="'%.2f' % se.stock_start_tonnes"/></td>
+                                                <td><t t-esc="'%.2f' % se.stock_end_tonnes"/></td>
+                                                <td><t t-esc="'%.2f' % se.stock_difference"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted">Aucune saisie de stock.</p>
+                            </t>
+
+                            <!-- SECTION 6: KPI DU POSTE -->
+                            <h4>6. Indicateurs de Performance (KPI)</h4>
+                            <table class="table table-condensed table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Production Totale</strong></td>
+                                        <td><t t-esc="'%.2f' % doc.total_production"/> t</td>
+                                        <td><strong>Heures Fonctionnement</strong></td>
+                                        <td><t t-esc="'%.2f' % doc.operating_hours"/> h</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Temps Arrêt Total</strong></td>
+                                        <td><t t-esc="'%.2f' % doc.total_downtime_hours"/> h</td>
+                                        <td><strong>Taux Disponibilité</strong></td>
+                                        <td><t t-esc="'%.1f' % doc.availability_rate"/>%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>OEE</strong></td>
+                                        <td colspan="3"><t t-esc="'%.1f' % doc.oee"/>%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- SECTION 7: CONSIGNES TRANSMISES -->
+                            <h4>7. Consignes Transmises au Poste Suivant</h4>
+                            <t t-if="doc.consigne_ids">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Priorité</th>
+                                            <th>Contenu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.consigne_ids" t-as="c">
+                                            <tr>
+                                                <td><t t-esc="dict(c.fields_get(['consigne_type'])['consigne_type']['selection'])[c.consigne_type]"/></td>
+                                                <td><t t-esc="dict(c.fields_get(['priority'])['priority']['selection'])[c.priority]"/></td>
+                                                <td><t t-esc="c.content"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted">Aucune consigne à transmettre.</p>
+                            </t>
+
+                            <!-- SIGNATURES -->
+                            <t t-if="doc.state in ('validated', 'report_generated')">
+                                <hr/>
+                                <div class="row" style="margin-top: 40px;">
+                                    <div class="col-xs-6 text-center">
+                                        <p><strong>Chef de Poste</strong></p>
+                                        <p><t t-esc="doc.chef_poste_id.name"/></p>
+                                        <p>Date : <t t-esc="doc.chef_validation_date"/></p>
+                                        <p>Signature : <t t-esc="doc.chef_signature or ''"/></p>
+                                    </div>
+                                    <div class="col-xs-6 text-center">
+                                        <p><strong>Opérateur Saisissant</strong></p>
+                                        <p><t t-esc="doc.created_by.name"/></p>
+                                        <br/><br/>
+                                        <p>___________________________</p>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- REMARQUES -->
+                            <t t-if="doc.remarques">
+                                <hr/>
+                                <h4>Remarques Générales</h4>
+                                <p><t t-esc="doc.remarques"/></p>
+                            </t>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
 </odoo>

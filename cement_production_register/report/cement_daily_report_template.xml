@@ -1,3 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <template id="report_cement_daily_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+
+                            <!-- HEADER -->
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <h2>RAPPORT JOURNALIER DE PRODUCTION</h2>
+                                    <h3>
+                                        <t t-esc="doc.line_id.name"/> —
+                                        <t t-esc="doc.date"/>
+                                    </h3>
+                                </div>
+                                <div class="col-xs-4 text-right">
+                                    <strong>Réf :</strong> <t t-esc="doc.name"/><br/>
+                                    <strong>Généré le :</strong> <t t-esc="doc.generation_date"/><br/>
+                                    <strong>État :</strong>
+                                    <t t-esc="dict(doc.fields_get(['state'])['state']['selection'])[doc.state]"/>
+                                </div>
+                            </div>
+                            <hr/>
+
+                            <!-- SECTION 1: SYNTHÈSE JOURNALIÈRE -->
+                            <h4>1. Synthèse de la Journée</h4>
+                            <table class="table table-condensed table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Production Journalière Totale</strong></td>
+                                        <td><t t-esc="'%.2f' % doc.total_production_day"/> t</td>
+                                        <td><strong>Temps Arrêt Journalier</strong></td>
+                                        <td><t t-esc="'%.2f' % doc.total_downtime_day"/> h</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>OEE Moyen Journée</strong></td>
+                                        <td><t t-esc="'%.1f' % doc.avg_oee_day"/>%</td>
+                                        <td><strong>Nombre d'Incidents</strong></td>
+                                        <td><t t-esc="doc.total_incidents"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- SECTION 2: RÉCAPITULATIF PAR POSTE -->
+                            <h4>2. Récapitulatif par Poste</h4>
+                            <t t-if="doc.register_ids">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Poste</th>
+                                            <th>Chef de Poste</th>
+                                            <th>Groupe</th>
+                                            <th>Production (t)</th>
+                                            <th>Arrêt (h)</th>
+                                            <th>Disponibilité</th>
+                                            <th>OEE</th>
+                                            <th>État</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.register_ids" t-as="reg">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="dict(reg.fields_get(['shift_type'])['shift_type']['selection'])[reg.shift_type]"/>
+                                                </td>
+                                                <td><t t-esc="reg.chef_poste_id.name"/></td>
+                                                <td><t t-esc="reg.shift_group_id.name"/></td>
+                                                <td><t t-esc="'%.2f' % reg.total_production"/></td>
+                                                <td><t t-esc="'%.2f' % reg.total_downtime_hours"/></td>
+                                                <td><t t-esc="'%.1f' % reg.availability_rate"/>%</td>
+                                                <td><t t-esc="'%.1f' % reg.oee"/>%</td>
+                                                <td>
+                                                    <t t-esc="dict(reg.fields_get(['state'])['state']['selection'])[reg.state]"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <!-- SECTION 3: ÉVÉNEMENTS ET ARRÊTS -->
+                            <h4>3. Détail des Arrêts et Incidents</h4>
+                            <t t-set="all_events" t-value="doc.register_ids.mapped('event_ids').filtered(lambda e: e.event_type == 'arret')"/>
+                            <t t-if="all_events">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Poste</th>
+                                            <th>Équipement</th>
+                                            <th>Début</th>
+                                            <th>Fin</th>
+                                            <th>Durée (h)</th>
+                                            <th>Type Arrêt</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="all_events" t-as="ev">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="dict(ev.register_id.fields_get(['shift_type'])['shift_type']['selection'])[ev.register_id.shift_type]"/>
+                                                </td>
+                                                <td><t t-esc="ev.equipment_id.name"/></td>
+                                                <td><t t-esc="ev.start_datetime"/></td>
+                                                <td><t t-esc="ev.end_datetime or '-'"/></td>
+                                                <td><t t-esc="'%.2f' % ev.duration_hours"/></td>
+                                                <td><t t-esc="ev.stop_type.name if ev.stop_type else '-'"/></td>
+                                                <td><t t-esc="ev.description or '-'"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted">Aucun arrêt enregistré sur cette journée.</p>
+                            </t>
+
+                            <!-- SECTION 4: PRODUCTION PAR ÉQUIPEMENT -->
+                            <h4>4. Production par Équipement (Consolidée)</h4>
+                            <t t-set="all_prod" t-value="doc.register_ids.mapped('production_entry_ids')"/>
+                            <t t-if="all_prod">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Poste</th>
+                                            <th>Équipement</th>
+                                            <th>Produit</th>
+                                            <th>Silo</th>
+                                            <th>Objectif (t)</th>
+                                            <th>Produit (t)</th>
+                                            <th>Réalisation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="all_prod" t-as="pe">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="dict(pe.register_id.fields_get(['shift_type'])['shift_type']['selection'])[pe.register_id.shift_type]"/>
+                                                </td>
+                                                <td><t t-esc="pe.equipment_id.name"/></td>
+                                                <td><t t-esc="pe.product_id.name"/></td>
+                                                <td><t t-esc="pe.silo_id.name"/></td>
+                                                <td><t t-esc="'%.2f' % pe.target_quantity"/></td>
+                                                <td><t t-esc="'%.2f' % pe.quantity_produced"/></td>
+                                                <td><t t-esc="'%.1f' % pe.realisation"/>%</td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="5"><strong>TOTAL JOURNALIER</strong></td>
+                                            <td><strong><t t-esc="'%.2f' % doc.total_production_day"/> t</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </t>
+
+                            <!-- SECTION 5: STOCKS FIN DE JOURNÉE -->
+                            <h4>5. Stocks Fin de Journée (Dernier Poste)</h4>
+                            <t t-set="last_reg" t-value="doc.register_ids.filtered(lambda r: r.shift_type == 'nuit')"/>
+                            <t t-set="stock_entries" t-value="last_reg[0].stock_entry_ids if last_reg else doc.register_ids[-1].stock_entry_ids if doc.register_ids else []"/>
+                            <t t-if="stock_entries">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Silo</th>
+                                            <th>Produit</th>
+                                            <th>Stock Début (t)</th>
+                                            <th>Stock Fin (t)</th>
+                                            <th>Variation (t)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="stock_entries" t-as="se">
+                                            <tr>
+                                                <td><t t-esc="se.silo_id.name"/></td>
+                                                <td><t t-esc="se.product_id.name if se.product_id else '-'"/></td>
+                                                <td><t t-esc="'%.2f' % se.stock_start_tonnes"/></td>
+                                                <td><t t-esc="'%.2f' % se.stock_end_tonnes"/></td>
+                                                <td><t t-esc="'%.2f' % se.stock_difference"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <!-- SECTION 6: CONSIGNES TRANSMISES -->
+                            <h4>6. Consignes Transmises</h4>
+                            <t t-set="all_consignes" t-value="doc.register_ids.mapped('consigne_ids')"/>
+                            <t t-if="all_consignes">
+                                <table class="table table-condensed table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Poste</th>
+                                            <th>Type</th>
+                                            <th>Priorité</th>
+                                            <th>Contenu</th>
+                                            <th>Acquitté</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="all_consignes" t-as="c">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="dict(c.register_id.fields_get(['shift_type'])['shift_type']['selection'])[c.register_id.shift_type]"/>
+                                                </td>
+                                                <td><t t-esc="dict(c.fields_get(['consigne_type'])['consigne_type']['selection'])[c.consigne_type]"/></td>
+                                                <td><t t-esc="dict(c.fields_get(['priority'])['priority']['selection'])[c.priority]"/></td>
+                                                <td><t t-esc="c.content"/></td>
+                                                <td><t t-esc="'Oui' if c.acknowledged else 'Non'"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted">Aucune consigne enregistrée.</p>
+                            </t>
+
+                            <!-- SECTION 7: SIGNATURE RESPONSABLE -->
+                            <hr/>
+                            <h4>7. Visa Responsable</h4>
+                            <div class="row" style="margin-top: 30px;">
+                                <div class="col-xs-4 text-center">
+                                    <p><strong>Chef de Service Production</strong></p>
+                                    <br/><br/>
+                                    <p>___________________________</p>
+                                </div>
+                                <div class="col-xs-4 text-center">
+                                    <p><strong>Chef de Département</strong></p>
+                                    <br/><br/>
+                                    <p>___________________________</p>
+                                </div>
+                                <div class="col-xs-4 text-center">
+                                    <p><strong>Directeur de Production</strong></p>
+                                    <br/><br/>
+                                    <p>___________________________</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
 </odoo>

@@ -1,3 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <record id="action_report_register" model="ir.actions.report">
+            <field name="name">Registre de Poste</field>
+            <field name="model">cement.register</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">cement_production_register.report_cement_register_document</field>
+            <field name="report_file">cement_production_register.report_cement_register_document</field>
+            <field name="binding_model_id" ref="model_cement_register"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+
+    </data>
 </odoo>

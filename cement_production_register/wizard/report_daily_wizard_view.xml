@@ -1,3 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <record id="view_report_daily_wizard_form" model="ir.ui.view">
+            <field name="name">cement.report.daily.wizard.form</field>
+            <field name="model">cement.report.daily.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Générer un Rapport Journalier">
+                    <group>
+                        <group string="Paramètres">
+                            <field name="date"/>
+                            <field name="line_id"/>
+                        </group>
+                        <group string="Information">
+                            <div class="text-muted" colspan="2">
+                                <p>
+                                    Ce wizard génère (ou regénère) le rapport journalier
+                                    consolidé pour la ligne et la date sélectionnées.
+                                </p>
+                                <p>
+                                    Les trois registres de poste (Matin, Après-Midi, Nuit)
+                                    doivent être à l'état <strong>Validé</strong> pour
+                                    que le rapport soit complet.
+                                </p>
+                                <p class="text-warning">
+                                    <strong>Note :</strong> si un rapport existe déjà
+                                    pour cette date et cette ligne, il sera recalculé
+                                    et le PDF regénéré.
+                                </p>
+                            </div>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_generate"
+                                string="Générer le Rapport"
+                                type="object"
+                                class="btn-primary"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_report_daily_wizard" model="ir.actions.act_window">
+            <field name="name">Générer Rapport Journalier</field>
+            <field name="res_model">cement.report.daily.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_report_daily_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
 </odoo>

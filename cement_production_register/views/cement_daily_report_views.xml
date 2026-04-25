@@ -1,3 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <!-- =============== DAILY REPORT - TREE =============== -->
+        <record id="view_cement_daily_report_tree" model="ir.ui.view">
+            <field name="name">cement.daily.report.tree</field>
+            <field name="model">cement.daily.report</field>
+            <field name="arch" type="xml">
+                <tree string="Rapports Journaliers"
+                      decoration-success="state == 'generated'"
+                      decoration-info="state == 'sent'"
+                      decoration-muted="state == 'draft'">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="line_id"/>
+                    <field name="total_production_day"/>
+                    <field name="total_downtime_day"/>
+                    <field name="avg_oee_day"/>
+                    <field name="total_incidents"/>
+                    <field name="generation_date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =============== DAILY REPORT - FORM =============== -->
+        <record id="view_cement_daily_report_form" model="ir.ui.view">
+            <field name="name">cement.daily.report.form</field>
+            <field name="model">cement.daily.report</field>
+            <field name="arch" type="xml">
+                <form string="Rapport Journalier de Production">
+                    <header>
+                        <button name="action_generate_pdf"
+                                string="Générer / Regénérer PDF"
+                                type="object"
+                                class="btn-primary"
+                                groups="cement_production_register.group_cement_chef_service"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,generated,sent"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="Identification">
+                                <field name="name" readonly="1"/>
+                                <field name="date"/>
+                                <field name="line_id"/>
+                                <field name="generation_date" readonly="1"/>
+                            </group>
+                            <group string="Totaux Journaliers">
+                                <field name="total_production_day" readonly="1"/>
+                                <field name="total_downtime_day" readonly="1"/>
+                                <field name="avg_oee_day" readonly="1" widget="progressbar"/>
+                                <field name="total_incidents" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Rapport PDF">
+                            <field name="pdf_report" widget="binary"
+                                   filename="pdf_filename" readonly="1"/>
+                            <field name="pdf_filename" readonly="1" invisible="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Registres de Poste">
+                                <field name="register_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="shift_type"/>
+                                        <field name="chef_poste_id"/>
+                                        <field name="total_production"/>
+                                        <field name="total_downtime_hours"/>
+                                        <field name="availability_rate"/>
+                                        <field name="oee"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Détail Arrêts par Type">
+                                <field name="downtime_by_type" readonly="1"
+                                       widget="text"
+                                       string="JSON Détail Arrêts"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- =============== DAILY REPORT - SEARCH =============== -->
+        <record id="view_cement_daily_report_search" model="ir.ui.view">
+            <field name="name">cement.daily.report.search</field>
+            <field name="model">cement.daily.report</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="line_id"/>
+                    <filter string="Générés" name="generated"
+                            domain="[('state', 'in', ['generated', 'sent'])]"/>
+                    <filter string="Ce Mois" name="this_month"
+                            domain="[('date', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Ligne" context="{'group_by': 'line_id'}"/>
+                        <filter string="Date" context="{'group_by': 'date'}"/>
+                        <filter string="État" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cement_daily_report" model="ir.actions.act_window">
+            <field name="name">Rapports Journaliers</field>
+            <field name="res_model">cement.daily.report</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cement_daily_report_search"/>
+        </record>
+
+    </data>
 </odoo>

@@ -130,10 +130,12 @@ class CementSilo(models.Model):
     @api.depends('stock_entry_ids.stock_end_tonnes')
     def _compute_current_stock(self):
         for rec in self:
-            last_entry = self.env['cement.stock.entry'].search([
-                ('silo_id', '=', rec.id),
-                ('register_id.state', 'in', ['validated', 'report_generated']),
-            ], order='register_id.date desc, register_id.shift_type desc', limit=1)
+            last_register = self.env['cement.register'].search([
+                ('state', 'in', ['validated', 'report_generated']),
+                ('stock_entry_ids.silo_id', '=', rec.id),
+            ], order='date desc, shift_type desc', limit=1)
+            last_entry = last_register.stock_entry_ids.filtered(
+                lambda e: e.silo_id.id == rec.id)[:1]
             stock = last_entry.stock_end_tonnes if last_entry else 0.0
             rec.current_stock = stock
             pct = (stock / rec.capacity_tonnes * 100) if rec.capacity_tonnes > 0 else 0.0

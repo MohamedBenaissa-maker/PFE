@@ -1,3 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <!-- =============== PRODUCTION ENTRY - TREE =============== -->
+        <record id="view_cement_production_entry_tree" model="ir.ui.view">
+            <field name="name">cement.production.entry.tree</field>
+            <field name="model">cement.production.entry</field>
+            <field name="arch" type="xml">
+                <tree string="Saisies de Production"
+                      decoration-success="realisation &gt;= 100"
+                      decoration-warning="realisation &gt;= 80 and realisation &lt; 100"
+                      decoration-danger="realisation &lt; 80">
+                    <field name="register_id"/>
+                    <field name="equipment_id"/>
+                    <field name="product_id"/>
+                    <field name="silo_id"/>
+                    <field name="target_quantity"/>
+                    <field name="quantity_produced"/>
+                    <field name="realisation"/>
+                    <field name="quantity_start"/>
+                    <field name="quantity_end"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =============== PRODUCTION ENTRY - FORM =============== -->
+        <record id="view_cement_production_entry_form" model="ir.ui.view">
+            <field name="name">cement.production.entry.form</field>
+            <field name="model">cement.production.entry</field>
+            <field name="arch" type="xml">
+                <form string="Saisie de Production">
+                    <sheet>
+                        <group>
+                            <group string="Identification">
+                                <field name="register_id"/>
+                                <field name="equipment_id"/>
+                                <field name="product_id"/>
+                                <field name="silo_id"/>
+                            </group>
+                            <group string="Quantités">
+                                <field name="target_quantity"/>
+                                <field name="quantity_produced"/>
+                                <field name="realisation" readonly="1" widget="progressbar"/>
+                                <field name="quantity_start"/>
+                                <field name="quantity_end"/>
+                            </group>
+                        </group>
+                        <group string="Temps de Fonctionnement">
+                            <field name="operating_hours_input"/>
+                            <field name="downtime_hours_input"/>
+                        </group>
+                        <group string="Changement Produit"
+                               attrs="{'invisible': [('product_changed', '=', False)]}">
+                            <field name="product_changed"/>
+                            <field name="quantity_before_change"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- =============== STOCK ENTRY - TREE =============== -->
+        <record id="view_cement_stock_entry_tree" model="ir.ui.view">
+            <field name="name">cement.stock.entry.tree</field>
+            <field name="model">cement.stock.entry</field>
+            <field name="arch" type="xml">
+                <tree string="Stocks Fin de Poste"
+                      decoration-danger="stock_difference &lt; 0"
+                      decoration-success="stock_difference &gt;= 0">
+                    <field name="register_id"/>
+                    <field name="silo_id"/>
+                    <field name="product_id"/>
+                    <field name="stock_start_tonnes"/>
+                    <field name="stock_end_tonnes"/>
+                    <field name="stock_difference"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =============== STOCK ENTRY - FORM =============== -->
+        <record id="view_cement_stock_entry_form" model="ir.ui.view">
+            <field name="name">cement.stock.entry.form</field>
+            <field name="model">cement.stock.entry</field>
+            <field name="arch" type="xml">
+                <form string="Stock Fin de Poste">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="register_id"/>
+                                <field name="silo_id"/>
+                                <field name="product_id" readonly="1"/>
+                            </group>
+                            <group string="Stocks">
+                                <field name="stock_start_tonnes"/>
+                                <field name="stock_end_tonnes"/>
+                                <field name="stock_difference" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
 </odoo>

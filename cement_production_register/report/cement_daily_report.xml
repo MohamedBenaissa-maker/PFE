@@ -1,3 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <record id="action_report_daily" model="ir.actions.report">
+            <field name="name">Rapport Journalier de Production</field>
+            <field name="model">cement.daily.report</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">cement_production_register.report_cement_daily_document</field>
+            <field name="report_file">cement_production_register.report_cement_daily_document</field>
+            <field name="binding_model_id" ref="model_cement_daily_report"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+
+    </data>
 </odoo>

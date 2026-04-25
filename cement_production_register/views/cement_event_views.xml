@@ -1,3 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
+
+        <!-- =============== CEMENT EVENT - TREE =============== -->
+        <record id="view_cement_event_tree" model="ir.ui.view">
+            <field name="name">cement.event.tree</field>
+            <field name="model">cement.event</field>
+            <field name="arch" type="xml">
+                <tree string="Événements Machines"
+                      decoration-danger="event_type == 'arret'"
+                      decoration-success="event_type == 'en_service'"
+                      decoration-warning="event_type == 'demarrage'"
+                      decoration-info="event_type == 'delestage'">
+                    <field name="register_id"/>
+                    <field name="equipment_id"/>
+                    <field name="event_type"/>
+                    <field name="start_datetime"/>
+                    <field name="end_datetime"/>
+                    <field name="duration_hours"/>
+                    <field name="stop_type"
+                           attrs="{'invisible': [('event_type', '!=', 'arret')]}"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =============== CEMENT EVENT - FORM =============== -->
+        <record id="view_cement_event_form" model="ir.ui.view">
+            <field name="name">cement.event.form</field>
+            <field name="model">cement.event</field>
+            <field name="arch" type="xml">
+                <form string="Événement Machine">
+                    <sheet>
+                        <group>
+                            <group string="Identification">
+                                <field name="register_id"/>
+                                <field name="equipment_id"/>
+                                <field name="event_type"/>
+                                <field name="start_datetime"/>
+                                <field name="end_datetime"/>
+                                <field name="duration_hours" readonly="1"/>
+                            </group>
+                            <group string="Détails Arrêt"
+                                   attrs="{'invisible': [('event_type', '!=', 'arret')]}">
+                                <field name="stop_type"/>
+                                <field name="incident_sub_type"/>
+                                <field name="description"/>
+                            </group>
+                        </group>
+                        <group string="Démarrage / En Service"
+                               attrs="{'invisible': [('event_type', 'not in', ['demarrage', 'en_service'])]}">
+                            <field name="storage_location_id"/>
+                            <field name="product_out_id"/>
+                        </group>
+                        <group string="Délestage"
+                               attrs="{'invisible': [('event_type', '!=', 'delestage')]}">
+                            <field name="delestage_type"/>
+                        </group>
+                        <group string="Rénassage"
+                               attrs="{'invisible': [('event_type', '!=', 'renassage')]}">
+                            <field name="product_before"/>
+                            <field name="product_after"/>
+                            <field name="renassage_qty_finale"/>
+                        </group>
+                        <group string="Vidange"
+                               attrs="{'invisible': [('event_type', '!=', 'vidange')]}">
+                            <field name="vidange_cause"/>
+                        </group>
+                        <group string="Maintenance">
+                            <field name="maintenance_request_id" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- =============== CEMENT EVENT - SEARCH =============== -->
+        <record id="view_cement_event_search" model="ir.ui.view">
+            <field name="name">cement.event.search</field>
+            <field name="model">cement.event</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="equipment_id"/>
+                    <field name="register_id"/>
+                    <filter string="Arrêts" name="arrets"
+                            domain="[('event_type', '=', 'arret')]"/>
+                    <filter string="Démarrages" name="demarrages"
+                            domain="[('event_type', '=', 'demarrage')]"/>
+                    <filter string="Délestages" name="delestages"
+                            domain="[('event_type', '=', 'delestage')]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Équipement" context="{'group_by': 'equipment_id'}"/>
+                        <filter string="Type" context="{'group_by': 'event_type'}"/>
+                        <filter string="Registre" context="{'group_by': 'register_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cement_event" model="ir.actions.act_window">
+            <field name="name">Événements Machines</field>
+            <field name="res_model">cement.event</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cement_event_search"/>
+        </record>
+
+    </data>
 </odoo>

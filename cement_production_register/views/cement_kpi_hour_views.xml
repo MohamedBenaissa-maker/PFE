@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ════════════════════════════════════════════════════════
+             KPI TYPE — Catalogue
+             ════════════════════════════════════════════════════════ -->
+        <record id="view_cement_kpi_type_tree" model="ir.ui.view">
+            <field name="name">cement.kpi.type.tree</field>
+            <field name="model">cement.kpi.type</field>
+            <field name="arch" type="xml">
+                <tree string="Types de KPI" class="o_cement_tree" editable="bottom">
+                    <field name="sequence" widget="handle"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="unit"/>
+                    <field name="target_min"/>
+                    <field name="target_max"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_type_form" model="ir.ui.view">
+            <field name="name">cement.kpi.type.form</field>
+            <field name="model">cement.kpi.type</field>
+            <field name="arch" type="xml">
+                <form string="Type KPI" class="o_cement_form">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group string="Identification">
+                                <field name="code"/>
+                                <field name="category"/>
+                                <field name="unit"/>
+                                <field name="sequence"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Objectifs">
+                                <field name="target_min"/>
+                                <field name="target_max"/>
+                                <field name="color" widget="color_picker"/>
+                            </group>
+                        </group>
+                        <group string="Description">
+                            <field name="description" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cement_kpi_type" model="ir.actions.act_window">
+            <field name="name">Types de KPI</field>
+            <field name="res_model">cement.kpi.type</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <!-- ════════════════════════════════════════════════════════
+             HEURE RAPPORT — KPI Horaire
+             ════════════════════════════════════════════════════════ -->
+        <record id="view_cement_kpi_hour_tree" model="ir.ui.view">
+            <field name="name">cement.kpi.hour.entry.tree</field>
+            <field name="model">cement.kpi.hour.entry</field>
+            <field name="arch" type="xml">
+                <tree string="KPI Horaires"
+                      class="o_cement_tree"
+                      decoration-success="status == 'ok'"
+                      decoration-warning="status == 'warning'"
+                      decoration-danger="status == 'critical'">
+                    <field name="date"/>
+                    <field name="hour"/>
+                    <field name="line_id"/>
+                    <field name="equipment_id"/>
+                    <field name="kpi_type_id"/>
+                    <field name="kpi_value"/>
+                    <field name="kpi_unit"/>
+                    <field name="target_min"/>
+                    <field name="target_max"/>
+                    <field name="variance_pct" widget="percentage"/>
+                    <field name="status"/>
+                    <field name="user_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_hour_form" model="ir.ui.view">
+            <field name="name">cement.kpi.hour.entry.form</field>
+            <field name="model">cement.kpi.hour.entry</field>
+            <field name="arch" type="xml">
+                <form string="Saisie KPI Horaire" class="o_cement_form">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="display_name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group string="Période">
+                                <field name="date"/>
+                                <field name="hour"/>
+                                <field name="register_id"/>
+                                <field name="line_id" readonly="1"/>
+                            </group>
+                            <group string="KPI">
+                                <field name="equipment_id"/>
+                                <field name="kpi_type_id"/>
+                                <field name="kpi_value"/>
+                                <field name="kpi_unit" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Objectifs &amp; Écart">
+                                <field name="target_min" readonly="1"/>
+                                <field name="target_max" readonly="1"/>
+                                <field name="variance_pct" widget="percentage" readonly="1"/>
+                                <field name="status"/>
+                            </group>
+                            <group string="Saisie">
+                                <field name="user_id" readonly="1"/>
+                                <field name="pdca_cycle_id"/>
+                            </group>
+                        </group>
+                        <group string="Observation">
+                            <field name="observation" nolabel="1"
+                                   placeholder="Notes, remarques, contexte..."/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_hour_search" model="ir.ui.view">
+            <field name="name">cement.kpi.hour.entry.search</field>
+            <field name="model">cement.kpi.hour.entry</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="kpi_type_id"/>
+                    <field name="equipment_id"/>
+                    <field name="line_id"/>
+                    <field name="register_id"/>
+                    <filter string="Conformes" name="ok"
+                            domain="[('status', '=', 'ok')]"/>
+                    <filter string="Alertes" name="warning"
+                            domain="[('status', '=', 'warning')]"/>
+                    <filter string="Critiques" name="critical"
+                            domain="[('status', '=', 'critical')]"/>
+                    <separator/>
+                    <filter string="Aujourd'hui" name="today"
+                            domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter string="Cette Semaine" name="week"
+                            domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Type KPI" context="{'group_by': 'kpi_type_id'}"/>
+                        <filter string="Équipement" context="{'group_by': 'equipment_id'}"/>
+                        <filter string="Date" context="{'group_by': 'date'}"/>
+                        <filter string="Statut" context="{'group_by': 'status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_hour_graph" model="ir.ui.view">
+            <field name="name">cement.kpi.hour.entry.graph</field>
+            <field name="model">cement.kpi.hour.entry</field>
+            <field name="arch" type="xml">
+                <graph string="Évolution KPI Horaire" type="line">
+                    <field name="hour" type="row"/>
+                    <field name="kpi_type_id" type="col"/>
+                    <field name="kpi_value" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_hour_pivot" model="ir.ui.view">
+            <field name="name">cement.kpi.hour.entry.pivot</field>
+            <field name="model">cement.kpi.hour.entry</field>
+            <field name="arch" type="xml">
+                <pivot string="KPI Horaires - Pivot">
+                    <field name="date" type="row"/>
+                    <field name="hour" type="col"/>
+                    <field name="kpi_value" type="measure"/>
+                    <field name="variance_pct" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_cement_kpi_hour" model="ir.actions.act_window">
+            <field name="name">Heure Rapport (KPI Horaires)</field>
+            <field name="res_model">cement.kpi.hour.entry</field>
+            <field name="view_mode">tree,form,graph,pivot</field>
+            <field name="search_view_id" ref="view_cement_kpi_hour_search"/>
+        </record>
+
+
+        <!-- ════════════════════════════════════════════════════════
+             EVENT RAPPORT — KPI Événementiel
+             ════════════════════════════════════════════════════════ -->
+        <record id="view_cement_kpi_event_tree" model="ir.ui.view">
+            <field name="name">cement.kpi.event.entry.tree</field>
+            <field name="model">cement.kpi.event.entry</field>
+            <field name="arch" type="xml">
+                <tree string="KPI Événementiels"
+                      class="o_cement_tree"
+                      decoration-success="status == 'ok'"
+                      decoration-warning="status == 'warning'"
+                      decoration-danger="status == 'critical'">
+                    <field name="event_datetime"/>
+                    <field name="event_id"/>
+                    <field name="equipment_id"/>
+                    <field name="kpi_type_id"/>
+                    <field name="kpi_value"/>
+                    <field name="kpi_unit"/>
+                    <field name="variance_pct" widget="percentage"/>
+                    <field name="status"/>
+                    <field name="user_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_event_form" model="ir.ui.view">
+            <field name="name">cement.kpi.event.entry.form</field>
+            <field name="model">cement.kpi.event.entry</field>
+            <field name="arch" type="xml">
+                <form string="Saisie KPI Événementiel" class="o_cement_form">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="display_name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group string="Événement">
+                                <field name="event_id"/>
+                                <field name="equipment_id" readonly="1"/>
+                                <field name="register_id" readonly="1"/>
+                                <field name="event_datetime" readonly="1"/>
+                            </group>
+                            <group string="KPI">
+                                <field name="kpi_type_id"/>
+                                <field name="kpi_value"/>
+                                <field name="kpi_unit" readonly="1"/>
+                                <field name="variance_pct" widget="percentage" readonly="1"/>
+                                <field name="status"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Cause Racine">
+                                <field name="root_cause" nolabel="1"
+                                       placeholder="5 Pourquoi ? Diagramme Ishikawa…"/>
+                            </group>
+                            <group string="Action Corrective">
+                                <field name="corrective_action" nolabel="1"
+                                       placeholder="Action immédiate à mener..."/>
+                            </group>
+                        </group>
+                        <group string="Observation">
+                            <field name="observation" nolabel="1"/>
+                        </group>
+                        <group>
+                            <field name="pdca_cycle_id"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_event_search" model="ir.ui.view">
+            <field name="name">cement.kpi.event.entry.search</field>
+            <field name="model">cement.kpi.event.entry</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="event_id"/>
+                    <field name="equipment_id"/>
+                    <field name="kpi_type_id"/>
+                    <filter string="Conformes" name="ok"
+                            domain="[('status', '=', 'ok')]"/>
+                    <filter string="Alertes" name="warning"
+                            domain="[('status', '=', 'warning')]"/>
+                    <filter string="Critiques" name="critical"
+                            domain="[('status', '=', 'critical')]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Type KPI" context="{'group_by': 'kpi_type_id'}"/>
+                        <filter string="Équipement" context="{'group_by': 'equipment_id'}"/>
+                        <filter string="Statut" context="{'group_by': 'status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cement_kpi_event" model="ir.actions.act_window">
+            <field name="name">Event Rapport (KPI Événementiels)</field>
+            <field name="res_model">cement.kpi.event.entry</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cement_kpi_event_search"/>
+        </record>
+
+
+        <!-- ════════════════════════════════════════════════════════
+             PDCA CYCLE — Roue de Deming
+             ════════════════════════════════════════════════════════ -->
+        <record id="view_cement_pdca_tree" model="ir.ui.view">
+            <field name="name">cement.pdca.cycle.tree</field>
+            <field name="model">cement.pdca.cycle</field>
+            <field name="arch" type="xml">
+                <tree string="Cycles PDCA"
+                      class="o_cement_tree"
+                      decoration-info="state == 'plan'"
+                      decoration-warning="state == 'do'"
+                      decoration-success="state == 'check' or state == 'act'"
+                      decoration-muted="state in ('done','cancelled')">
+                    <field name="name"/>
+                    <field name="title"/>
+                    <field name="line_id"/>
+                    <field name="equipment_id"/>
+                    <field name="kpi_type_id"/>
+                    <field name="responsible_id"/>
+                    <field name="date_start"/>
+                    <field name="check_realization_pct" widget="progressbar"/>
+                    <field name="check_status"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_cement_pdca_form" model="ir.ui.view">
+            <field name="name">cement.pdca.cycle.form</field>
+            <field name="model">cement.pdca.cycle</field>
+            <field name="arch" type="xml">
+                <form string="Cycle PDCA Deming" class="o_cement_form">
+                    <header>
+                        <button name="action_start_do" string="▶ Démarrer DO"
+                                type="object" class="btn-primary"
+                                attrs="{'invisible': [('state','!=','plan')]}"/>
+                        <button name="action_start_check" string="✓ Passer à CHECK"
+                                type="object" class="btn-primary"
+                                attrs="{'invisible': [('state','!=','do')]}"/>
+                        <button name="action_start_act" string="🔧 Passer à ACT"
+                                type="object" class="btn-primary"
+                                attrs="{'invisible': [('state','!=','check')]}"/>
+                        <button name="action_done" string="✅ Terminer"
+                                type="object" class="btn-success"
+                                attrs="{'invisible': [('state','!=','act')]}"/>
+                        <button name="action_create_next_cycle" string="🔄 Cycle Suivant"
+                                type="object" class="btn-secondary"
+                                attrs="{'invisible': [('state','!=','done')]}"/>
+                        <button name="action_reset" string="↺ Réinitialiser"
+                                type="object"
+                                attrs="{'invisible': [('state','in',['plan'])]}"/>
+                        <button name="action_cancel" string="✗ Annuler"
+                                type="object"
+                                attrs="{'invisible': [('state','in',['done','cancelled'])]}"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="plan,do,check,act,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="title" class="oe_edit_only"/>
+                            <h1><field name="title" placeholder="Ex: Améliorer la disponibilité du Broyeur Cru BC-01"/></h1>
+                            <h3><field name="name" readonly="1"/></h3>
+                        </div>
+                        <group>
+                            <group string="Périmètre">
+                                <field name="line_id"/>
+                                <field name="equipment_id"/>
+                                <field name="kpi_type_id"/>
+                            </group>
+                            <group string="Planning">
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="responsible_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+
+                            <!-- ═══ PHASE 1 : PLAN ═══ -->
+                            <page string="① Plan (Planifier)" name="plan">
+                                <group>
+                                    <group string="Objectif">
+                                        <field name="plan_objective" nolabel="1"
+                                               placeholder="Quel résultat voulons-nous atteindre ?"/>
+                                    </group>
+                                    <group string="Cible">
+                                        <field name="plan_target_value"/>
+                                    </group>
+                                </group>
+                                <group string="Actions Planifiées">
+                                    <field name="plan_actions" nolabel="1"
+                                           placeholder="Liste des actions à mener pour atteindre l'objectif..."/>
+                                </group>
+                                <group string="Ressources">
+                                    <field name="plan_resources" nolabel="1"
+                                           placeholder="Personnel, équipement, budget, temps..."/>
+                                </group>
+                            </page>
+
+                            <!-- ═══ PHASE 2 : DO ═══ -->
+                            <page string="② Do (Réaliser)" name="do">
+                                <group>
+                                    <group string="Période d'Exécution">
+                                        <field name="do_start_date" readonly="1"/>
+                                        <field name="do_end_date" readonly="1"/>
+                                    </group>
+                                    <group string="Mesure">
+                                        <field name="do_actual_value"/>
+                                    </group>
+                                </group>
+                                <group string="Actions Réalisées">
+                                    <field name="do_actions_taken" nolabel="1"
+                                           placeholder="Décrire en détail les actions effectuées..."/>
+                                </group>
+                            </page>
+
+                            <!-- ═══ PHASE 3 : CHECK ═══ -->
+                            <page string="③ Check (Vérifier)" name="check">
+                                <group>
+                                    <group string="Mesure de l'Écart">
+                                        <field name="check_variance" readonly="1"/>
+                                        <field name="check_variance_pct" widget="percentage" readonly="1"/>
+                                        <field name="check_realization_pct" widget="progressbar" readonly="1"/>
+                                        <field name="check_status" readonly="1"/>
+                                    </group>
+                                </group>
+                                <group string="Observations">
+                                    <field name="check_observations" nolabel="1"
+                                           placeholder="Que constatons-nous ? Quels écarts ? Pourquoi ?"/>
+                                </group>
+                                <group string="Cause Racine (si écart)">
+                                    <field name="check_root_cause" nolabel="1"
+                                           placeholder="5 Pourquoi, Ishikawa, Pareto..."/>
+                                </group>
+                            </page>
+
+                            <!-- ═══ PHASE 4 : ACT ═══ -->
+                            <page string="④ Act (Améliorer)" name="act">
+                                <group string="Actions Correctives">
+                                    <field name="act_corrective_actions" nolabel="1"
+                                           placeholder="Quelles actions pour corriger / prévenir ?"/>
+                                </group>
+                                <group string="Standardisation">
+                                    <field name="act_standardization" nolabel="1"
+                                           placeholder="Comment intégrer dans les standards / procédures ?"/>
+                                </group>
+                                <group string="Leçons Apprises">
+                                    <field name="act_lessons_learned" nolabel="1"
+                                           placeholder="Que retenir pour le prochain cycle ?"/>
+                                </group>
+                                <group>
+                                    <field name="act_next_cycle_id" readonly="1"/>
+                                </group>
+                            </page>
+
+                            <!-- ═══ KPIs LIÉS ═══ -->
+                            <page string="KPIs Liés" name="kpis">
+                                <group>
+                                    <group>
+                                        <field name="hour_entry_count" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="event_entry_count" readonly="1"/>
+                                    </group>
+                                </group>
+                                <separator string="KPIs Horaires"/>
+                                <field name="hour_entry_ids">
+                                    <tree>
+                                        <field name="date"/>
+                                        <field name="hour"/>
+                                        <field name="kpi_type_id"/>
+                                        <field name="kpi_value"/>
+                                        <field name="status"/>
+                                    </tree>
+                                </field>
+                                <separator string="KPIs Événementiels"/>
+                                <field name="event_entry_ids">
+                                    <tree>
+                                        <field name="event_datetime"/>
+                                        <field name="event_id"/>
+                                        <field name="kpi_type_id"/>
+                                        <field name="kpi_value"/>
+                                        <field name="status"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_cement_pdca_kanban" model="ir.ui.view">
+            <field name="name">cement.pdca.cycle.kanban</field>
+            <field name="model">cement.pdca.cycle</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column o_cement_kanban">
+                    <field name="state"/>
+                    <field name="title"/>
+                    <field name="kpi_type_id"/>
+                    <field name="responsible_id"/>
+                    <field name="check_realization_pct"/>
+                    <field name="check_status"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="title"/></strong>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div><field name="name"/></div>
+                                    <div><i class="fa fa-bullseye"/> <field name="kpi_type_id"/></div>
+                                    <div><i class="fa fa-user"/> <field name="responsible_id"/></div>
+                                    <div t-if="record.check_realization_pct.raw_value">
+                                        <i class="fa fa-percent"/> Réalisation: <field name="check_realization_pct"/>%
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_cement_pdca_search" model="ir.ui.view">
+            <field name="name">cement.pdca.cycle.search</field>
+            <field name="model">cement.pdca.cycle</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="title"/>
+                    <field name="name"/>
+                    <field name="line_id"/>
+                    <field name="equipment_id"/>
+                    <field name="kpi_type_id"/>
+                    <field name="responsible_id"/>
+                    <filter string="Mes Cycles" name="my_cycles"
+                            domain="[('responsible_id', '=', uid)]"/>
+                    <separator/>
+                    <filter string="Plan" name="plan" domain="[('state','=','plan')]"/>
+                    <filter string="Do" name="do" domain="[('state','=','do')]"/>
+                    <filter string="Check" name="check" domain="[('state','=','check')]"/>
+                    <filter string="Act" name="act" domain="[('state','=','act')]"/>
+                    <filter string="Terminés" name="done" domain="[('state','=','done')]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Phase" context="{'group_by': 'state'}"/>
+                        <filter string="Responsable" context="{'group_by': 'responsible_id'}"/>
+                        <filter string="Ligne" context="{'group_by': 'line_id'}"/>
+                        <filter string="Équipement" context="{'group_by': 'equipment_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_cement_pdca_cycle" model="ir.actions.act_window">
+            <field name="name">Cycle PDCA Deming</field>
+            <field name="res_model">cement.pdca.cycle</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_cement_pdca_search"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Créer un nouveau cycle PDCA (Plan-Do-Check-Act)
+                </p>
+                <p>
+                    La roue de Deming est un cycle d'amélioration continue en 4 phases :
+                    <br/><strong>Plan</strong> : Planifier l'amélioration
+                    <br/><strong>Do</strong> : Réaliser l'action
+                    <br/><strong>Check</strong> : Vérifier les résultats
+                    <br/><strong>Act</strong> : Standardiser ou améliorer
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

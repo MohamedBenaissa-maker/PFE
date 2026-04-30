@@ -1,0 +1,508 @@
+/* =====================================================================
+   CEMENT PRODUCTION REGISTER — Modern 2026 UI Theme
+   Glassmorphism + gradients + soft shadows + micro-animations
+   ===================================================================== */
+
+// ─── Design tokens ──────────────────────────────────────────────────
+$cem-primary:   #1E40AF;   // deep industrial blue
+$cem-primary-2: #3B82F6;
+$cem-accent:    #06B6D4;   // cyan
+$cem-accent-2:  #8B5CF6;   // violet
+$cem-success:   #10B981;
+$cem-warning:   #F59E0B;
+$cem-danger:    #EF4444;
+$cem-bg:        #F1F5F9;
+$cem-bg-2:      #E2E8F0;
+$cem-surface:   #FFFFFF;
+$cem-glass:     rgba(255, 255, 255, .72);
+$cem-border:    rgba(15, 23, 42, .08);
+$cem-text:      #0F172A;
+$cem-muted:     #64748B;
+
+$cem-radius:    14px;
+$cem-radius-lg: 20px;
+$cem-radius-xl: 28px;
+
+$cem-shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+$cem-shadow:    0 1px 3px rgba(15,23,42,.06), 0 8px 24px -8px rgba(15,23,42,.10);
+$cem-shadow-h:  0 4px 12px rgba(15,23,42,.08), 0 16px 40px -12px rgba(30,64,175,.20);
+$cem-shadow-xl: 0 8px 32px rgba(30,64,175,.22);
+
+$cem-gradient-primary: linear-gradient(135deg, #1E40AF 0%, #3B82F6 50%, #06B6D4 100%);
+$cem-gradient-success: linear-gradient(135deg, #059669 0%, #10B981 100%);
+$cem-gradient-warning: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+$cem-gradient-danger:  linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+$cem-gradient-accent:  linear-gradient(135deg, #06B6D4 0%, #8B5CF6 100%);
+
+// ─── Global app shell ───────────────────────────────────────────────
+.o_cement_app {
+    background: linear-gradient(180deg, $cem-bg 0%, $cem-bg-2 100%);
+    min-height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+// ─── Hero header ────────────────────────────────────────────────────
+.o_cement_hero {
+    position: relative;
+    padding: 28px 32px 32px;
+    margin: 0 0 8px;
+    background: $cem-gradient-primary;
+    color: #fff;
+    border-radius: 0 0 $cem-radius-xl $cem-radius-xl;
+    overflow: hidden;
+    box-shadow: $cem-shadow-xl;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -40%; right: -10%;
+        width: 480px; height: 480px;
+        background: radial-gradient(circle, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 60%);
+        pointer-events: none;
+    }
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -50%; left: 20%;
+        width: 360px; height: 360px;
+        background: radial-gradient(circle, rgba(6,182,212,.30) 0%, rgba(6,182,212,0) 60%);
+        pointer-events: none;
+    }
+
+    .hero_eyebrow {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .14em;
+        opacity: .85;
+        margin-bottom: 4px;
+    }
+    .hero_title {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -.02em;
+        margin: 0;
+        text-shadow: 0 2px 8px rgba(0,0,0,.18);
+    }
+    .hero_subtitle {
+        font-size: 14px;
+        opacity: .9;
+        margin-top: 6px;
+    }
+}
+
+// ─── KPI tile grid ──────────────────────────────────────────────────
+.o_cement_kpi_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    padding: 20px 24px;
+}
+
+.o_cement_kpi_tile {
+    position: relative;
+    background: $cem-glass;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: $cem-radius-lg;
+    padding: 20px 22px;
+    box-shadow: $cem-shadow;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 60%);
+        pointer-events: none;
+        opacity: .8;
+    }
+    &::after {
+        content: '';
+        position: absolute;
+        right: -40px; top: -40px;
+        width: 140px; height: 140px;
+        background: $cem-gradient-primary;
+        border-radius: 50%;
+        opacity: .08;
+        filter: blur(8px);
+        transition: opacity .25s ease;
+    }
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: $cem-shadow-h;
+        border-color: rgba(59, 130, 246, .35);
+        &::after { opacity: .14; }
+    }
+
+    .kpi_label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        color: $cem-muted;
+        margin-bottom: 6px;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+    }
+    .kpi_value {
+        font-size: 32px;
+        font-weight: 800;
+        color: $cem-text;
+        line-height: 1.05;
+        letter-spacing: -.025em;
+        position: relative;
+        z-index: 1;
+        background: $cem-gradient-primary;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        .o_field_widget { display: inline; }
+    }
+    .kpi_unit {
+        font-size: 14px;
+        color: $cem-muted;
+        margin-left: 6px;
+        font-weight: 600;
+        -webkit-text-fill-color: $cem-muted;
+    }
+    .kpi_subtext {
+        margin-top: 10px;
+        font-size: 12px;
+        color: $cem-muted;
+        position: relative;
+        z-index: 1;
+    }
+    .kpi_icon {
+        position: absolute;
+        right: 18px; top: 18px;
+        width: 44px; height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #fff;
+        background: $cem-gradient-primary;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(30,64,175,.32);
+        z-index: 1;
+    }
+
+    // Variants
+    &.kpi_success {
+        &::after { background: $cem-gradient-success; }
+        .kpi_value { background: $cem-gradient-success; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .kpi_icon  { background: $cem-gradient-success; box-shadow: 0 6px 16px rgba(16,185,129,.32); }
+    }
+    &.kpi_warning {
+        &::after { background: $cem-gradient-warning; }
+        .kpi_value { background: $cem-gradient-warning; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .kpi_icon  { background: $cem-gradient-warning; box-shadow: 0 6px 16px rgba(245,158,11,.32); }
+    }
+    &.kpi_danger {
+        &::after { background: $cem-gradient-danger; }
+        .kpi_value { background: $cem-gradient-danger; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .kpi_icon  { background: $cem-gradient-danger; box-shadow: 0 6px 16px rgba(239,68,68,.32); }
+    }
+    &.kpi_accent {
+        &::after { background: $cem-gradient-accent; }
+        .kpi_value { background: $cem-gradient-accent; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .kpi_icon  { background: $cem-gradient-accent; box-shadow: 0 6px 16px rgba(139,92,246,.32); }
+    }
+}
+
+// ─── Quick-action button row ────────────────────────────────────────
+.o_cement_actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    padding: 8px 24px 24px;
+
+    .btn {
+        background: $cem-surface;
+        color: $cem-text;
+        border: 1px solid $cem-border;
+        border-radius: $cem-radius;
+        padding: 14px 18px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: $cem-shadow-sm;
+        transition: all .18s ease;
+        text-align: left;
+
+        &:hover {
+            background: $cem-gradient-primary;
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: $cem-shadow-h;
+        }
+    }
+}
+
+// ─── Embedded graph dashlets in dashboard ───────────────────────────
+.o_cement_graphs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 18px;
+    padding: 0 24px 24px;
+
+    .o_cement_graph_card {
+        background: $cem-surface;
+        border: 1px solid $cem-border;
+        border-radius: $cem-radius-lg;
+        padding: 18px 20px 6px;
+        box-shadow: $cem-shadow;
+        min-height: 360px;
+        transition: box-shadow .2s ease;
+
+        &:hover { box-shadow: $cem-shadow-h; }
+
+        .graph_header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+
+            .graph_title {
+                font-weight: 700;
+                font-size: 15px;
+                color: $cem-text;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .graph_icon {
+                    width: 30px; height: 30px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: $cem-gradient-primary;
+                    color: #fff;
+                    border-radius: 8px;
+                    font-size: 13px;
+                }
+            }
+            .graph_subtitle {
+                font-size: 11px;
+                color: $cem-muted;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+// ─── Section title ──────────────────────────────────────────────────
+.o_cement_section_title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: $cem-muted;
+    padding: 14px 24px 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, $cem-bg-2 0%, transparent 100%);
+    }
+}
+
+// ─── Status badges ──────────────────────────────────────────────────
+.o_cement_badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    line-height: 1.6;
+
+    &.badge_draft        { background: #ECEFF4; color: #475569; }
+    &.badge_in_progress  { background: rgba(245,158,11,.14); color: #B45309; }
+    &.badge_completed    { background: rgba(59,130,246,.14); color: $cem-primary; }
+    &.badge_validated    { background: rgba(16,185,129,.14); color: $cem-success; }
+    &.badge_report       { background: rgba(139,92,246,.14); color: #6D28D9; }
+}
+
+// ─── Silo kanban (modern fill bar) ──────────────────────────────────
+.o_cement_silo_card {
+    background: $cem-surface;
+    border: 1px solid $cem-border;
+    border-radius: $cem-radius;
+    padding: 16px 18px;
+    box-shadow: $cem-shadow-sm;
+    transition: all .2s ease;
+
+    &:hover {
+        box-shadow: $cem-shadow-h;
+        transform: translateY(-2px);
+    }
+
+    .silo_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 10px;
+
+        .silo_name { font-weight: 700; color: $cem-text; font-size: 15px; letter-spacing: -.01em; }
+        .silo_code { font-size: 11px; color: $cem-muted; background: $cem-bg; padding: 2px 8px; border-radius: 999px; }
+    }
+    .silo_capacity {
+        font-size: 12px;
+        color: $cem-muted;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .silo_bar {
+        height: 12px;
+        background: $cem-bg-2;
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.06);
+
+        .silo_fill {
+            height: 100%;
+            background: $cem-gradient-success;
+            border-radius: 999px;
+            transition: width .4s cubic-bezier(.4,0,.2,1);
+            box-shadow: 0 0 8px rgba(16,185,129,.4);
+        }
+        &.bar_warning .silo_fill {
+            background: $cem-gradient-warning;
+            box-shadow: 0 0 8px rgba(245,158,11,.4);
+        }
+        &.bar_full .silo_fill {
+            background: $cem-gradient-danger;
+            box-shadow: 0 0 12px rgba(239,68,68,.5);
+            animation: cem-pulse 1.6s ease-in-out infinite;
+        }
+    }
+    .silo_pct {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: $cem-text;
+    }
+}
+
+@keyframes cem-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .75; }
+}
+
+// ─── Shift group kanban ─────────────────────────────────────────────
+.o_cement_shift_card {
+    background: $cem-surface;
+    border-left: 4px solid;
+    border-image: $cem-gradient-primary 1;
+    border-radius: $cem-radius;
+    padding: 16px 18px;
+    box-shadow: $cem-shadow-sm;
+    transition: all .2s ease;
+
+    &:hover { box-shadow: $cem-shadow-h; transform: translateX(2px); }
+
+    .shift_title  { font-weight: 700; font-size: 15px; color: $cem-text; }
+    .shift_chef   { font-size: 12px; color: $cem-muted; margin-top: 4px; }
+    .shift_count  {
+        font-size: 11px;
+        background: $cem-gradient-primary;
+        color: #fff;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-weight: 700;
+    }
+}
+
+// ─── Form-view header polish ────────────────────────────────────────
+.o_form_view .o_form_statusbar {
+    background: $cem-surface;
+    border-bottom: 1px solid $cem-border;
+    padding: 10px 14px;
+    border-radius: $cem-radius $cem-radius 0 0;
+
+    .o_statusbar_buttons .btn-primary {
+        background: $cem-gradient-primary;
+        border: none;
+        font-weight: 700;
+        padding: 8px 18px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(30,64,175,.28);
+        transition: all .15s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(30,64,175,.36);
+        }
+    }
+    .o_statusbar_buttons .btn-success {
+        background: $cem-gradient-success;
+        border: none;
+        font-weight: 700;
+        padding: 8px 18px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(16,185,129,.28);
+    }
+}
+
+// ─── Progressbar widget recolor ─────────────────────────────────────
+.o_progressbar .o_progressbar_complete {
+    background: $cem-gradient-primary;
+    border-radius: 999px;
+    box-shadow: 0 0 8px rgba(59,130,246,.35);
+}
+
+// ─── Section headings ───────────────────────────────────────────────
+.oe_title h1 {
+    color: $cem-text;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+// ─── Notebook tabs ──────────────────────────────────────────────────
+.o_form_view .o_notebook .nav-tabs {
+    border-bottom: 2px solid $cem-border;
+    padding: 0 8px;
+
+    & > li > a {
+        color: $cem-muted;
+        font-weight: 600;
+        border: none;
+        border-bottom: 3px solid transparent;
+        padding: 12px 18px;
+        transition: all .15s ease;
+
+        &:hover { color: $cem-primary-2; background: rgba(59,130,246,.06); }
+    }
+    & > li.active > a {
+        color: $cem-primary;
+        border-bottom-color: $cem-primary-2;
+        background: transparent;
+        font-weight: 700;
+    }
+}
+
+// ─── Sheet container card-look ──────────────────────────────────────
+.o_form_view .o_form_sheet {
+    background: $cem-surface;
+    border-radius: $cem-radius-lg;
+    box-shadow: $cem-shadow;
+    border: 1px solid $cem-border;
+}
+
+// ─── List row hover ─────────────────────────────────────────────────
+.o_list_view tbody tr:hover {
+    background: rgba(59,130,246,.04) !important;
+}
+

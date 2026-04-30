@@ -7,7 +7,7 @@
             <field name="name">cement.line.tree</field>
             <field name="model">cement.line</field>
             <field name="arch" type="xml">
-                <tree string="Lignes de Production">
+                <tree string="Lignes de Production" class="o_cement_tree">
                     <field name="code"/>
                     <field name="name"/>
                     <field name="active"/>
@@ -19,7 +19,7 @@
             <field name="name">cement.line.form</field>
             <field name="model">cement.line</field>
             <field name="arch" type="xml">
-                <form string="Ligne de Production">
+                <form string="Ligne de Production" class="o_cement_form">
                     <sheet>
                         <div class="oe_button_box" name="button_box"/>
                         <div class="oe_title">
@@ -69,7 +69,7 @@
             <field name="name">cement.line.kanban</field>
             <field name="model">cement.line</field>
             <field name="arch" type="xml">
-                <kanban class="o_kanban_small_column" default_group_by="active">
+                <kanban class="o_kanban_small_column o_cement_kanban" default_group_by="active">
                     <field name="name"/>
                     <field name="code"/>
                     <field name="color"/>
@@ -100,7 +100,7 @@
             <field name="name">cement.zone.tree</field>
             <field name="model">cement.zone</field>
             <field name="arch" type="xml">
-                <tree string="Zones">
+                <tree string="Zones" class="o_cement_tree">
                     <field name="code"/>
                     <field name="name"/>
                     <field name="line_id"/>
@@ -114,7 +114,7 @@
             <field name="name">cement.zone.form</field>
             <field name="model">cement.zone</field>
             <field name="arch" type="xml">
-                <form string="Zone">
+                <form string="Zone" class="o_cement_form">
                     <sheet>
                         <div class="oe_title">
                             <label for="name" class="oe_edit_only"/>
@@ -159,7 +159,7 @@
             <field name="name">cement.equipment.tree</field>
             <field name="model">cement.equipment</field>
             <field name="arch" type="xml">
-                <tree string="Équipements">
+                <tree string="Équipements" class="o_cement_tree">
                     <field name="code"/>
                     <field name="name"/>
                     <field name="line_id"/>
@@ -178,7 +178,7 @@
             <field name="name">cement.equipment.form</field>
             <field name="model">cement.equipment</field>
             <field name="arch" type="xml">
-                <form string="Équipement">
+                <form string="Équipement" class="o_cement_form">
                     <sheet>
                         <div class="oe_title">
                             <label for="name" class="oe_edit_only"/>
@@ -263,6 +263,7 @@
             <field name="model">cement.silo</field>
             <field name="arch" type="xml">
                 <tree string="Silos"
+                      class="o_cement_tree"
                       colors="red:state=='full';orange:state=='warning';green:state=='normal'">
                     <field name="code"/>
                     <field name="name"/>
@@ -281,7 +282,7 @@
             <field name="name">cement.silo.form</field>
             <field name="model">cement.silo</field>
             <field name="arch" type="xml">
-                <form string="Silo">
+                <form string="Silo" class="o_cement_form">
                     <sheet>
                         <div class="oe_title">
                             <label for="name" class="oe_edit_only"/>
@@ -311,7 +312,7 @@
             <field name="name">cement.silo.kanban</field>
             <field name="model">cement.silo</field>
             <field name="arch" type="xml">
-                <kanban default_group_by="state" class="o_kanban_small_column">
+                <kanban default_group_by="state" class="o_kanban_small_column o_cement_kanban o_silo_kanban">
                     <field name="name"/>
                     <field name="code"/>
                     <field name="current_stock"/>
@@ -321,17 +322,23 @@
                     <field name="product_id"/>
                     <templates>
                         <t t-name="kanban-box">
-                            <div class="oe_kanban_card oe_kanban_global_click">
-                                <div class="o_kanban_record_top">
-                                    <strong><field name="name"/></strong>
-                                    <small class="text-muted"><field name="code"/></small>
+                            <div class="oe_kanban_global_click o_cement_silo_card">
+                                <div class="silo_header">
+                                    <span class="silo_name"><field name="name"/></span>
+                                    <span class="silo_code"><field name="code"/></span>
                                 </div>
-                                <div>Produit : <field name="product_id"/></div>
-                                <div>
-                                    Stock : <field name="current_stock"/> / <field name="capacity_tonnes"/> t
+                                <div class="silo_capacity">
+                                    <i class="fa fa-cube"/>
+                                    <field name="product_id"/>
                                 </div>
-                                <div>
-                                    <field name="fill_percentage" widget="progressbar"/>
+                                <div class="silo_capacity">
+                                    <field name="current_stock"/> / <field name="capacity_tonnes"/> t
+                                </div>
+                                <div t-attf-class="silo_bar #{record.state.raw_value == 'full' ? 'bar_full' : record.state.raw_value == 'warning' ? 'bar_warning' : ''}">
+                                    <div class="silo_fill" t-attf-style="width: #{record.fill_percentage.raw_value &gt; 100 ? 100 : record.fill_percentage.raw_value}%;"/>
+                                </div>
+                                <div class="silo_pct">
+                                    <field name="fill_percentage"/> %
                                 </div>
                             </div>
                         </t>
@@ -351,7 +358,7 @@
             <field name="name">cement.incident.type.tree</field>
             <field name="model">cement.incident.type</field>
             <field name="arch" type="xml">
-                <tree string="Types d'Arrêts / Incidents" editable="bottom">
+                <tree string="Types d'Arrêts / Incidents" class="o_cement_tree" editable="bottom">
                     <field name="code"/>
                     <field name="name"/>
                     <field name="category"/>
@@ -366,7 +373,7 @@
             <field name="name">cement.incident.type.form</field>
             <field name="model">cement.incident.type</field>
             <field name="arch" type="xml">
-                <form string="Type d'Arrêt">
+                <form string="Type d'Arrêt" class="o_cement_form">
                     <sheet>
                         <group>
                             <group>

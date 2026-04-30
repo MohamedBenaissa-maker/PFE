@@ -8,6 +8,7 @@
             <field name="model">cement.event</field>
             <field name="arch" type="xml">
                 <tree string="Événements Machines"
+                      class="o_cement_tree"
                       decoration-danger="event_type == 'arret'"
                       decoration-success="event_type == 'en_service'"
                       decoration-warning="event_type == 'demarrage'"
@@ -30,7 +31,7 @@
             <field name="name">cement.event.form</field>
             <field name="model">cement.event</field>
             <field name="arch" type="xml">
-                <form string="Événement Machine">
+                <form string="Événement Machine" class="o_cement_form">
                     <sheet>
                         <group>
                             <group string="Identification">

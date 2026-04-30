@@ -57,6 +57,27 @@ class CementRegister(models.Model):
     remarques = fields.Text('Remarques Générales')
     incoming_consigne = fields.Text('Consignes Reçues (Poste Précédent)')
 
+    # ─── Direct Refs (Phase 2 - PFE Enhancement) ────────────────
+    silo_id = fields.Many2one('cement.silo', 'Silo Principal',
+                              domain="[('line_id','=',line_id)]")
+    zone_id = fields.Many2one('cement.zone', 'Zone',
+                              domain="[('line_id','=',line_id)]")
+    product_id = fields.Many2one('product.product', 'Produit Principal')
+    notebook_type_id = fields.Many2one('cement.notebook.type', 'Type Carnet')
+    attachment_ids = fields.Many2many(
+        'ir.attachment',
+        'cement_register_attachment_rel',
+        'register_id', 'attachment_id',
+        string='Pièces Jointes')
+    attachment_count = fields.Integer(
+        'Nombre Pièces Jointes',
+        compute='_compute_attachment_count', store=True)
+
+    @api.depends('attachment_ids')
+    def _compute_attachment_count(self):
+        for rec in self:
+            rec.attachment_count = len(rec.attachment_ids)
+
     # ─── Computed KPIs ──────────────────────────────────────────
     total_production = fields.Float('Production Totale (tonnes)',
                                     compute='_compute_kpis', store=True, digits=(12, 2))
@@ -81,7 +102,34 @@ class CementRegister(models.Model):
         if vals.get('name', '/') == '/':
             seq = self.env['ir.sequence'].next_by_code('cement.register')
             vals['name'] = seq or '/'
-        return super(CementRegister, self).create(vals)
+        rec = super(CementRegister, self).create(vals)
+        # Phase 2 PFE: auto-create "Started" daily report on draft creation
+        rec._ensure_started_report()
+        return rec
+
+    def _ensure_started_report(self):
+        """Create or update a daily report in 'started' state when a draft
+        register is created. This pre-validated report is the starting point
+        and will be promoted to 'generated' when shifts are validated."""
+        for rec in self:
+            if not rec.date or not rec.line_id:
+                continue
+            existing = self.env['cement.daily.report'].search([
+                ('date', '=', rec.date),
+                ('line_id', '=', rec.line_id.id),
+            ], limit=1)
+            if existing:
+                if existing.state == 'draft':
+                    existing.write({'state': 'started'})
+                if not rec.daily_report_id:
+                    rec.daily_report_id = existing.id
+            else:
+                report = self.env['cement.daily.report'].create({
+                    'date': rec.date,
+                    'line_id': rec.line_id.id,
+                    'state': 'started',
+                })
+                rec.daily_report_id = report.id
 
     @api.depends('name', 'line_id', 'date', 'shift_type')
     def _compute_display_name(self):

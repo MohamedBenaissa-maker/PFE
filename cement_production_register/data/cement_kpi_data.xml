@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- =============== SEQUENCE PDCA CYCLE =============== -->
+        <record id="seq_cement_pdca_cycle" model="ir.sequence">
+            <field name="name">Cycle PDCA Cimenterie</field>
+            <field name="code">cement.pdca.cycle</field>
+            <field name="prefix">PDCA/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- =============== KPI TYPES — DEFAULT CATALOG =============== -->
+        <record id="kpi_type_oee_global" model="cement.kpi.type">
+            <field name="name">OEE Global</field>
+            <field name="code">OEE_GLOBAL</field>
+            <field name="category">oee</field>
+            <field name="unit">pct</field>
+            <field name="target_min">75.0</field>
+            <field name="target_max">100.0</field>
+            <field name="sequence">10</field>
+            <field name="description">OEE = Disponibilité × Performance × Qualité</field>
+        </record>
+
+        <record id="kpi_type_disponibilite" model="cement.kpi.type">
+            <field name="name">Disponibilité</field>
+            <field name="code">DISPO</field>
+            <field name="category">disponibilite</field>
+            <field name="unit">pct</field>
+            <field name="target_min">85.0</field>
+            <field name="target_max">100.0</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="kpi_type_performance" model="cement.kpi.type">
+            <field name="name">Performance</field>
+            <field name="code">PERF</field>
+            <field name="category">performance</field>
+            <field name="unit">pct</field>
+            <field name="target_min">80.0</field>
+            <field name="target_max">100.0</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="kpi_type_qualite" model="cement.kpi.type">
+            <field name="name">Taux Qualité</field>
+            <field name="code">QUAL</field>
+            <field name="category">qualite</field>
+            <field name="unit">pct</field>
+            <field name="target_min">95.0</field>
+            <field name="target_max">100.0</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="kpi_type_panne_h" model="cement.kpi.type">
+            <field name="name">Heures de Panne</field>
+            <field name="code">PANNE_H</field>
+            <field name="category">panne</field>
+            <field name="unit">hours</field>
+            <field name="target_min">0.0</field>
+            <field name="target_max">2.0</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="kpi_type_casse_count" model="cement.kpi.type">
+            <field name="name">Nombre de Casses</field>
+            <field name="code">CASSE_NB</field>
+            <field name="category">casse</field>
+            <field name="unit">count</field>
+            <field name="target_min">0.0</field>
+            <field name="target_max">1.0</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <record id="kpi_type_production_h" model="cement.kpi.type">
+            <field name="name">Production Horaire</field>
+            <field name="code">PROD_H</field>
+            <field name="category">performance</field>
+            <field name="unit">tonnes</field>
+            <field name="target_min">90.0</field>
+            <field name="target_max">120.0</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <record id="kpi_type_energie" model="cement.kpi.type">
+            <field name="name">Consommation Énergie</field>
+            <field name="code">ENERGIE</field>
+            <field name="category">performance</field>
+            <field name="unit">kwh</field>
+            <field name="target_min">0.0</field>
+            <field name="target_max">100.0</field>
+            <field name="sequence">80</field>
+        </record>
+
+    </data>
+</odoo>

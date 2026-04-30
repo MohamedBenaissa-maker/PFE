@@ -7,7 +7,7 @@
             <field name="name">cement.register.form</field>
             <field name="model">cement.register</field>
             <field name="arch" type="xml">
-                <form string="Registre de Poste">
+                <form string="Registre de Poste" class="o_cement_form">
                     <header>
                         <button name="action_start"
                                 string="Démarrer le Poste"
@@ -65,6 +65,17 @@
                             <group string="Équipements du Poste">
                                 <field name="equipment_ids" widget="many2many_tags"
                                        domain="[('line_id', '=', line_id)]"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Références Directes">
+                                <field name="zone_id"/>
+                                <field name="silo_id"/>
+                                <field name="product_id"/>
+                                <field name="notebook_type_id"/>
+                            </group>
+                            <group string="Pièces Jointes">
+                                <field name="attachment_ids" widget="many2many_binary"/>
                             </group>
                         </group>
                         <notebook>
@@ -246,6 +257,7 @@
             <field name="model">cement.register</field>
             <field name="arch" type="xml">
                 <tree string="Registres de Poste"
+                      class="o_cement_tree"
                       decoration-danger="state == 'cancelled'"
                       decoration-success="state in ('validated', 'report_generated')"
                       decoration-warning="state == 'chef_validation'"
@@ -256,10 +268,12 @@
                     <field name="shift_type"/>
                     <field name="shift_group_id"/>
                     <field name="chef_poste_id"/>
-                    <field name="total_production"/>
-                    <field name="total_downtime_hours"/>
-                    <field name="availability_rate"/>
-                    <field name="oee"/>
+                    <field name="zone_id"/>
+                    <field name="total_production" sum="Total"/>
+                    <field name="total_downtime_hours" sum="Total"/>
+                    <field name="availability_rate" widget="progressbar"/>
+                    <field name="oee" widget="progressbar"/>
+                    <field name="attachment_count" string="Pièces"/>
                     <field name="state"/>
                 </tree>
             </field>
@@ -276,10 +290,32 @@
                     <field name="line_id"/>
                     <field name="chef_poste_id"/>
                     <field name="shift_group_id"/>
+                    <field name="zone_id"/>
+                    <field name="silo_id"/>
+                    <field name="product_id"/>
+                    <field name="notebook_type_id"/>
                     <filter string="Mes Registres" name="my_registers"
                             domain="[('created_by', '=', uid)]"/>
+                    <filter string="Avec Pièces Jointes" name="has_attachments"
+                            domain="[('attachment_count', '&gt;', 0)]"/>
+                    <separator/>
+                    <!-- ─── Pro Date Range Filters ─── -->
                     <filter string="Aujourd'hui" name="today"
                             domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter string="Hier" name="yesterday"
+                            domain="[('date', '=', (context_today() - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="7 Derniers Jours" name="last_7_days"
+                            domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Cette Semaine" name="this_week"
+                            domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Ce Mois" name="this_month"
+                            domain="[('date', '&gt;=', context_today().replace(day=1).strftime('%Y-%m-%d'))]"/>
+                    <filter string="30 Derniers Jours" name="last_30_days"
+                            domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Ce Trimestre" name="this_quarter"
+                            domain="[('date', '&gt;=', context_today().replace(day=1, month=((context_today().month - 1) // 3) * 3 + 1).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Cette Année" name="this_year"
+                            domain="[('date', '&gt;=', context_today().replace(day=1, month=1).strftime('%Y-%m-%d'))]"/>
                     <separator/>
                     <filter string="Brouillon" name="draft"
                             domain="[('state', '=', 'draft')]"/>
@@ -302,6 +338,8 @@
                         <filter string="Type de Poste" context="{'group_by': 'shift_type'}"/>
                         <filter string="État" context="{'group_by': 'state'}"/>
                         <filter string="Groupe" context="{'group_by': 'shift_group_id'}"/>
+                        <filter string="Zone" context="{'group_by': 'zone_id'}"/>
+                        <filter string="Type Carnet" context="{'group_by': 'notebook_type_id'}"/>
                     </group>
                 </search>
             </field>

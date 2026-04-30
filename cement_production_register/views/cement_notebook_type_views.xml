@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- =============== TYPE CARNET - TREE =============== -->
+        <record id="view_cement_notebook_type_tree" model="ir.ui.view">
+            <field name="name">cement.notebook.type.tree</field>
+            <field name="model">cement.notebook.type</field>
+            <field name="arch" type="xml">
+                <tree string="Types de Carnet" class="o_cement_tree" editable="bottom">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="description"/>
+                    <field name="color" widget="color_picker"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- =============== TYPE CARNET - FORM =============== -->
+        <record id="view_cement_notebook_type_form" model="ir.ui.view">
+            <field name="name">cement.notebook.type.form</field>
+            <field name="model">cement.notebook.type</field>
+            <field name="arch" type="xml">
+                <form string="Type de Carnet" class="o_cement_form">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Ex: Carnet Maintenance Préventive"/></h1>
+                        </div>
+                        <group>
+                            <group string="Identification">
+                                <field name="code"/>
+                                <field name="category"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Apparence">
+                                <field name="color" widget="color_picker"/>
+                            </group>
+                        </group>
+                        <group string="Description">
+                            <field name="description" nolabel="1"
+                                   placeholder="Description détaillée du type de carnet..."/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- =============== TYPE CARNET - SEARCH =============== -->
+        <record id="view_cement_notebook_type_search" model="ir.ui.view">
+            <field name="name">cement.notebook.type.search</field>
+            <field name="model">cement.notebook.type</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="description"/>
+                    <filter string="Actifs" name="active"
+                            domain="[('active', '=', True)]"/>
+                    <separator/>
+                    <filter string="Type Réseau" name="cat_reseau"
+                            domain="[('category', '=', 'reseau')]"/>
+                    <filter string="Type Entité" name="cat_entite"
+                            domain="[('category', '=', 'entite')]"/>
+                    <filter string="Type Équipement" name="cat_equipement"
+                            domain="[('category', '=', 'equipement')]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter string="Catégorie" context="{'group_by': 'category'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =============== ACTION =============== -->
+        <record id="action_cement_notebook_type" model="ir.actions.act_window">
+            <field name="name">Types de Carnet</field>
+            <field name="res_model">cement.notebook.type</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cement_notebook_type_search"/>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Créer un nouveau type de carnet.
+                </p>
+                <p>
+                    Les types de carnet permettent de classifier les registres par
+                    type (réseau, entité, équipement) pour faciliter le filtrage et
+                    l'analyse.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

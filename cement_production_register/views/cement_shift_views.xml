@@ -7,7 +7,7 @@
             <field name="name">cement.shift.group.tree</field>
             <field name="model">cement.shift.group</field>
             <field name="arch" type="xml">
-                <tree string="Groupes de Quart">
+                <tree string="Groupes de Quart" class="o_cement_tree">
                     <field name="code"/>
                     <field name="name"/>
                     <field name="chef_poste_id"/>
@@ -20,7 +20,7 @@
             <field name="name">cement.shift.group.form</field>
             <field name="model">cement.shift.group</field>
             <field name="arch" type="xml">
-                <form string="Groupe de Quart">
+                <form string="Groupe de Quart" class="o_cement_form">
                     <sheet>
                         <div class="oe_title">
                             <label for="name" class="oe_edit_only"/>
@@ -64,22 +64,25 @@
             <field name="name">cement.shift.group.kanban</field>
             <field name="model">cement.shift.group</field>
             <field name="arch" type="xml">
-                <kanban class="o_kanban_small_column" default_group_by="active">
+                <kanban class="o_kanban_small_column o_cement_kanban o_shift_kanban" default_group_by="active">
                     <field name="name"/>
                     <field name="code"/>
                     <field name="chef_poste_id"/>
                     <field name="color"/>
                     <templates>
                         <t t-name="kanban-box">
-                            <div t-attf-class="oe_kanban_card oe_kanban_global_click oe_kanban_color_#{kanban_getcolor(record.color.raw_value)}">
+                            <div class="oe_kanban_global_click o_cement_shift_card">
                                 <div class="o_kanban_record_top">
                                     <div class="o_kanban_record_headings">
-                                        <strong class="o_kanban_record_title"><field name="name"/></strong>
-                                        <small class="text-muted"><field name="code"/></small>
+                                        <div class="shift_title">
+                                            <i class="fa fa-users"/>
+                                            <field name="name"/>
+                                        </div>
+                                        <div class="shift_chef">
+                                            Chef : <field name="chef_poste_id"/>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="o_kanban_record_body">
-                                    <div>Chef de Poste : <field name="chef_poste_id"/></div>
+                                    <span class="shift_count"><field name="code"/></span>
                                 </div>
                             </div>
                         </t>
@@ -100,6 +103,7 @@
             <field name="model">cement.shift.rotation</field>
             <field name="arch" type="xml">
                 <tree string="Planning Rotations"
+                      class="o_cement_tree"
                       colors="blue:shift_type=='matin';orange:shift_type=='apres_midi';purple:shift_type=='nuit';grey:shift_type=='repos'">
                     <field name="date"/>
                     <field name="group_id"/>
@@ -114,7 +118,7 @@
             <field name="name">cement.shift.rotation.form</field>
             <field name="model">cement.shift.rotation</field>
             <field name="arch" type="xml">
-                <form string="Rotation de Poste">
+                <form string="Rotation de Poste" class="o_cement_form">
                     <sheet>
                         <group>
                             <group>

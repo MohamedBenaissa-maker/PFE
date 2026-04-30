@@ -106,6 +106,49 @@
                   action="action_cement_event"
                   sequence="20"/>
 
+        <menuitem id="menu_cement_register_analytics"
+                  name="Analyse Production (Graph/Pivot)"
+                  parent="menu_cement_analytics"
+                  action="action_cement_register_analytics"
+                  sequence="30"/>
+
+        <menuitem id="menu_cement_event_analytics"
+                  name="Analyse Evenements (Graph/Pivot)"
+                  parent="menu_cement_analytics"
+                  action="action_cement_event_analytics"
+                  sequence="40"/>
+
+        <menuitem id="menu_cement_production_analytics"
+                  name="Production par Produit"
+                  parent="menu_cement_analytics"
+                  action="action_cement_production_analytics"
+                  sequence="50"/>
+
+        <!-- =============== KPI MANUELS / PDCA DEMING =============== -->
+        <menuitem id="menu_cement_kpi_root"
+                  name="KPI &amp; PDCA Deming"
+                  parent="menu_cement_root"
+                  sequence="50"
+                  groups="cement_production_register.group_cement_chef_poste"/>
+
+        <menuitem id="menu_cement_kpi_hour"
+                  name="Heure Rapport (KPI Horaires)"
+                  parent="menu_cement_kpi_root"
+                  action="action_cement_kpi_hour"
+                  sequence="10"/>
+
+        <menuitem id="menu_cement_kpi_event"
+                  name="Event Rapport (KPI Événements)"
+                  parent="menu_cement_kpi_root"
+                  action="action_cement_kpi_event"
+                  sequence="20"/>
+
+        <menuitem id="menu_cement_pdca_cycle"
+                  name="Cycles PDCA (Roue Deming)"
+                  parent="menu_cement_kpi_root"
+                  action="action_cement_pdca_cycle"
+                  sequence="30"/>
+
         <!-- =============== CONFIGURATION =============== -->
         <menuitem id="menu_cement_config"
                   name="Configuration"
@@ -142,6 +185,18 @@
                   parent="menu_cement_config"
                   action="action_cement_incident_type"
                   sequence="50"/>
+
+        <menuitem id="menu_cement_notebook_type"
+                  name="Types de Carnet"
+                  parent="menu_cement_config"
+                  action="action_cement_notebook_type"
+                  sequence="60"/>
+
+        <menuitem id="menu_cement_kpi_type"
+                  name="Types de KPI"
+                  parent="menu_cement_config"
+                  action="action_cement_kpi_type"
+                  sequence="70"/>
 
     </data>
 </odoo>

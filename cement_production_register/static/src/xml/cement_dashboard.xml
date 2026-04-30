@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="CementDashboard">
+        <div class="o_cement_dash">
+
+            <!-- Header bar -->
+            <div class="o_cd_header">
+                <div class="o_cd_header_left">
+                    <div class="o_cd_app_badge"><i class="fa fa-industry"/></div>
+                    <div>
+                        <div class="o_cd_h_title">Tableau de Bord Cimenterie</div>
+                        <div class="o_cd_h_sub">Suivi temps reel des registres de production</div>
+                    </div>
+                </div>
+                <div class="o_cd_header_right">
+                    <span class="o_cd_chip"><i class="fa fa-calendar"/> 7 derniers jours</span>
+                    <button class="btn o_cd_refresh o_cement_refresh">
+                        <i class="fa fa-refresh"/> Actualiser
+                    </button>
+                </div>
+            </div>
+
+            <!-- Counter cards row (clickable drill-downs via data-drill) -->
+            <div class="o_cd_grid o_cd_grid_4">
+                <div class="o_cd_card o_cd_metric metric_indigo" data-drill="cement.register:state:in_progress" title="Voir les registres en cours">
+                    <div class="metric_icon"><i class="fa fa-play-circle"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value"><span class="kv" data-key="active_registers">0</span></div>
+                        <div class="metric_label">Registres en Cours</div>
+                    </div>
+                </div>
+                <div class="o_cd_card o_cd_metric metric_blue" data-drill="cement.event:event_type:arret" title="Voir les arrets / incidents">
+                    <div class="metric_icon"><i class="fa fa-exclamation-triangle"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value"><span class="kv" data-key="today_incidents">0</span></div>
+                        <div class="metric_label">Incidents Aujourd'hui</div>
+                    </div>
+                </div>
+                <div class="o_cd_card o_cd_metric metric_green" data-drill="action_cement_register_today" title="Voir les registres du jour">
+                    <div class="metric_icon"><i class="fa fa-cubes"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value">
+                            <span class="kv" data-key="today_production">0</span><span class="metric_unit">t</span>
+                        </div>
+                        <div class="metric_label">Production du Jour</div>
+                    </div>
+                </div>
+                <div class="o_cd_card o_cd_metric metric_violet" data-drill="action_cement_register_analytics" title="Analyse production mensuelle">
+                    <div class="metric_icon"><i class="fa fa-calendar-check-o"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value">
+                            <span class="kv" data-key="month_production">0</span><span class="metric_unit">t</span>
+                        </div>
+                        <div class="metric_label">Production du Mois</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_cd_grid o_cd_grid_4">
+                <div class="o_cd_card o_cd_metric metric_cyan" data-drill="action_cement_kpi_equipment" title="Detail OEE par equipement">
+                    <div class="metric_icon"><i class="fa fa-tachometer"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value">
+                            <span class="kv" data-key="today_oee">0</span><span class="metric_unit">%</span>
+                        </div>
+                        <div class="metric_label">OEE Moyen Aujourd'hui</div>
+                    </div>
+                </div>
+                <div class="o_cd_card o_cd_metric metric_orange" data-drill="action_cement_event_analytics" title="Analyse temps d'arret">
+                    <div class="metric_icon"><i class="fa fa-clock-o"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value">
+                            <span class="kv" data-key="today_downtime">0</span><span class="metric_unit">h</span>
+                        </div>
+                        <div class="metric_label">Arret du Jour</div>
+                    </div>
+                </div>
+                <div class="o_cd_card o_cd_metric metric_amber" data-drill="cement.silo:state:warning" title="Voir les silos en alerte">
+                    <div class="metric_icon"><i class="fa fa-database"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value"><span class="kv" data-key="silos_warning">0</span></div>
+                        <div class="metric_label">Silos en Alerte</div>
+                    </div>
+                </div>
+                <div class="o_cd_card o_cd_metric metric_red" data-drill="cement.silo:state:full" title="Voir les silos pleins">
+                    <div class="metric_icon"><i class="fa fa-exclamation-circle"/></div>
+                    <div class="metric_body">
+                        <div class="metric_value"><span class="kv" data-key="silos_full">0</span></div>
+                        <div class="metric_label">Silos Pleins</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Big chart row: 2/3 + 1/3 -->
+            <div class="o_cd_grid o_cd_grid_3to2">
+
+                <div class="o_cd_card o_cd_chart">
+                    <div class="cd_chart_head">
+                        <div class="cd_chart_title">
+                            <i class="fa fa-line-chart cd_t_icon"/>
+                            Production &amp; Arrets - 7 Derniers Jours
+                        </div>
+                        <div class="cd_chart_legend">
+                            <span class="leg"><span class="leg_dot" style="background:#3B82F6"/>Production (t)</span>
+                            <span class="leg"><span class="leg_dot" style="background:#F59E0B"/>Arret (h)</span>
+                        </div>
+                    </div>
+                    <svg class="chart_svg" data-chart="production_trend"/>
+                </div>
+
+                <div class="o_cd_card o_cd_chart">
+                    <div class="cd_chart_head">
+                        <div class="cd_chart_title">
+                            <i class="fa fa-bar-chart cd_t_icon"/>
+                            OEE par Ligne
+                        </div>
+                        <div class="cd_chart_legend">
+                            <span class="leg"><span class="leg_dot" style="background:#06B6D4"/>%</span>
+                        </div>
+                    </div>
+                    <svg class="chart_svg" data-chart="oee_per_line"/>
+                </div>
+
+            </div>
+
+            <!-- Bottom 3 chart row -->
+            <div class="o_cd_grid o_cd_grid_3">
+
+                <div class="o_cd_card o_cd_chart">
+                    <div class="cd_chart_head">
+                        <div class="cd_chart_title">
+                            <i class="fa fa-pie-chart cd_t_icon"/>
+                            Arrets par Type
+                        </div>
+                        <div class="cd_chart_sub">30 derniers jours</div>
+                    </div>
+                    <svg class="chart_svg" data-chart="downtime_by_type"/>
+                </div>
+
+                <div class="o_cd_card o_cd_chart">
+                    <div class="cd_chart_head">
+                        <div class="cd_chart_title">
+                            <i class="fa fa-pie-chart cd_t_icon"/>
+                            Distribution des Evenements
+                        </div>
+                        <div class="cd_chart_sub">Tous types - 30 jours</div>
+                    </div>
+                    <svg class="chart_svg" data-chart="events_by_type"/>
+                </div>
+
+                <div class="o_cd_card o_cd_chart">
+                    <div class="cd_chart_head">
+                        <div class="cd_chart_title">
+                            <i class="fa fa-database cd_t_icon"/>
+                            Niveau des Silos
+                        </div>
+                        <div class="cd_chart_sub">Remplissage en %</div>
+                    </div>
+                    <svg class="chart_svg" data-chart="silo_levels"/>
+                </div>
+
+            </div>
+
+            <!-- Single bar at bottom: production by shift -->
+            <div class="o_cd_grid o_cd_grid_1">
+                <div class="o_cd_card o_cd_chart">
+                    <div class="cd_chart_head">
+                        <div class="cd_chart_title">
+                            <i class="fa fa-bar-chart cd_t_icon"/>
+                            Production par Type de Poste
+                        </div>
+                        <div class="cd_chart_sub">Matin / Apres-Midi / Nuit (7 derniers jours)</div>
+                    </div>
+                    <svg class="chart_svg" data-chart="production_by_shift"/>
+                </div>
+            </div>
+
+            <!-- Quick action chips -->
+            <div class="o_cd_quickbar">
+                <button class="btn o_cement_quick" data-action="action_cement_register_form"><i class="fa fa-plus-circle"/> Nouveau Registre</button>
+                <button class="btn o_cement_quick" data-action="action_cement_register_list"><i class="fa fa-list-alt"/> Tous les Registres</button>
+                <button class="btn o_cement_quick" data-action="action_cement_register_today"><i class="fa fa-clock-o"/> Registres du Jour</button>
+                <button class="btn o_cement_quick" data-action="action_cement_daily_report"><i class="fa fa-file-text-o"/> Rapport du Jour</button>
+                <button class="btn o_cement_quick" data-action="action_cement_register_analytics"><i class="fa fa-line-chart"/> Analyse Production</button>
+                <button class="btn o_cement_quick" data-action="action_cement_event_analytics"><i class="fa fa-bar-chart"/> Analyse Evenements</button>
+                <button class="btn o_cement_quick" data-action="action_cement_kpi_equipment"><i class="fa fa-trophy"/> KPI Equipements</button>
+                <button class="btn o_cement_quick" data-action="action_cement_silo"><i class="fa fa-database"/> Etat des Silos</button>
+                <button class="btn o_cement_quick" data-action="action_cement_shift_rotation"><i class="fa fa-calendar"/> Planning Rotations</button>
+                <button class="btn o_cement_quick" data-action="action_cement_notebook_type"><i class="fa fa-book"/> Types de Carnet</button>
+                <button class="btn o_cement_quick" data-action="action_cement_line"><i class="fa fa-cog"/> Configuration</button>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

@@ -33,9 +33,25 @@ class CementDailyReport(models.Model):
     generation_date = fields.Datetime('Date Génération', readonly=True)
     state = fields.Selection([
         ('draft', 'Brouillon'),
+        ('started', 'Démarré'),
         ('generated', 'Généré'),
         ('sent', 'Envoyé'),
     ], default='draft', track_visibility='onchange')
+
+    # ─── Phase 2 PFE: pre-validated "started" report ────────────
+    is_started = fields.Boolean(
+        'Pré-validé (Démarré)',
+        compute='_compute_is_started', store=True,
+        help="Vrai si au moins un poste brouillon existe pour cette date/ligne, "
+             "sans poste validé.")
+
+    @api.depends('register_ids.state')
+    def _compute_is_started(self):
+        for rec in self:
+            states = set(rec.register_ids.mapped('state'))
+            has_validated = bool(states & {'validated', 'report_generated'})
+            has_draft = bool(states & {'draft', 'in_progress', 'chef_validation'})
+            rec.is_started = has_draft and not has_validated
 
     @api.depends('date', 'line_id')
     def _compute_name(self):

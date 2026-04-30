@@ -8,6 +8,7 @@
             <field name="model">cement.production.entry</field>
             <field name="arch" type="xml">
                 <tree string="Saisies de Production"
+                      class="o_cement_tree"
                       decoration-success="realisation &gt;= 100"
                       decoration-warning="realisation &gt;= 80 and realisation &lt; 100"
                       decoration-danger="realisation &lt; 80">
@@ -29,7 +30,7 @@
             <field name="name">cement.production.entry.form</field>
             <field name="model">cement.production.entry</field>
             <field name="arch" type="xml">
-                <form string="Saisie de Production">
+                <form string="Saisie de Production" class="o_cement_form">
                     <sheet>
                         <group>
                             <group string="Identification">
@@ -66,6 +67,7 @@
             <field name="model">cement.stock.entry</field>
             <field name="arch" type="xml">
                 <tree string="Stocks Fin de Poste"
+                      class="o_cement_tree"
                       decoration-danger="stock_difference &lt; 0"
                       decoration-success="stock_difference &gt;= 0">
                     <field name="register_id"/>
@@ -83,7 +85,7 @@
             <field name="name">cement.stock.entry.form</field>
             <field name="model">cement.stock.entry</field>
             <field name="arch" type="xml">
-                <form string="Stock Fin de Poste">
+                <form string="Stock Fin de Poste" class="o_cement_form">
                     <sheet>
                         <group>
                             <group>

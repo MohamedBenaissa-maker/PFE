@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ========================================================
+             CEMENT REGISTER — Graph + Pivot
+             Production trends by date / shift / line
+             ======================================================== -->
+        <record id="view_cement_register_graph" model="ir.ui.view">
+            <field name="name">cement.register.graph</field>
+            <field name="model">cement.register</field>
+            <field name="arch" type="xml">
+                <graph string="Production par Poste" type="bar" stacked="1">
+                    <field name="date" type="row" interval="day"/>
+                    <field name="shift_type" type="col"/>
+                    <field name="total_production" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_register_graph_oee" model="ir.ui.view">
+            <field name="name">cement.register.graph.oee</field>
+            <field name="model">cement.register</field>
+            <field name="arch" type="xml">
+                <graph string="Évolution OEE" type="line">
+                    <field name="date" type="row" interval="day"/>
+                    <field name="line_id" type="col"/>
+                    <field name="oee" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_register_pivot" model="ir.ui.view">
+            <field name="name">cement.register.pivot</field>
+            <field name="model">cement.register</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse Production">
+                    <field name="line_id" type="row"/>
+                    <field name="date" type="col" interval="week"/>
+                    <field name="total_production" type="measure"/>
+                    <field name="total_downtime_hours" type="measure"/>
+                    <field name="oee" type="measure"/>
+                    <field name="availability_rate" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_cement_register_calendar" model="ir.ui.view">
+            <field name="name">cement.register.calendar</field>
+            <field name="model">cement.register</field>
+            <field name="arch" type="xml">
+                <calendar string="Calendrier des Postes"
+                          date_start="shift_start"
+                          date_stop="shift_end"
+                          color="line_id"
+                          mode="week">
+                    <field name="display_name"/>
+                    <field name="shift_type"/>
+                    <field name="state"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="action_cement_register_analytics" model="ir.actions.act_window">
+            <field name="name">Analyse Production</field>
+            <field name="res_model">cement.register</field>
+            <field name="view_mode">graph,pivot,calendar,tree,form</field>
+        </record>
+
+
+        <!-- ========================================================
+             CEMENT EVENT — Graph + Pivot
+             Downtime analysis by stop type / equipment
+             ======================================================== -->
+        <record id="view_cement_event_graph" model="ir.ui.view">
+            <field name="name">cement.event.graph</field>
+            <field name="model">cement.event</field>
+            <field name="arch" type="xml">
+                <graph string="Temps d'Arrêt par Type" type="pie">
+                    <field name="stop_type"/>
+                    <field name="duration_hours" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_event_graph_eq" model="ir.ui.view">
+            <field name="name">cement.event.graph.equipment</field>
+            <field name="model">cement.event</field>
+            <field name="arch" type="xml">
+                <graph string="Arrêts par Équipement" type="bar">
+                    <field name="equipment_id" type="row"/>
+                    <field name="event_type" type="col"/>
+                    <field name="duration_hours" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_event_pivot" model="ir.ui.view">
+            <field name="name">cement.event.pivot</field>
+            <field name="model">cement.event</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse Événements">
+                    <field name="equipment_id" type="row"/>
+                    <field name="event_type" type="col"/>
+                    <field name="duration_hours" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_cement_event_analytics" model="ir.actions.act_window">
+            <field name="name">Analyse Événements</field>
+            <field name="res_model">cement.event</field>
+            <field name="view_mode">graph,pivot,tree,form</field>
+        </record>
+
+
+        <!-- ========================================================
+             KPI EQUIPMENT — Graph + Pivot
+             Monthly OEE evolution per equipment
+             ======================================================== -->
+        <record id="view_cement_kpi_graph" model="ir.ui.view">
+            <field name="name">cement.kpi.equipment.graph</field>
+            <field name="model">cement.kpi.equipment</field>
+            <field name="arch" type="xml">
+                <graph string="OEE Mensuel" type="line">
+                    <field name="month" type="row"/>
+                    <field name="equipment_id" type="col"/>
+                    <field name="avg_oee" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_graph_mtbf" model="ir.ui.view">
+            <field name="name">cement.kpi.equipment.graph.mtbf</field>
+            <field name="model">cement.kpi.equipment</field>
+            <field name="arch" type="xml">
+                <graph string="MTBF / MTTR" type="bar">
+                    <field name="equipment_id" type="row"/>
+                    <field name="mtbf" type="measure"/>
+                    <field name="mttr" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_kpi_pivot" model="ir.ui.view">
+            <field name="name">cement.kpi.equipment.pivot</field>
+            <field name="model">cement.kpi.equipment</field>
+            <field name="arch" type="xml">
+                <pivot string="KPI Mensuels">
+                    <field name="equipment_id" type="row"/>
+                    <field name="month" type="col"/>
+                    <field name="avg_oee" type="measure"/>
+                    <field name="avg_availability" type="measure"/>
+                    <field name="total_production" type="measure"/>
+                    <field name="total_downtime" type="measure"/>
+                    <field name="mtbf" type="measure"/>
+                    <field name="mttr" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Modern kanban view for KPI equipment cards -->
+        <record id="view_cement_kpi_equipment_kanban" model="ir.ui.view">
+            <field name="name">cement.kpi.equipment.kanban</field>
+            <field name="model">cement.kpi.equipment</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kpi_kanban" default_order="month desc, equipment_id">
+                    <field name="equipment_id"/>
+                    <field name="month"/>
+                    <field name="avg_oee"/>
+                    <field name="avg_availability"/>
+                    <field name="total_production"/>
+                    <field name="total_downtime"/>
+                    <field name="mtbf"/>
+                    <field name="mttr"/>
+                    <field name="nb_incidents"/>
+                    <field name="worst_stop_type"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="o_kpi_card oe_kanban_global_click">
+                                <div class="o_kpi_top">
+                                    <div class="o_kpi_eq">
+                                        <i class="fa fa-cog o_kpi_eq_ico"/>
+                                        <div>
+                                            <div class="o_kpi_eq_name"><field name="equipment_id"/></div>
+                                            <div class="o_kpi_eq_month"><field name="month"/></div>
+                                        </div>
+                                    </div>
+                                    <span t-attf-class="o_kpi_badge #{record.nb_incidents.raw_value &gt; 5 ? 'badge_danger' : record.nb_incidents.raw_value &gt; 0 ? 'badge_warn' : 'badge_ok'}">
+                                        <i class="fa fa-exclamation-circle"/>
+                                        <field name="nb_incidents"/> incidents
+                                    </span>
+                                </div>
+
+                                <div class="o_kpi_main">
+                                    <div class="o_kpi_metric">
+                                        <div class="m_label">OEE</div>
+                                        <div class="m_value"><field name="avg_oee"/><span class="m_unit">%</span></div>
+                                        <div class="m_bar">
+                                            <div class="m_fill m_fill_oee" t-attf-style="width: #{record.avg_oee.raw_value &gt; 100 ? 100 : record.avg_oee.raw_value}%;"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_kpi_metric">
+                                        <div class="m_label">Disponibilité</div>
+                                        <div class="m_value"><field name="avg_availability"/><span class="m_unit">%</span></div>
+                                        <div class="m_bar">
+                                            <div class="m_fill m_fill_avail" t-attf-style="width: #{record.avg_availability.raw_value &gt; 100 ? 100 : record.avg_availability.raw_value}%;"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="o_kpi_stats">
+                                    <div class="stat">
+                                        <i class="fa fa-cubes"/>
+                                        <div class="s_val"><field name="total_production"/> t</div>
+                                        <div class="s_lbl">Production</div>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="fa fa-clock-o"/>
+                                        <div class="s_val"><field name="total_downtime"/> h</div>
+                                        <div class="s_lbl">Arrêt</div>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="fa fa-line-chart"/>
+                                        <div class="s_val"><field name="mtbf"/> h</div>
+                                        <div class="s_lbl">MTBF</div>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="fa fa-wrench"/>
+                                        <div class="s_val"><field name="mttr"/> h</div>
+                                        <div class="s_lbl">MTTR</div>
+                                    </div>
+                                </div>
+
+                                <div class="o_kpi_footer" t-if="record.worst_stop_type.raw_value">
+                                    <i class="fa fa-warning"/>
+                                    Cause principale: <strong><field name="worst_stop_type"/></strong>
+                                </div>
+
+                                <div class="o_kpi_actions">
+                                    <button name="action_refresh" type="object" class="btn btn-link o_kpi_refresh">
+                                        <i class="fa fa-refresh"/> Actualiser
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Extend the existing kpi_equipment action to include kanban + graph/pivot -->
+        <record id="action_cement_kpi_equipment" model="ir.actions.act_window">
+            <field name="name">KPI Équipements</field>
+            <field name="res_model">cement.kpi.equipment</field>
+            <field name="view_mode">kanban,graph,pivot,tree,form</field>
+            <field name="search_view_id" ref="view_cement_kpi_equipment_search"/>
+        </record>
+
+
+        <!-- ========================================================
+             CEMENT SILO — Graph (fill levels)
+             ======================================================== -->
+        <record id="view_cement_silo_graph" model="ir.ui.view">
+            <field name="name">cement.silo.graph</field>
+            <field name="model">cement.silo</field>
+            <field name="arch" type="xml">
+                <graph string="Niveau de Remplissage des Silos" type="bar">
+                    <field name="name" type="row"/>
+                    <field name="fill_percentage" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Override the silo action to include graph view -->
+        <record id="action_cement_silo" model="ir.actions.act_window">
+            <field name="name">Silos</field>
+            <field name="res_model">cement.silo</field>
+            <field name="view_mode">kanban,graph,tree,form</field>
+        </record>
+
+
+        <!-- ========================================================
+             PRODUCTION ENTRY — Graph (production by product)
+             ======================================================== -->
+        <record id="view_cement_production_graph" model="ir.ui.view">
+            <field name="name">cement.production.entry.graph</field>
+            <field name="model">cement.production.entry</field>
+            <field name="arch" type="xml">
+                <graph string="Production par Produit" type="bar" stacked="1">
+                    <field name="product_id" type="row"/>
+                    <field name="equipment_id" type="col"/>
+                    <field name="quantity_produced" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_cement_production_pivot" model="ir.ui.view">
+            <field name="name">cement.production.entry.pivot</field>
+            <field name="model">cement.production.entry</field>
+            <field name="arch" type="xml">
+                <pivot string="Production par Produit">
+                    <field name="product_id" type="row"/>
+                    <field name="silo_id" type="col"/>
+                    <field name="quantity_produced" type="measure"/>
+                    <field name="realisation" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_cement_production_analytics" model="ir.actions.act_window">
+            <field name="name">Analyse Production par Produit</field>
+            <field name="res_model">cement.production.entry</field>
+            <field name="view_mode">graph,pivot,tree,form</field>
+        </record>
+
+    </data>
+</odoo>

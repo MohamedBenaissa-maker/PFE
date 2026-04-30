@@ -1,0 +1,631 @@
+' =====================================================================
+' Cement Production Register — UML Diagrams (PlantUML)
+' Render online: https://www.plantuml.com/plantuml/uml/
+' Or VS Code: install "PlantUML" extension, then Alt+D to preview.
+' =====================================================================
+
+
+' =====================================================================
+' DIAGRAM 1 — CLASS DIAGRAM (Domain Model)
+' =====================================================================
+@startuml class_diagram
+title Cement Production Register — Class Diagram
+
+skinparam class {
+    BackgroundColor<<config>>     #E8F4FD
+    BackgroundColor<<core>>       #FFF3CD
+    BackgroundColor<<entry>>      #D4EDDA
+    BackgroundColor<<analytics>>  #F8D7DA
+    BackgroundColor<<schedule>>   #E2D9F3
+    BackgroundColor<<external>>   #EEEEEE
+    ArrowColor                    #555555
+}
+
+' ─── Configuration ──────────────────────────────────────────────────
+class CementLine <<config>> {
+    + name : Char
+    + code : Char
+    + color : Integer
+    + description : Text
+    + active : Boolean
+}
+
+class CementZone <<config>> {
+    + name : Char
+    + code : Char
+    + zone_type : Selection
+    + active : Boolean
+}
+
+class CementEquipment <<config>> {
+    + name : Char
+    + code : Char
+    + equipment_type : Selection
+    + theoretical_capacity : Float
+    + active : Boolean
+    --
+    / mtbf : Float (computed)
+    / mttr : Float (computed)
+    / total_failures : Integer (computed)
+    / total_downtime : Float (computed)
+    / availability_rate : Float (computed)
+    --
+    + _compute_kpis()
+}
+
+class CementSilo <<config>> {
+    + name : Char
+    + code : Char
+    + capacity_tonnes : Float
+    + warning_threshold_pct : Float
+    --
+    / current_stock : Float (computed)
+    / fill_percentage : Float (computed)
+    / state : {normal,warning,full}
+    --
+    + _compute_current_stock()
+}
+
+class CementIncidentType <<config>> {
+    + code : Char
+    + name : Char
+    + category : {programmed,maintenance,incident,process}
+    + requires_description : Boolean
+    + requires_dropdown : Boolean
+    + color : Integer
+}
+
+' ─── Shift planning ─────────────────────────────────────────────────
+class CementShiftGroup <<schedule>> {
+    + name : Char
+    + code : Char
+    + color : Integer
+    + active : Boolean
+}
+
+class CementShiftRotation <<schedule>> {
+    + date : Date
+    + shift_type : {matin,apres_midi,nuit}
+}
+
+' ─── Core register (the central document) ───────────────────────────
+class CementRegister <<core>> {
+    + name : Char
+    + display_name : Char
+    + date : Date
+    + shift_type : {matin,apres_midi,nuit}
+    + shift_start : Datetime
+    + shift_end : Datetime
+    + state : {draft,in_progress,completed,validated,report_generated}
+    + remarques : Text
+    + incoming_consigne : Text
+    + chef_validation_date : Datetime
+    + chef_signature : Char
+    + pdf_report : Binary
+    --
+    / total_production : Float (computed)
+    / total_downtime_hours : Float (computed)
+    / operating_hours : Float (computed)
+    / availability_rate : Float (computed)
+    / oee : Float (computed)
+    --
+    + action_start()
+    + action_complete()
+    + action_validate()
+    + action_generate_pdf()
+    + _check_daily_report_trigger()
+    + _check_no_overlap()
+}
+
+' ─── Shift entries ──────────────────────────────────────────────────
+class CementProductionEntry <<entry>> {
+    + operating_hours_input : Float
+    + downtime_hours_input : Float
+    + quantity_produced : Float
+    + quantity_start : Float
+    + quantity_end : Float
+    + target_quantity : Float
+    + product_changed : Boolean
+    + quantity_before_change : Float
+    --
+    / realisation : Float (computed)
+    --
+    + _compute_realisation()
+}
+
+class CementStockEntry <<entry>> {
+    + stock_start_tonnes : Float
+    + stock_end_tonnes : Float
+    --
+    / stock_difference : Float (computed)
+    --
+    + _compute_diff()
+}
+
+class CementEvent <<entry>> {
+    + event_type : {arret,demarrage,delestage,en_service,renassage,vidange}
+    + start_datetime : Datetime
+    + end_datetime : Datetime
+    + description : Text
+    + incident_sub_type : Selection
+    + delestage_type : {total,partiel}
+    + renassage_qty_finale : Float
+    + vidange_cause : Text
+    --
+    / duration_hours : Float (computed)
+    --
+    + _compute_duration()
+    + _check_renassage_rule()
+    + _check_stop_required_fields()
+    + action_create_maintenance_request()
+}
+
+class CementConsigne <<entry>> {
+    + consigne_type : {handover,security,maintenance,quality,production}
+    + content : Text
+    + priority : {low,normal,high,critical}
+    + acknowledged : Boolean
+    + acknowledged_date : Datetime
+    --
+    + action_acknowledge()
+}
+
+' ─── Analytics / Reporting ──────────────────────────────────────────
+class CementDailyReport <<analytics>> {
+    + name : Char
+    + date : Date
+    + total_production_day : Float
+    + total_downtime_day : Float
+    + avg_oee_day : Float
+    + total_incidents : Integer
+    + downtime_by_type : Text (JSON)
+    + pdf_report : Binary
+    + state : {draft,generated,sent}
+    --
+    + _compute_daily_totals()
+    + action_generate_pdf()
+    + action_send_email()
+}
+
+class CementKpiEquipment <<analytics>> {
+    + month : Char (YYYY-MM)
+    + display_name : Char
+    + avg_oee : Float
+    + avg_availability : Float
+    + total_production : Float
+    + total_downtime : Float
+    + mtbf : Float
+    + mttr : Float
+    + nb_incidents : Integer
+    + worst_stop_type : Char
+    --
+    + refresh_month(month)
+    + cron_refresh_previous_month()
+}
+
+' ─── External Odoo models ───────────────────────────────────────────
+class HrEmployee <<external>> {
+    + name : Char
+    + user_id : res.users
+}
+
+class ResUsers <<external>> {
+    + login : Char
+    + name : Char
+    + groups_id : res.groups
+}
+
+class ProductProduct <<external>> {
+    + name : Char
+    + default_code : Char
+}
+
+class MaintenanceRequest <<external>> {
+    + name : Char
+    + maintenance_type : Selection
+}
+
+' ─── Relationships ─────────────────────────────────────────────────
+CementLine "1" *-- "many" CementZone : zone_ids
+CementLine "1" *-- "many" CementEquipment : equipment_ids
+CementZone "1" *-- "many" CementEquipment
+CementEquipment "many" -- "many" CementSilo : silo_ids
+CementEquipment "many" -- "many" ProductProduct : product_ids
+CementSilo "many" --> "1" ProductProduct : product_id
+
+CementShiftGroup "1" *-- "many" CementShiftRotation : rotation_ids
+CementShiftGroup "many" --> "1" HrEmployee : chef_poste_id
+CementShiftGroup "many" -- "many" HrEmployee : operator_ids
+CementShiftRotation "many" --> "1" CementLine : line_id
+CementShiftRotation "0..1" --> "1" CementRegister : register_id
+
+CementRegister "many" --> "1" CementLine : line_id
+CementRegister "many" --> "1" CementShiftGroup : shift_group_id
+CementRegister "many" --> "1" HrEmployee : chef_poste_id
+CementRegister "many" -- "many" HrEmployee : operator_ids
+CementRegister "many" --> "1" ResUsers : created_by
+CementRegister "many" -- "many" CementEquipment : equipment_ids
+CementRegister "many" --> "0..1" CementDailyReport : daily_report_id
+
+CementRegister "1" *-- "many" CementEvent : event_ids
+CementRegister "1" *-- "many" CementProductionEntry : production_entry_ids
+CementRegister "1" *-- "many" CementStockEntry : stock_entry_ids
+CementRegister "1" *-- "many" CementConsigne : consigne_ids
+
+CementEvent "many" --> "1" CementEquipment : equipment_id
+CementEvent "many" --> "0..1" CementIncidentType : stop_type
+CementEvent "many" --> "0..1" CementSilo : storage_location_id
+CementEvent "many" --> "0..1" ProductProduct : product_out_id
+CementEvent "many" --> "0..1" ProductProduct : product_before
+CementEvent "many" --> "0..1" ProductProduct : product_after
+CementEvent "many" --> "0..1" MaintenanceRequest : maintenance_request_id
+
+CementProductionEntry "many" --> "1" CementEquipment : equipment_id
+CementProductionEntry "many" --> "1" ProductProduct : product_id
+CementProductionEntry "many" --> "1" CementSilo : silo_id
+
+CementStockEntry "many" --> "1" CementSilo : silo_id
+CementStockEntry "many" --> "1" ProductProduct : product_id
+
+CementConsigne "many" --> "1" ResUsers : author_id
+CementConsigne "many" --> "0..1" ResUsers : acknowledged_by
+
+CementDailyReport "many" --> "1" CementLine : line_id
+CementDailyReport "1" o-- "many" CementRegister : register_ids
+
+CementKpiEquipment "many" --> "1" CementEquipment : equipment_id
+@enduml
+
+
+' =====================================================================
+' DIAGRAM 2 — USE CASE DIAGRAM (Roles & Functions)
+' =====================================================================
+@startuml use_case_diagram
+title Cement Production Register — Use Case Diagram
+
+left to right direction
+skinparam actorStyle awesome
+
+actor "Opérateur" as OP
+actor "Chef de Poste" as CP
+actor "Chef de Service" as CS
+actor "Chef de Département" as CD
+actor "Administrateur Cimenterie" as ADM
+
+' Role hierarchy via implied_ids
+CP   --|> OP
+CS   --|> CP
+CD   --|> CS
+ADM  --|> CD
+
+rectangle "Production Register System" {
+    usecase "Créer Registre de Poste"            as UC1
+    usecase "Démarrer Poste"                     as UC2
+    usecase "Saisir Production"                  as UC3
+    usecase "Enregistrer Événement Machine"      as UC4
+    usecase "Saisir Stock Silo"                  as UC5
+    usecase "Lire Consignes Reçues"              as UC6
+    usecase "Terminer Poste"                     as UC7
+
+    usecase "Rédiger Consigne pour suivant"      as UC8
+    usecase "Acquitter Consigne"                 as UC9
+    usecase "Valider Registre"                   as UC10
+    usecase "Consulter Tableau de Bord KPI"      as UC11
+    usecase "Voir Historique Événements"         as UC12
+    usecase "Voir KPI par Équipement"            as UC13
+
+    usecase "Générer Rapport Journalier (manuel)" as UC14
+    usecase "Planifier Rotations 12 jours"        as UC15
+    usecase "Configurer Lignes/Zones/Équipements" as UC16
+    usecase "Configurer Silos"                    as UC17
+    usecase "Configurer Types d'Arrêts"           as UC18
+
+    usecase "Créer Bon de Travail Maintenance"    as UC19
+    usecase "Génération auto Rapport (3 shifts)"  as UC20
+    usecase "Envoi auto Email Rapport"            as UC21
+}
+
+OP --> UC1
+OP --> UC2
+OP --> UC3
+OP --> UC4
+OP --> UC5
+OP --> UC6
+OP --> UC7
+
+CP --> UC8
+CP --> UC9
+CP --> UC10
+
+CS --> UC11
+CS --> UC12
+CS --> UC13
+CS --> UC14
+CS --> UC15
+CS --> UC16
+CS --> UC17
+CS --> UC18
+
+ADM --> UC16
+ADM --> UC17
+ADM --> UC18
+
+UC4 .> UC19 : <<extend>>\n(if incident IM/IE/IA)
+UC10 .> UC20 : <<include>>\n(when 3 shifts validated)
+UC20 .> UC21 : <<include>>
+@enduml
+
+
+' =====================================================================
+' DIAGRAM 3 — STATE DIAGRAM (Register Lifecycle)
+' =====================================================================
+@startuml state_register
+title CementRegister — State Machine
+
+[*] --> draft : create()
+
+draft : * Created by Operator or Chef de Poste
+draft : * Header info filled (date, shift, line, group)
+draft --> in_progress : action_start()\n[shift_start set]
+
+in_progress : * Operator records production
+in_progress : * Operator logs events (arret, demarrage, delestage…)
+in_progress : * Operator captures stock at end of shift
+in_progress --> completed : action_complete()\n[all required fields filled]
+
+completed : * Awaiting Chef de Poste review
+completed : * KPIs auto-computed (production, downtime, OEE)
+completed --> validated : action_validate()\n[Chef de Poste signs]
+completed --> in_progress : (Chef rejects, returns for fixes)
+
+validated : * Chef de Poste signed + dated
+validated : * Triggers _check_daily_report_trigger()
+validated --> report_generated : 3 shifts validated\n→ _generate_daily_report()
+
+report_generated : * cement.daily.report created
+report_generated : * PDF auto-generated
+report_generated : * Email sent to followers
+report_generated --> [*]
+validated --> [*] : (only 1-2 of 3 shifts)
+
+note right of validated
+  When matin + apres_midi + nuit
+  are all "validated" or "report_generated"
+  for the same date + line, the daily
+  report is auto-generated.
+end note
+@enduml
+
+
+' =====================================================================
+' DIAGRAM 4 — SEQUENCE DIAGRAM (Validate → Auto Report)
+' =====================================================================
+@startuml seq_validate_report
+title Sequence — Validation of last shift triggers daily report
+
+actor "Chef de Poste" as CP
+participant "CementRegister\n(this shift)" as REG
+participant "CementRegister\n.search()" as SRCH
+participant "CementDailyReport" as RPT
+participant "ir.actions.report\n(Wkhtmltopdf)" as PDF
+participant "mail.template" as MAIL
+
+CP -> REG : action_validate()
+activate REG
+REG -> REG : write({state:'validated',\n  chef_validation_date,\n  chef_signature})
+REG -> REG : _check_daily_report_trigger()
+REG -> SRCH : search(date, line_id,\n  state in [validated, report_generated])
+SRCH --> REG : day_registers
+REG -> REG : validated_shifts =\n  set(day_registers.shift_type)
+
+alt {matin, apres_midi, nuit} ⊆ validated_shifts
+    REG -> RPT : _generate_daily_report(date, line)
+    activate RPT
+    RPT -> RPT : create({date, line_id})
+    RPT -> RPT : _compute_daily_totals()
+    RPT -> PDF : action_generate_pdf()
+    activate PDF
+    PDF --> RPT : pdf_binary
+    deactivate PDF
+    RPT -> RPT : write({pdf_report, state:'generated'})
+    RPT -> MAIL : send_mail(template_daily_report)
+    activate MAIL
+    MAIL --> RPT : ok
+    deactivate MAIL
+    RPT --> REG : daily_report_id
+    deactivate RPT
+else only 1 or 2 shifts validated
+    REG -> REG : (no-op, wait for next shift)
+end
+
+REG --> CP : success
+deactivate REG
+@enduml
+
+
+' =====================================================================
+' DIAGRAM 5 — ACTIVITY DIAGRAM (Full shift workflow)
+' =====================================================================
+@startuml activity_shift
+title Activity — Full Shift Workflow (Operator + Chef de Poste)
+
+|Opérateur|
+start
+:Arrive sur poste;
+:Lit consignes du poste précédent
+(incoming_consigne);
+:Ouvre **Cimenterie → Nouveau Registre**;
+:Sélectionne date / shift_type / line / shift_group;
+:Sauvegarde (state = draft);
+:Clique **Démarrer le Poste**;
+note right
+  state: draft → in_progress
+end note
+
+repeat
+    if (Événement machine ?) then (oui)
+        :Ajoute événement (event_type,
+        start/end_datetime, description);
+        if (event_type = arret AND IM/IE/IA ?) then (oui)
+            :Onchange suggère création BT;
+        endif
+    elseif (Production réalisée ?) then (oui)
+        :Ajoute production_entry
+        (équipement, produit, qté, silo);
+    elseif (Vidange ?) then (oui)
+        :Ajoute événement Vidange
+        (cause obligatoire);
+    elseif (Rénassage ?) then (oui)
+        :Ajoute événement Rénassage;
+        if (N → R AND pas de vidange préalable ?) then (oui)
+            :Erreur: ValidationError;
+            stop
+        endif
+    else (rien)
+    endif
+repeat while (Poste en cours ?) is (oui)
+->non;
+
+:Saisit stock fin de poste pour
+chaque silo (stock_end_tonnes);
+:Clique **Terminer le Poste**;
+note right
+  state: in_progress → completed
+  KPIs auto-calculés (OEE, dispo)
+end note
+
+|Chef de Poste|
+:Reçoit notification (mail.thread);
+:Ouvre le registre;
+:Vérifie production + événements;
+if (Données correctes ?) then (oui)
+    :Rédige consigne pour shift suivant;
+    :Clique **Valider Registre**;
+    note right
+      state: completed → validated
+      _check_daily_report_trigger()
+    end note
+    if (3 shifts du jour validés pour la ligne ?) then (oui)
+        :Auto: cement.daily.report créé;
+        :PDF + email envoyé aux followers;
+        :state → report_generated;
+    endif
+else (non)
+    :Renvoie au Chef opérateur
+    pour corrections;
+    stop
+endif
+stop
+@enduml
+
+
+' =====================================================================
+' DIAGRAM 6 — COMPONENT / PACKAGE DIAGRAM (module structure)
+' =====================================================================
+@startuml component_diagram
+title Module Architecture — cement_production_register
+
+package "cement_production_register" {
+
+    package "models" {
+        [cement_config]      as M_CFG
+        [cement_shift_group] as M_SG
+        [cement_register]    as M_REG
+        [cement_event]       as M_EVT
+        [cement_production]  as M_PRD
+        [cement_consigne]    as M_CON
+        [cement_daily_report] as M_DR
+        [cement_kpi]         as M_KPI
+    }
+
+    package "wizard" {
+        [report_daily_wizard]    as W_RPT
+        [shift_rotation_wizard]  as W_ROT
+    }
+
+    package "views" {
+        [cement_menu]
+        [cement_register_views]
+        [cement_event_views]
+        [cement_config_views]
+        [cement_kpi_dashboard_views]
+    }
+
+    package "report" {
+        [cement_register_report\n(QWeb PDF)]   as R_REG
+        [cement_daily_report\n(QWeb PDF)]      as R_DR
+    }
+
+    package "security" {
+        [cement_security.xml\n(5 res.groups)] as SEC_GRP
+        [ir.model.access.csv]                  as SEC_ACL
+        [cement_shift_schedule_data.xml\n(record rules + cron)] as SEC_RULE
+    }
+
+    package "data" {
+        [cement_initial_data.xml]
+        [cement_demo_data.xml]
+        [mail.template:\nemail_template_daily_report]
+    }
+}
+
+cloud "Odoo Core" {
+    [mail.thread]
+    [mail.activity.mixin]
+    [hr.employee]
+    [res.users / res.groups]
+    [product.product]
+    [ir.cron]
+    [ir.actions.report]
+}
+
+[maintenance.module] as MNT
+
+M_REG ..> [mail.thread]
+M_REG ..> [mail.activity.mixin]
+M_REG --> M_EVT
+M_REG --> M_PRD
+M_REG --> M_CON
+M_REG --> M_DR
+M_EVT ..> MNT : optional
+M_KPI <.. [ir.cron] : monthly refresh
+R_REG ..> [ir.actions.report]
+R_DR  ..> [ir.actions.report]
+M_DR  ..> [mail.template:\nemail_template_daily_report]
+SEC_RULE --> M_REG : record rules
+@enduml
+
+
+' =====================================================================
+' DIAGRAM 7 — DEPLOYMENT DIAGRAM
+' =====================================================================
+@startuml deployment_diagram
+title Deployment — PFE Cement Production Register
+
+node "Workstations\n(Operators / Chefs)" as WS {
+    [Web Browser\n(Chrome/Firefox)] as BR
+}
+
+node "Odoo Application Server\n(Windows / Python 3)" as APP {
+    [odoo-bin\n(Werkzeug HTTP :8077)] as ODOO
+    folder "addons" {
+        [base / mail / hr / product]
+        [cement_production_register]
+    }
+    [Wkhtmltopdf\n(PDF rendering)] as WKH
+}
+
+database "PostgreSQL\n(localhost:5432)" as PG {
+    folder "DB: odoo" {
+        [cement.* tables]
+        [ir.* / res.* tables]
+    }
+}
+
+cloud "SMTP Server\n(optional)" as SMTP
+
+BR --> ODOO : HTTP/HTTPS
+ODOO --> PG : psycopg2
+ODOO --> WKH : subprocess (PDF)
+ODOO ..> SMTP : send_mail() if configured
+@enduml

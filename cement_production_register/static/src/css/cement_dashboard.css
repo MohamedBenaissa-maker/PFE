@@ -1,0 +1,2963 @@
+/* =====================================================================
+   CEMENT PRODUCTION REGISTER — Dashboard styles (plain CSS, no SCSS)
+   Written flat to avoid libsass parser issues with grid/gap.
+   ===================================================================== */
+
+/* ─── Page ───────────────────────────────────────────────────────── */
+.o_cement_dash {
+    padding: 20px 24px 32px;
+    background: #F4F6FA;
+    min-height: 100%;
+    overflow-y: auto;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0F172A;
+    box-sizing: border-box;
+}
+.o_cement_dash *,
+.o_cement_dash *::before,
+.o_cement_dash *::after { box-sizing: border-box; }
+
+/* ─── Header ─────────────────────────────────────────────────────── */
+.o_cd_header {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.o_cd_header_left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.o_cd_app_badge {
+    width: 48px; height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 20px;
+    box-shadow: 0 8px 18px -4px rgba(79,70,229,.32);
+}
+.o_cd_h_title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+.o_cd_h_sub {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 500;
+    margin-top: 2px;
+}
+.o_cd_header_right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.o_cd_chip {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+    background: #fff;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.o_cd_chip .fa { color: #94A3B8; }
+.o_cd_refresh {
+    background: #4F46E5;
+    border: none;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(79,70,229,.28);
+    transition: all .15s ease;
+}
+.o_cd_refresh:hover {
+    background: #4338CA !important;
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79,70,229,.36);
+}
+.o_cd_refresh .fa-spin { animation: fa-spin 1s linear infinite; }
+
+/* ─── Card ───────────────────────────────────────────────────────── */
+.o_cd_card {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+    transition: box-shadow .18s ease, transform .18s ease;
+}
+.o_cd_card:hover {
+    box-shadow: 0 8px 24px -8px rgba(15,23,42,.12);
+}
+
+/* ─── Grids ──────────────────────────────────────────────────────── */
+.o_cd_grid {
+    display: -ms-grid;
+    display: grid;
+    grid-gap: 14px;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.o_cd_grid_4    { grid-template-columns: repeat(4, 1fr); }
+.o_cd_grid_3    { grid-template-columns: repeat(3, 1fr); }
+.o_cd_grid_3to2 { grid-template-columns: 2fr 1fr; }
+.o_cd_grid_1    { grid-template-columns: 1fr; }
+@media (max-width: 1200px) {
+    .o_cd_grid_4    { grid-template-columns: repeat(2, 1fr); }
+    .o_cd_grid_3    { grid-template-columns: repeat(2, 1fr); }
+    .o_cd_grid_3to2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+    .o_cd_grid_4    { grid-template-columns: 1fr; }
+    .o_cd_grid_3    { grid-template-columns: 1fr; }
+}
+
+/* ─── Metric (counter) card ─────────────────────────────────────── */
+.o_cd_metric {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+}
+.o_cd_metric .metric_icon {
+    width: 48px; height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+.o_cd_metric .metric_body { min-width: 0; flex: 1; }
+.o_cd_metric .metric_value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.05;
+    letter-spacing: -.025em;
+}
+.o_cd_metric .metric_value .metric_unit {
+    font-size: 13px;
+    color: #94A3B8;
+    font-weight: 600;
+    margin-left: 4px;
+}
+.o_cd_metric .metric_label {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 700;
+}
+.o_cd_metric::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    opacity: .9;
+}
+.o_cd_metric.metric_indigo::after { background: #4F46E5; }
+.o_cd_metric.metric_indigo .metric_icon { background: #EEF2FF; color: #4F46E5; }
+.o_cd_metric.metric_blue::after   { background: #2563EB; }
+.o_cd_metric.metric_blue .metric_icon   { background: #DBEAFE; color: #2563EB; }
+.o_cd_metric.metric_green::after  { background: #10B981; }
+.o_cd_metric.metric_green .metric_icon  { background: #D1FAE5; color: #10B981; }
+.o_cd_metric.metric_violet::after { background: #8B5CF6; }
+.o_cd_metric.metric_violet .metric_icon { background: #F3E8FF; color: #8B5CF6; }
+.o_cd_metric.metric_cyan::after   { background: #06B6D4; }
+.o_cd_metric.metric_cyan .metric_icon   { background: #CFFAFE; color: #06B6D4; }
+.o_cd_metric.metric_orange::after { background: #F59E0B; }
+.o_cd_metric.metric_orange .metric_icon { background: #FEF3C7; color: #F59E0B; }
+.o_cd_metric.metric_amber::after  { background: #D97706; }
+.o_cd_metric.metric_amber .metric_icon  { background: #FEF3C7; color: #D97706; }
+.o_cd_metric.metric_red::after    { background: #EF4444; }
+.o_cd_metric.metric_red .metric_icon    { background: #FEE2E2; color: #EF4444; }
+
+/* Drill-down affordance */
+.o_cd_metric[data-drill] { cursor: pointer; }
+.o_cd_metric[data-drill]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px rgba(15,23,42,.16);
+}
+.o_cd_metric[data-drill]::before {
+    content: '\f105';
+    font-family: 'FontAwesome';
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    color: #CBD5E1;
+    font-size: 12px;
+    transition: all .15s ease;
+}
+.o_cd_metric[data-drill]:hover::before {
+    color: #4F46E5;
+    transform: translateX(2px);
+}
+
+/* ─── Chart card ─────────────────────────────────────────────────── */
+.o_cd_chart { padding: 16px 20px 12px; }
+.o_cd_chart .cd_chart_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #F1F5F9;
+}
+.o_cd_chart .cd_chart_title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #0F172A;
+    letter-spacing: -.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.o_cd_chart .cd_chart_title .cd_t_icon { color: #4F46E5; font-size: 14px; }
+.o_cd_chart .cd_chart_sub { font-size: 11px; color: #94A3B8; font-weight: 500; }
+.o_cd_chart .cd_chart_legend {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: #64748B;
+    font-weight: 600;
+}
+.o_cd_chart .cd_chart_legend .leg { display: inline-flex; align-items: center; gap: 6px; }
+.o_cd_chart .cd_chart_legend .leg_dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(0,0,0,.04);
+}
+.o_cd_chart .chart_svg {
+    width: 100%;
+    height: 270px;
+    display: block;
+}
+.o_cd_chart .chart_empty {
+    text-align: center;
+    color: #94A3B8;
+    font-size: 13px;
+    padding: 60px 20px;
+}
+.o_cd_chart .chart_empty .fa {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 12px;
+    opacity: .35;
+    color: #CBD5E1;
+}
+
+/* ─── Quick action chips ─────────────────────────────────────────── */
+.o_cd_quickbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+}
+.o_cd_quickbar .btn {
+    background: #F8FAFC;
+    color: #334155;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .15s ease;
+}
+.o_cd_quickbar .btn .fa { color: #4F46E5; }
+.o_cd_quickbar .btn:hover {
+    background: #4F46E5;
+    color: #fff;
+    border-color: #4F46E5;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79,70,229,.22);
+}
+.o_cd_quickbar .btn:hover .fa { color: #fff; }
+
+/* ─── NVD3 polish ───────────────────────────────────────────────── */
+.o_cd_chart .nvd3 .nv-axis line,
+.o_cd_chart .nvd3 .nv-axis path {
+    stroke: rgba(15,23,42,.08);
+    shape-rendering: crispEdges;
+}
+.o_cd_chart .nvd3 text {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 11px;
+    fill: #64748B;
+    font-weight: 600;
+}
+.o_cd_chart .nvd3 .nv-bar { transition: fill-opacity .2s ease; }
+.o_cd_chart .nvd3 .nv-bar:hover { fill-opacity: .82; }
+.o_cd_chart .nvd3 .nv-line { stroke-width: 2.5px; }
+.o_cd_chart .nvd3 .nv-point { stroke-width: 2px; fill-opacity: 1; }
+.o_cd_chart .nvd3 .nv-pie .nv-slice { stroke: #fff; stroke-width: 2px; }
+.o_cd_chart .nvd3 .nv-discreteBar text { fill: #475569; font-weight: 700; }
+
+/* ─── NVD3 tooltip global ───────────────────────────────────────── */
+.nvtooltip {
+    background: rgba(15,23,42,.94) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    box-shadow: 0 8px 24px rgba(15,23,42,.24) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+}
+.nvtooltip table,
+.nvtooltip table td { color: #fff !important; }
+
+
+/* =====================================================================
+   KPI EQUIPMENT — Modern kanban (matches Tableau de Bord styling)
+   ===================================================================== */
+
+/* ─── Kanban page (mirrors dashboard background) ───────────────── */
+.o_kpi_kanban.o_kanban_view {
+    background: #F4F6FA;
+    padding: 22px 24px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.o_kpi_kanban .o_kanban_record {
+    width: 320px !important;
+    margin: 0 14px 14px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ─── KPI card (matches dashboard .o_cd_card aesthetic) ───────── */
+.o_kpi_card {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 0;
+    box-shadow: 0 1px 3px rgba(15,23,42,.04);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    color: #0F172A;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+.o_kpi_card::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4F46E5 0%, #06B6D4 100%);
+    z-index: 1;
+}
+.o_kpi_card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -8px rgba(79,70,229,.22);
+    border-color: #C7D2FE;
+}
+
+/* ─── Card top section ─────────────────────────────────────────── */
+.o_kpi_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    background: #FAFBFD;
+}
+.o_kpi_eq {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+.o_kpi_eq_ico {
+    width: 44px; height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #EEF2FF;
+    color: #4F46E5;
+    border-radius: 12px;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+.o_kpi_eq_name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.o_kpi_eq_month {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-variant-numeric: tabular-nums;
+}
+.o_kpi_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.o_kpi_badge .fa { font-size: 10px; }
+.o_kpi_badge.badge_ok     { background: #D1FAE5; color: #047857; }
+.o_kpi_badge.badge_warn   { background: #FEF3C7; color: #B45309; }
+.o_kpi_badge.badge_danger { background: #FEE2E2; color: #B91C1C; }
+
+/* ─── Main: OEE & Disponibilité as big metrics ─────────────────── */
+.o_kpi_main {
+    display: flex;
+    gap: 0;
+    padding: 18px 18px 16px;
+    background: #fff;
+}
+.o_kpi_metric {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+    position: relative;
+}
+.o_kpi_metric:first-child { padding-left: 0; }
+.o_kpi_metric:last-child { padding-right: 0; }
+.o_kpi_metric:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 4px; bottom: 4px;
+    width: 1px;
+    background: #E5E7EB;
+}
+.o_kpi_metric .m_label {
+    font-size: 10px;
+    color: #64748B;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 6px;
+}
+.o_kpi_metric .m_value {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.025em;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #4F46E5;
+}
+.o_kpi_metric:nth-child(2) .m_value {
+    background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #10B981;
+}
+.o_kpi_metric .m_value .m_unit {
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 3px;
+    -webkit-text-fill-color: #94A3B8;
+    color: #94A3B8;
+}
+.o_kpi_metric .m_bar {
+    height: 6px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.o_kpi_metric .m_fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.o_kpi_metric .m_fill_oee   { background: linear-gradient(90deg, #4F46E5, #06B6D4); }
+.o_kpi_metric .m_fill_avail { background: linear-gradient(90deg, #10B981, #06B6D4); }
+
+/* ─── Stats grid: 4 mini-tiles like dashboard metric cards ─────── */
+.o_kpi_stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 8px;
+    gap: 8px;
+    padding: 0 18px 16px;
+}
+.o_kpi_stats .stat {
+    text-align: center;
+    padding: 10px 4px;
+    background: #F8FAFC;
+    border-radius: 10px;
+    border: 1px solid #F1F5F9;
+    transition: all .15s ease;
+}
+.o_kpi_stats .stat:hover {
+    background: #EEF2FF;
+    border-color: #C7D2FE;
+    transform: translateY(-1px);
+}
+.o_kpi_stats .stat .fa {
+    color: #4F46E5;
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+}
+.o_kpi_stats .stat:nth-child(2) .fa { color: #F59E0B; }
+.o_kpi_stats .stat:nth-child(3) .fa { color: #06B6D4; }
+.o_kpi_stats .stat:nth-child(4) .fa { color: #EF4444; }
+.o_kpi_stats .stat .s_val {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.o_kpi_stats .stat .s_lbl {
+    font-size: 9px;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+/* ─── Footer banner: worst stop type ───────────────────────────── */
+.o_kpi_footer {
+    font-size: 11px;
+    color: #92400E;
+    background: #FEF3C7;
+    border-top: 1px solid #FDE68A;
+    padding: 9px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+.o_kpi_footer .fa { color: #D97706; font-size: 12px; }
+.o_kpi_footer strong { color: #78350F; font-weight: 800; }
+
+/* ─── Refresh action ───────────────────────────────────────────── */
+.o_kpi_actions {
+    text-align: right;
+    padding: 8px 14px;
+    border-top: 1px solid #F1F5F9;
+}
+.o_kpi_refresh {
+    font-size: 11px !important;
+    color: #4F46E5 !important;
+    font-weight: 700 !important;
+    padding: 5px 12px !important;
+    border-radius: 6px !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    transition: all .15s ease;
+}
+.o_kpi_refresh:hover {
+    background: #4F46E5 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+.o_kpi_refresh .fa { margin-right: 4px; }
+
+
+/* =====================================================================
+   KPI EQUIPMENT — Modern tree/list view
+   Targets the .o_kpi_tree class added to the <tree> root.
+   ===================================================================== */
+
+/* Page bg when KPI list view is shown */
+.o_action_manager:has(.o_kpi_tree),
+.o_kpi_tree.o_list_view {
+    background: #F4F6FA;
+}
+
+/* The list container — wrap as a card */
+.o_list_view.o_kpi_tree {
+    background: #fff;
+    margin: 18px 22px;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05);
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Table itself */
+.o_kpi_tree > table,
+.o_list_view.o_kpi_tree > table {
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+/* Header row — gradient + uppercase pill style */
+.o_kpi_tree thead th,
+.o_list_view.o_kpi_tree thead th {
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+    color: #475569 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-bottom: 2px solid #E2E8F0 !important;
+    padding: 14px 12px !important;
+    white-space: normal;
+    line-height: 1.25;
+    text-align: left;
+}
+.o_kpi_tree thead th:first-child,
+.o_list_view.o_kpi_tree thead th:first-child {
+    padding-left: 20px !important;
+}
+.o_kpi_tree thead th:last-child,
+.o_list_view.o_kpi_tree thead th:last-child {
+    padding-right: 20px !important;
+}
+
+/* Body rows */
+.o_kpi_tree tbody tr,
+.o_list_view.o_kpi_tree tbody tr {
+    border-bottom: 1px solid #F1F5F9;
+    transition: background .15s ease, box-shadow .15s ease;
+}
+.o_kpi_tree tbody tr:nth-child(even),
+.o_list_view.o_kpi_tree tbody tr:nth-child(even) {
+    background: #FAFBFD;
+}
+.o_kpi_tree tbody tr:hover,
+.o_list_view.o_kpi_tree tbody tr:hover {
+    background: #EEF2FF !important;
+    box-shadow: inset 4px 0 0 #4F46E5;
+}
+.o_kpi_tree tbody td,
+.o_list_view.o_kpi_tree tbody td {
+    padding: 14px 12px !important;
+    color: #0F172A !important;
+    font-size: 13px !important;
+    vertical-align: middle !important;
+    border-top: none !important;
+}
+.o_kpi_tree tbody td:first-child,
+.o_list_view.o_kpi_tree tbody td:first-child {
+    padding-left: 20px !important;
+    font-weight: 700;
+    color: #0F172A;
+}
+.o_kpi_tree tbody td:last-child,
+.o_list_view.o_kpi_tree tbody td:last-child {
+    padding-right: 20px !important;
+}
+
+/* Decoration recolor (rows by OEE band) */
+.o_kpi_tree tbody tr.text-success,
+.o_list_view.o_kpi_tree tbody tr.text-success {
+    color: #047857 !important;
+}
+.o_kpi_tree tbody tr.text-success td:first-child::before,
+.o_list_view.o_kpi_tree tbody tr.text-success td:first-child::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    margin-right: 10px;
+    box-shadow: 0 0 0 3px rgba(16,185,129,.18);
+    vertical-align: middle;
+}
+.o_kpi_tree tbody tr.text-warning td:first-child::before,
+.o_list_view.o_kpi_tree tbody tr.text-warning td:first-child::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #F59E0B;
+    margin-right: 10px;
+    box-shadow: 0 0 0 3px rgba(245,158,11,.18);
+    vertical-align: middle;
+}
+.o_kpi_tree tbody tr.text-danger td:first-child::before,
+.o_list_view.o_kpi_tree tbody tr.text-danger td:first-child::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #EF4444;
+    margin-right: 10px;
+    box-shadow: 0 0 0 3px rgba(239,68,68,.18);
+    vertical-align: middle;
+}
+/* Default (no decoration) — neutral dot */
+.o_kpi_tree tbody tr td:first-child::before,
+.o_list_view.o_kpi_tree tbody tr td:first-child::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #CBD5E1;
+    margin-right: 10px;
+    box-shadow: 0 0 0 3px rgba(203,213,225,.32);
+    vertical-align: middle;
+}
+
+/* Progress bars in cells (avg_oee, avg_availability) */
+.o_kpi_tree .o_progressbar,
+.o_list_view.o_kpi_tree .o_progressbar {
+    height: 8px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    min-width: 90px;
+}
+.o_kpi_tree .o_progressbar_complete,
+.o_list_view.o_kpi_tree .o_progressbar_complete {
+    background: linear-gradient(90deg, #4F46E5 0%, #06B6D4 100%);
+    border-radius: 999px;
+    height: 100%;
+}
+.o_kpi_tree .o_progressbar_value,
+.o_list_view.o_kpi_tree .o_progressbar_value {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #0F172A !important;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Refresh button in row */
+.o_kpi_tree_refresh {
+    background: #EEF2FF !important;
+    color: #4F46E5 !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    padding: 5px 9px !important;
+    transition: all .15s ease;
+}
+.o_kpi_tree_refresh:hover {
+    background: #4F46E5 !important;
+    color: #fff !important;
+    transform: scale(1.05);
+}
+.o_kpi_tree_refresh .fa { font-size: 12px; }
+
+/* Footer total row */
+.o_kpi_tree tfoot,
+.o_list_view.o_kpi_tree tfoot {
+    background: #F8FAFC;
+    border-top: 2px solid #E2E8F0;
+}
+.o_kpi_tree tfoot td,
+.o_list_view.o_kpi_tree tfoot td {
+    padding: 14px 12px !important;
+    font-weight: 800 !important;
+    color: #4F46E5 !important;
+    font-size: 13px !important;
+}
+
+/* Search bar / breadcrumb area when KPI tree is open */
+.o_action_manager:has(.o_kpi_tree) .o_cp_left,
+.o_action_manager:has(.o_kpi_tree) .o_cp_right {
+    padding: 8px 12px;
+}
+
+
+/* =====================================================================
+   GLOBAL CIMENTERIE THEME — Modern unified UI for ALL pages
+   Targets: .o_cement_tree (lists), .o_cement_form (forms), .o_cement_kanban
+   Mirrors the Tableau de Bord Cimenterie design language.
+   ===================================================================== */
+
+/* ─── LIST VIEWS (.o_cement_tree) ───────────────────────────────── */
+.o_action_manager:has(.o_cement_tree),
+.o_list_view.o_cement_tree {
+    background: #F4F6FA;
+}
+
+.o_list_view.o_cement_tree {
+    background: #fff;
+    margin: 18px 22px;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05);
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.o_cement_tree > table,
+.o_list_view.o_cement_tree > table {
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.o_cement_tree thead th,
+.o_list_view.o_cement_tree thead th {
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+    color: #475569 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-bottom: 2px solid #E2E8F0 !important;
+    padding: 14px 12px !important;
+    white-space: normal;
+    line-height: 1.25;
+    text-align: left;
+}
+.o_cement_tree thead th:first-child,
+.o_list_view.o_cement_tree thead th:first-child { padding-left: 20px !important; }
+.o_cement_tree thead th:last-child,
+.o_list_view.o_cement_tree thead th:last-child { padding-right: 20px !important; }
+
+.o_cement_tree tbody tr,
+.o_list_view.o_cement_tree tbody tr {
+    border-bottom: 1px solid #F1F5F9;
+    transition: background .15s ease, box-shadow .15s ease;
+}
+.o_cement_tree tbody tr:nth-child(even),
+.o_list_view.o_cement_tree tbody tr:nth-child(even) { background: #FAFBFD; }
+.o_cement_tree tbody tr:hover,
+.o_list_view.o_cement_tree tbody tr:hover {
+    background: #EEF2FF !important;
+    box-shadow: inset 4px 0 0 #4F46E5;
+}
+.o_cement_tree tbody td,
+.o_list_view.o_cement_tree tbody td {
+    padding: 13px 12px !important;
+    color: #0F172A !important;
+    font-size: 13px !important;
+    vertical-align: middle !important;
+    border-top: none !important;
+}
+.o_cement_tree tbody td:first-child,
+.o_list_view.o_cement_tree tbody td:first-child {
+    padding-left: 20px !important;
+    font-weight: 600;
+    color: #0F172A;
+}
+.o_cement_tree tbody td:last-child,
+.o_list_view.o_cement_tree tbody td:last-child { padding-right: 20px !important; }
+
+/* Decoration colors — softer, more modern */
+.o_cement_tree tbody tr.text-success td,
+.o_list_view.o_cement_tree tbody tr.text-success td { color: #047857 !important; }
+.o_cement_tree tbody tr.text-warning td,
+.o_list_view.o_cement_tree tbody tr.text-warning td { color: #B45309 !important; }
+.o_cement_tree tbody tr.text-danger td,
+.o_list_view.o_cement_tree tbody tr.text-danger td { color: #B91C1C !important; }
+.o_cement_tree tbody tr.text-info td,
+.o_list_view.o_cement_tree tbody tr.text-info td { color: #1D4ED8 !important; }
+.o_cement_tree tbody tr.text-muted td,
+.o_list_view.o_cement_tree tbody tr.text-muted td { color: #94A3B8 !important; }
+
+/* Progress bars in cells */
+.o_cement_tree .o_progressbar,
+.o_list_view.o_cement_tree .o_progressbar {
+    height: 8px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    min-width: 90px;
+}
+.o_cement_tree .o_progressbar_complete,
+.o_list_view.o_cement_tree .o_progressbar_complete {
+    background: linear-gradient(90deg, #4F46E5 0%, #06B6D4 100%);
+    border-radius: 999px;
+    height: 100%;
+}
+.o_cement_tree .o_progressbar_value,
+.o_list_view.o_cement_tree .o_progressbar_value {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #0F172A !important;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Footer total row */
+.o_cement_tree tfoot,
+.o_list_view.o_cement_tree tfoot {
+    background: #F8FAFC;
+    border-top: 2px solid #E2E8F0;
+}
+.o_cement_tree tfoot td,
+.o_list_view.o_cement_tree tfoot td {
+    padding: 14px 12px !important;
+    font-weight: 800 !important;
+    color: #4F46E5 !important;
+    font-size: 13px !important;
+}
+
+
+/* ─── FORM VIEWS (.o_cement_form) ───────────────────────────────── */
+.o_action_manager:has(.o_cement_form),
+.o_form_view.o_cement_form {
+    background: #F4F6FA !important;
+}
+
+.o_form_view.o_cement_form {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* The white sheet card */
+.o_form_view.o_cement_form .o_form_sheet_bg {
+    background: #F4F6FA !important;
+    padding: 18px 22px !important;
+}
+.o_form_view.o_cement_form .o_form_sheet {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05) !important;
+    max-width: 1180px !important;
+    padding: 22px 26px !important;
+}
+
+/* Header bar with status & buttons */
+.o_form_view.o_cement_form > .o_form_statusbar,
+.o_form_view.o_cement_form .o_form_statusbar {
+    background: #fff !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    padding: 10px 22px !important;
+    margin-bottom: 0 !important;
+}
+
+/* Statusbar pills (state widget) */
+.o_form_view.o_cement_form .o_statusbar_status > .btn {
+    background: #F1F5F9 !important;
+    color: #64748B !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-right: 6px;
+}
+.o_form_view.o_cement_form .o_statusbar_status > .btn.btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.28);
+}
+.o_form_view.o_cement_form .o_statusbar_status > .btn.btn-default {
+    background: #F1F5F9 !important;
+    color: #94A3B8 !important;
+}
+
+/* Header buttons — modern indigo */
+.o_form_view.o_cement_form .o_form_statusbar .o_statusbar_buttons .btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.28);
+    transition: all .15s ease;
+}
+.o_form_view.o_cement_form .o_form_statusbar .o_statusbar_buttons .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79,70,229,.36);
+}
+.o_form_view.o_cement_form .o_form_statusbar .o_statusbar_buttons .btn-success {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 10px rgba(16,185,129,.28);
+}
+.o_form_view.o_cement_form .o_form_statusbar .o_statusbar_buttons .btn-warning {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 10px rgba(245,158,11,.28);
+}
+.o_form_view.o_cement_form .o_form_statusbar .o_statusbar_buttons .btn-default,
+.o_form_view.o_cement_form .o_form_statusbar .o_statusbar_buttons .btn-secondary {
+    background: #fff !important;
+    color: #475569 !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Title block */
+.o_form_view.o_cement_form .oe_title h1 {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #0F172A !important;
+    letter-spacing: -.02em;
+    margin: 0 0 6px;
+}
+.o_form_view.o_cement_form .oe_title h1 input {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #0F172A !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 4px 0 !important;
+}
+
+/* Group separators / strings */
+.o_form_view.o_cement_form .o_horizontal_separator,
+.o_form_view.o_cement_form .o_form_label,
+.o_form_view.o_cement_form .o_inner_group > tbody > tr > td.o_td_label {
+    color: #475569 !important;
+}
+.o_form_view.o_cement_form .o_group .o_horizontal_separator {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #4F46E5 !important;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-bottom: 2px solid #EEF2FF !important;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+}
+
+/* Group: keep two-col layout but add card feel */
+.o_form_view.o_cement_form .o_group .o_inner_group {
+    background: #FAFBFD;
+    border: 1px solid #F1F5F9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+/* Field labels */
+.o_form_view.o_cement_form .o_form_label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #64748B !important;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+/* Field values */
+.o_form_view.o_cement_form .o_field_widget,
+.o_form_view.o_cement_form .o_field_char,
+.o_form_view.o_cement_form .o_field_text,
+.o_form_view.o_cement_form .o_field_integer,
+.o_form_view.o_cement_form .o_field_float,
+.o_form_view.o_cement_form .o_field_many2one,
+.o_form_view.o_cement_form .o_field_date,
+.o_form_view.o_cement_form .o_field_datetime,
+.o_form_view.o_cement_form .o_field_selection {
+    color: #0F172A !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Inputs in edit mode */
+.o_form_view.o_cement_form input.o_input,
+.o_form_view.o_cement_form .o_input,
+.o_form_view.o_cement_form textarea.o_input {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    background: #fff !important;
+}
+.o_form_view.o_cement_form input.o_input:focus,
+.o_form_view.o_cement_form .o_input:focus,
+.o_form_view.o_cement_form textarea.o_input:focus {
+    border-color: #4F46E5 !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+    outline: none !important;
+}
+
+/* Notebook tabs */
+.o_form_view.o_cement_form .o_notebook > .nav-tabs {
+    border-bottom: 2px solid #E5E7EB !important;
+    margin-bottom: 16px;
+}
+.o_form_view.o_cement_form .o_notebook > .nav-tabs > li > a,
+.o_form_view.o_cement_form .o_notebook > .nav-tabs .nav-link {
+    color: #64748B !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 10px 16px !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    margin-bottom: -2px;
+    background: transparent !important;
+    transition: all .15s ease;
+}
+.o_form_view.o_cement_form .o_notebook > .nav-tabs > li.active > a,
+.o_form_view.o_cement_form .o_notebook > .nav-tabs > li > a.active,
+.o_form_view.o_cement_form .o_notebook > .nav-tabs .nav-link.active {
+    color: #4F46E5 !important;
+    border-bottom-color: #4F46E5 !important;
+    background: transparent !important;
+}
+.o_form_view.o_cement_form .o_notebook > .nav-tabs > li > a:hover {
+    color: #4F46E5 !important;
+}
+
+/* Inner tree (one2many tables) inside form */
+.o_form_view.o_cement_form .o_field_one2many .o_list_view {
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.o_form_view.o_cement_form .o_field_one2many table thead th {
+    background: #F8FAFC !important;
+    color: #64748B !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+.o_form_view.o_cement_form .o_field_one2many table tbody tr:hover {
+    background: #EEF2FF !important;
+}
+
+/* Progress bars in form */
+.o_form_view.o_cement_form .o_progressbar {
+    height: 10px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 140px;
+}
+.o_form_view.o_cement_form .o_progressbar_complete {
+    background: linear-gradient(90deg, #4F46E5 0%, #06B6D4 100%);
+    border-radius: 999px;
+    height: 100%;
+}
+
+/* Chatter — soft border */
+.o_form_view.o_cement_form .oe_chatter {
+    margin-top: 18px;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05);
+    padding: 14px 18px;
+}
+
+
+/* ─── KANBAN VIEWS (.o_cement_kanban) ───────────────────────────── */
+.o_cement_kanban.o_kanban_view {
+    background: #F4F6FA;
+    padding: 22px 24px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Generic cement kanban card polish */
+.o_cement_kanban .o_kanban_record {
+    border-radius: 12px !important;
+    border: 1px solid #E5E7EB !important;
+    background: #fff !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.04) !important;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.o_cement_kanban .o_kanban_record:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(79,70,229,.18) !important;
+    border-color: #C7D2FE !important;
+}
+
+/* Kanban group headers */
+.o_cement_kanban .o_kanban_group .o_kanban_header_title {
+    color: #475569 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: 12px !important;
+}
+
+/* ─── SILO KANBAN — Modern fill bars ────────────────────────────── */
+.o_silo_kanban .o_cement_silo_card {
+    padding: 16px 18px !important;
+}
+.o_silo_kanban .silo_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.o_silo_kanban .silo_name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -.01em;
+}
+.o_silo_kanban .silo_code {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4F46E5;
+    background: #EEF2FF;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+.o_silo_kanban .silo_capacity {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.o_silo_kanban .silo_capacity .fa { color: #4F46E5; }
+.o_silo_kanban .silo_bar {
+    height: 12px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+    position: relative;
+}
+.o_silo_kanban .silo_fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10B981 0%, #06B6D4 100%);
+    border-radius: 999px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.o_silo_kanban .silo_bar.bar_warning .silo_fill {
+    background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+}
+.o_silo_kanban .silo_bar.bar_full .silo_fill {
+    background: linear-gradient(90deg, #EF4444 0%, #B91C1C 100%);
+}
+.o_silo_kanban .silo_pct {
+    text-align: right;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 8px;
+    letter-spacing: -.02em;
+}
+
+/* ─── SHIFT GROUP KANBAN — Team cards ───────────────────────────── */
+.o_shift_kanban .o_cement_shift_card {
+    padding: 16px 18px !important;
+}
+.o_shift_kanban .shift_title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.o_shift_kanban .shift_title .fa {
+    width: 36px; height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #EEF2FF;
+    color: #4F46E5;
+    border-radius: 10px;
+    font-size: 14px;
+}
+.o_shift_kanban .shift_chef {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 600;
+    margin-top: 6px;
+}
+.o_shift_kanban .shift_count {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4F46E5;
+    background: #EEF2FF;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+
+/* ─── SEARCH BAR / BREADCRUMBS for Cimenterie pages ─────────────── */
+.o_action_manager:has(.o_cement_tree) .o_control_panel,
+.o_action_manager:has(.o_cement_form) .o_control_panel,
+.o_action_manager:has(.o_cement_kanban) .o_control_panel {
+    background: #fff;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 8px 18px;
+}
+.o_action_manager:has(.o_cement_tree) .breadcrumb,
+.o_action_manager:has(.o_cement_form) .breadcrumb,
+.o_action_manager:has(.o_cement_kanban) .breadcrumb {
+    font-weight: 700;
+    color: #0F172A;
+}
+.o_action_manager:has(.o_cement_tree) .breadcrumb > li > a,
+.o_action_manager:has(.o_cement_form) .breadcrumb > li > a,
+.o_action_manager:has(.o_cement_kanban) .breadcrumb > li > a {
+    color: #4F46E5;
+}
+
+/* Action buttons in control panel — Create / Save / Discard */
+.o_action_manager:has(.o_cement_form) .o_cp_buttons .o_form_button_create,
+.o_action_manager:has(.o_cement_form) .o_cp_buttons .o_form_button_edit,
+.o_action_manager:has(.o_cement_tree) .o_cp_buttons .o_list_button_add,
+.o_action_manager:has(.o_cement_kanban) .o_cp_buttons .btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 7px 14px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.24);
+    transition: all .15s ease;
+}
+.o_action_manager:has(.o_cement_form) .o_cp_buttons .o_form_button_save {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 7px 14px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    box-shadow: 0 4px 10px rgba(16,185,129,.24);
+}
+.o_action_manager:has(.o_cement_form) .o_cp_buttons .o_form_button_create:hover,
+.o_action_manager:has(.o_cement_form) .o_cp_buttons .o_form_button_save:hover,
+.o_action_manager:has(.o_cement_tree) .o_cp_buttons .o_list_button_add:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* Search input in control panel */
+.o_action_manager:has(.o_cement_tree) .o_searchview,
+.o_action_manager:has(.o_cement_form) .o_searchview,
+.o_action_manager:has(.o_cement_kanban) .o_searchview {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 4px 10px;
+    transition: all .15s ease;
+}
+.o_action_manager:has(.o_cement_tree) .o_searchview:focus-within,
+.o_action_manager:has(.o_cement_form) .o_searchview:focus-within,
+.o_action_manager:has(.o_cement_kanban) .o_searchview:focus-within {
+    background: #fff;
+    border-color: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+}
+
+
+/* =====================================================================
+   GLOBAL BACKEND THEME — Applies to EVERY page, EVERY user, EVERY model
+   Mirrors the Tableau de Bord Cimenterie design across the whole webclient.
+   Color tokens: indigo #4F46E5, cyan #06B6D4, slate #0F172A, bg #F4F6FA
+   ===================================================================== */
+
+/* ─── Root webclient ────────────────────────────────────────────── */
+body.o_web_client,
+.o_web_client {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background: #F4F6FA !important;
+    color: #0F172A;
+}
+.o_main {
+    background: #F4F6FA !important;
+}
+.o_action_manager,
+.o_content {
+    background: #F4F6FA !important;
+}
+
+/* ─── Top navbar (apps menu, breadcrumb header) ─────────────────── */
+.o_main_navbar {
+    background: linear-gradient(135deg, #1E293B 0%, #312E81 100%) !important;
+    border-bottom: none !important;
+    box-shadow: 0 2px 12px rgba(15,23,42,.18);
+    padding: 0 14px !important;
+    min-height: 46px !important;
+}
+.o_main_navbar > a,
+.o_main_navbar > ul > li > a,
+.o_main_navbar .o_menu_apps a,
+.o_main_navbar .o_menu_brand,
+.o_main_navbar .o_menu_sections > li > a {
+    color: #E2E8F0 !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 0 14px !important;
+    line-height: 46px !important;
+    transition: background .15s ease, color .15s ease;
+}
+.o_main_navbar .o_menu_brand {
+    font-weight: 700 !important;
+    color: #fff !important;
+    letter-spacing: -.01em;
+}
+.o_main_navbar > ul > li > a:hover,
+.o_main_navbar .o_menu_sections > li > a:hover,
+.o_main_navbar > ul > li.open > a,
+.o_main_navbar .o_menu_sections > li.show > a {
+    background: rgba(255,255,255,.10) !important;
+    color: #fff !important;
+}
+.o_main_navbar .fa { color: inherit !important; }
+.o_main_navbar .o_menu_systray > li > a {
+    color: #CBD5E1 !important;
+    line-height: 46px !important;
+    padding: 0 12px !important;
+}
+.o_main_navbar .o_menu_systray > li > a:hover {
+    background: rgba(255,255,255,.10) !important;
+    color: #fff !important;
+}
+
+/* Apps menu icon as a soft pill */
+.o_main_navbar .o_menu_apps > a {
+    background: rgba(255,255,255,.12);
+    border-radius: 8px;
+    margin: 7px 6px 7px 0;
+    padding: 0 12px !important;
+    line-height: 32px !important;
+}
+.o_main_navbar .o_menu_apps > a:hover {
+    background: rgba(255,255,255,.22) !important;
+}
+
+/* Dropdown menus from navbar */
+.o_main_navbar .dropdown-menu {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    box-shadow: 0 14px 32px -10px rgba(15,23,42,.22) !important;
+    margin-top: 4px !important;
+}
+.o_main_navbar .dropdown-menu > li > a,
+.o_main_navbar .dropdown-menu .dropdown-item {
+    color: #334155 !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    transition: all .12s ease;
+}
+.o_main_navbar .dropdown-menu > li > a:hover,
+.o_main_navbar .dropdown-menu .dropdown-item:hover {
+    background: #EEF2FF !important;
+    color: #4F46E5 !important;
+}
+
+/* ─── Apps grid (home page) ─────────────────────────────────────── */
+.o_home_menu {
+    background: #F4F6FA !important;
+}
+.o_apps .o_app {
+    border-radius: 14px !important;
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05) !important;
+    transition: all .18s ease;
+}
+.o_apps .o_app:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px -10px rgba(79,70,229,.22) !important;
+    border-color: #C7D2FE !important;
+}
+.o_apps .o_app .o_caption {
+    color: #0F172A !important;
+    font-weight: 700 !important;
+    letter-spacing: -.01em;
+}
+
+/* ─── Control panel (breadcrumb + buttons + search) ─────────────── */
+.o_control_panel {
+    background: #fff !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    padding: 8px 22px !important;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+}
+.o_control_panel .breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-weight: 700;
+    font-size: 14px;
+}
+.o_control_panel .breadcrumb > li {
+    color: #475569;
+    letter-spacing: -.01em;
+}
+.o_control_panel .breadcrumb > li.active {
+    color: #0F172A;
+}
+.o_control_panel .breadcrumb > li > a {
+    color: #4F46E5 !important;
+    transition: color .12s ease;
+}
+.o_control_panel .breadcrumb > li > a:hover {
+    color: #3730A3 !important;
+    text-decoration: none !important;
+}
+.o_control_panel .breadcrumb > li + li::before {
+    color: #CBD5E1 !important;
+    content: "›";
+    font-weight: 700;
+    padding: 0 8px;
+}
+
+/* Action buttons (Create / Save / Discard / Edit) — global */
+.o_control_panel .o_cp_buttons .btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 7px 14px !important;
+    transition: all .15s ease !important;
+    border: 1px solid transparent !important;
+}
+.o_control_panel .o_cp_buttons .btn-primary,
+.o_control_panel .o_cp_buttons .o_form_button_create,
+.o_control_panel .o_cp_buttons .o_list_button_add {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.24);
+    border: none !important;
+}
+.o_control_panel .o_cp_buttons .btn-primary:hover,
+.o_control_panel .o_cp_buttons .o_form_button_create:hover,
+.o_control_panel .o_cp_buttons .o_list_button_add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79,70,229,.34) !important;
+    filter: brightness(1.05);
+}
+.o_control_panel .o_cp_buttons .o_form_button_save {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(16,185,129,.24);
+    border: none !important;
+}
+.o_control_panel .o_cp_buttons .o_form_button_cancel,
+.o_control_panel .o_cp_buttons .btn-secondary,
+.o_control_panel .o_cp_buttons .btn-default {
+    background: #fff !important;
+    color: #475569 !important;
+    border: 1px solid #E2E8F0 !important;
+}
+.o_control_panel .o_cp_buttons .o_form_button_cancel:hover,
+.o_control_panel .o_cp_buttons .btn-secondary:hover,
+.o_control_panel .o_cp_buttons .btn-default:hover {
+    background: #F8FAFC !important;
+    border-color: #4F46E5 !important;
+    color: #4F46E5 !important;
+}
+
+/* View switcher (list/kanban/form/graph icons) */
+.o_control_panel .o_cp_switch_buttons .btn,
+.o_control_panel .o_cp_switch_buttons label {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #64748B !important;
+    border-radius: 8px !important;
+    margin-left: 4px !important;
+    padding: 6px 10px !important;
+    transition: all .12s ease;
+}
+.o_control_panel .o_cp_switch_buttons .btn:hover,
+.o_control_panel .o_cp_switch_buttons label:hover {
+    background: #EEF2FF !important;
+    color: #4F46E5 !important;
+    border-color: #C7D2FE !important;
+}
+.o_control_panel .o_cp_switch_buttons .btn.active,
+.o_control_panel .o_cp_switch_buttons label.active {
+    background: #4F46E5 !important;
+    color: #fff !important;
+    border-color: #4F46E5 !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.24);
+}
+
+/* Pager */
+.o_control_panel .o_pager {
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+}
+.o_control_panel .o_pager .o_pager_value { color: #0F172A; }
+
+/* Search view */
+.o_control_panel .o_searchview {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    padding: 4px 12px !important;
+    transition: all .15s ease;
+    min-width: 240px;
+}
+.o_control_panel .o_searchview:focus-within {
+    background: #fff !important;
+    border-color: #4F46E5 !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+}
+.o_control_panel .o_searchview input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+    color: #0F172A !important;
+}
+.o_control_panel .o_searchview .o_searchview_facet {
+    background: #EEF2FF !important;
+    color: #4F46E5 !important;
+    border: 1px solid #C7D2FE !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    padding: 2px 8px !important;
+    margin: 2px !important;
+}
+
+/* Filters / Group By dropdowns */
+.o_control_panel .o_dropdown_toggler_btn,
+.o_control_panel .o_filters_menu_button,
+.o_control_panel .o_group_by_menu_button,
+.o_control_panel .o_favorites_menu_button {
+    background: #fff !important;
+    color: #475569 !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 7px 12px !important;
+    transition: all .12s ease;
+}
+.o_control_panel .o_dropdown_toggler_btn:hover,
+.o_control_panel .o_filters_menu_button:hover,
+.o_control_panel .o_group_by_menu_button:hover,
+.o_control_panel .o_favorites_menu_button:hover {
+    background: #EEF2FF !important;
+    border-color: #C7D2FE !important;
+    color: #4F46E5 !important;
+}
+
+
+/* ─── GLOBAL LIST VIEW STYLING ──────────────────────────────────── */
+.o_list_view {
+    background: #fff !important;
+    margin: 16px 22px !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05) !important;
+    overflow: hidden;
+}
+.o_list_view > table {
+    margin: 0 !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+.o_list_view thead th {
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+    color: #475569 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-bottom: 2px solid #E2E8F0 !important;
+    border-top: none !important;
+    padding: 13px 12px !important;
+    line-height: 1.25;
+}
+.o_list_view thead th:first-child { padding-left: 20px !important; }
+.o_list_view thead th:last-child { padding-right: 20px !important; }
+
+.o_list_view tbody tr {
+    transition: background .12s ease, box-shadow .12s ease;
+    border-bottom: 1px solid #F1F5F9 !important;
+}
+.o_list_view tbody tr:nth-child(even) { background: #FAFBFD; }
+.o_list_view tbody tr:hover {
+    background: #EEF2FF !important;
+    box-shadow: inset 4px 0 0 #4F46E5;
+}
+.o_list_view tbody tr.o_selected_row {
+    background: #EEF2FF !important;
+    box-shadow: inset 4px 0 0 #4F46E5;
+}
+.o_list_view tbody td {
+    padding: 12px !important;
+    color: #0F172A !important;
+    font-size: 13px !important;
+    vertical-align: middle !important;
+    border-top: none !important;
+}
+.o_list_view tbody td:first-child { padding-left: 20px !important; }
+.o_list_view tbody td:last-child { padding-right: 20px !important; }
+
+.o_list_view tfoot {
+    background: #F8FAFC !important;
+    border-top: 2px solid #E2E8F0 !important;
+}
+.o_list_view tfoot td {
+    padding: 13px 12px !important;
+    font-weight: 800 !important;
+    color: #4F46E5 !important;
+    font-size: 13px !important;
+}
+
+/* List view scrollbar polish */
+.o_list_view .table-responsive {
+    background: transparent !important;
+}
+
+/* List view group headers */
+.o_list_view tbody tr.o_group_header {
+    background: linear-gradient(180deg, #EEF2FF 0%, #E0E7FF 100%) !important;
+    box-shadow: none !important;
+}
+.o_list_view tbody tr.o_group_header td {
+    color: #4338CA !important;
+    font-weight: 800 !important;
+    font-size: 12px !important;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+
+/* ─── GLOBAL FORM VIEW STYLING ──────────────────────────────────── */
+.o_form_view {
+    background: #F4F6FA !important;
+}
+.o_form_view .o_form_sheet_bg {
+    background: #F4F6FA !important;
+    padding: 18px 22px !important;
+}
+.o_form_view .o_form_sheet {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05) !important;
+    max-width: 1180px !important;
+    padding: 22px 26px !important;
+}
+
+/* Statusbar */
+.o_form_view .o_form_statusbar {
+    background: #fff !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    padding: 10px 22px !important;
+    margin-bottom: 0 !important;
+}
+.o_form_view .o_statusbar_status > .btn {
+    background: #F1F5F9 !important;
+    color: #94A3B8 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-right: 6px !important;
+}
+.o_form_view .o_statusbar_status > .btn.btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.28);
+}
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 7px 14px !important;
+    margin-right: 6px !important;
+    border: 1px solid transparent !important;
+    transition: all .15s ease;
+}
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.24);
+}
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn-success {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(16,185,129,.24);
+}
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn-warning {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(245,158,11,.24);
+}
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn-danger {
+    background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(239,68,68,.24);
+}
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn-secondary,
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn-default {
+    background: #fff !important;
+    color: #475569 !important;
+    border: 1px solid #E2E8F0 !important;
+}
+.o_form_view .o_form_statusbar .o_statusbar_buttons .btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* Title block */
+.o_form_view .oe_title h1,
+.o_form_view .oe_title h1 input {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #0F172A !important;
+    letter-spacing: -.02em !important;
+    margin: 0 0 6px !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/* Group separators */
+.o_form_view .o_horizontal_separator {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #4F46E5 !important;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-bottom: 2px solid #EEF2FF !important;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+}
+
+/* Inner group as subtle card */
+.o_form_view .o_group .o_inner_group {
+    background: #FAFBFD;
+    border: 1px solid #F1F5F9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+/* Field labels */
+.o_form_view .o_form_label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #64748B !important;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+/* Inputs */
+.o_form_view input.o_input,
+.o_form_view .o_input,
+.o_form_view textarea.o_input,
+.o_form_view select.o_input {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+    background: #fff !important;
+    color: #0F172A !important;
+    font-size: 13px !important;
+    transition: border-color .12s ease, box-shadow .12s ease;
+}
+.o_form_view input.o_input:focus,
+.o_form_view .o_input:focus,
+.o_form_view textarea.o_input:focus,
+.o_form_view select.o_input:focus {
+    border-color: #4F46E5 !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+    outline: none !important;
+}
+
+/* Many2one tag chips */
+.o_form_view .o_field_many2manytags .badge,
+.o_form_view .badge {
+    background: #EEF2FF !important;
+    color: #4F46E5 !important;
+    border: 1px solid #C7D2FE !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    padding: 3px 10px !important;
+}
+
+/* Notebook tabs */
+.o_form_view .o_notebook > .nav-tabs {
+    border-bottom: 2px solid #E5E7EB !important;
+    margin-bottom: 16px !important;
+}
+.o_form_view .o_notebook > .nav-tabs > li > a,
+.o_form_view .o_notebook > .nav-tabs .nav-link {
+    color: #64748B !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 10px 16px !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    margin-bottom: -2px !important;
+    background: transparent !important;
+    transition: all .12s ease;
+}
+.o_form_view .o_notebook > .nav-tabs > li.active > a,
+.o_form_view .o_notebook > .nav-tabs > li > a.active,
+.o_form_view .o_notebook > .nav-tabs .nav-link.active {
+    color: #4F46E5 !important;
+    border-bottom-color: #4F46E5 !important;
+    background: transparent !important;
+}
+.o_form_view .o_notebook > .nav-tabs > li > a:hover {
+    color: #4F46E5 !important;
+}
+
+/* Embedded one2many tables */
+.o_form_view .o_field_one2many .o_list_view {
+    margin: 0 !important;
+    border-radius: 10px !important;
+}
+.o_form_view .o_field_one2many table thead th {
+    background: #F8FAFC !important;
+    color: #64748B !important;
+    font-size: 11px !important;
+}
+
+/* Progress bars */
+.o_form_view .o_progressbar,
+.o_progressbar {
+    height: 10px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 120px;
+}
+.o_form_view .o_progressbar_complete,
+.o_progressbar_complete {
+    background: linear-gradient(90deg, #4F46E5 0%, #06B6D4 100%) !important;
+    border-radius: 999px;
+    height: 100%;
+}
+.o_progressbar_value {
+    font-weight: 700 !important;
+    color: #0F172A !important;
+}
+
+/* Chatter card */
+.o_form_view .oe_chatter,
+.oe_chatter {
+    margin-top: 18px !important;
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05) !important;
+    padding: 14px 18px !important;
+}
+.o_form_view .oe_chatter .o_chatter_topbar,
+.oe_chatter .o_chatter_topbar {
+    border-bottom: 1px solid #F1F5F9 !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 10px !important;
+}
+.o_form_view .oe_chatter .o_chatter_topbar .btn {
+    border-radius: 8px !important;
+    background: #F8FAFC !important;
+    color: #475569 !important;
+    border: 1px solid #E2E8F0 !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+    margin-right: 6px;
+}
+.o_form_view .oe_chatter .o_chatter_topbar .btn:hover {
+    background: #EEF2FF !important;
+    color: #4F46E5 !important;
+    border-color: #C7D2FE !important;
+}
+
+/* Stat buttons (button_box) */
+.o_form_view .oe_button_box .oe_stat_button {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    margin: 0 6px 6px 0 !important;
+    transition: all .15s ease;
+}
+.o_form_view .oe_button_box .oe_stat_button:hover {
+    background: #EEF2FF !important;
+    border-color: #C7D2FE !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(79,70,229,.18);
+}
+.o_form_view .oe_button_box .oe_stat_button .o_stat_value {
+    color: #4F46E5 !important;
+    font-weight: 800 !important;
+}
+.o_form_view .oe_button_box .oe_stat_button .o_stat_text {
+    color: #64748B !important;
+    font-weight: 600 !important;
+}
+
+
+/* ─── GLOBAL KANBAN VIEW STYLING ────────────────────────────────── */
+.o_kanban_view {
+    background: #F4F6FA !important;
+    padding: 18px 22px !important;
+}
+.o_kanban_view .o_kanban_record {
+    border-radius: 12px !important;
+    border: 1px solid #E5E7EB !important;
+    background: #fff !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.04) !important;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.o_kanban_view .o_kanban_record:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(79,70,229,.18) !important;
+    border-color: #C7D2FE !important;
+}
+.o_kanban_view .o_kanban_group .o_kanban_header_title {
+    color: #475569 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: 12px !important;
+}
+.o_kanban_view.o_kanban_grouped {
+    padding-top: 8px !important;
+}
+.o_kanban_view .o_column_quick_create .o_quick_create_folded,
+.o_kanban_view .o_column_quick_create .o_quick_create_unfolded {
+    background: #fff !important;
+    border: 1px dashed #C7D2FE !important;
+    border-radius: 12px !important;
+    color: #4F46E5 !important;
+    font-weight: 600 !important;
+}
+
+
+/* ─── GLOBAL SEARCH PANEL / MODAL DIALOGS ───────────────────────── */
+.modal-content {
+    border: 1px solid #E5E7EB !important;
+    border-radius: 14px !important;
+    box-shadow: 0 24px 60px -12px rgba(15,23,42,.32) !important;
+}
+.modal-header {
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    border-radius: 14px 14px 0 0 !important;
+    padding: 14px 20px !important;
+}
+.modal-title {
+    color: #0F172A !important;
+    font-weight: 800 !important;
+    font-size: 16px !important;
+    letter-spacing: -.01em;
+}
+.modal-footer {
+    border-top: 1px solid #F1F5F9 !important;
+    padding: 14px 20px !important;
+}
+.modal-footer .btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 7px 14px !important;
+    border: 1px solid transparent !important;
+}
+.modal-footer .btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.24);
+}
+.modal-footer .btn-default,
+.modal-footer .btn-secondary {
+    background: #fff !important;
+    color: #475569 !important;
+    border: 1px solid #E2E8F0 !important;
+}
+
+
+/* ─── GLOBAL DROPDOWNS (filters, group-by, action) ─────────────── */
+.dropdown-menu {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 10px !important;
+    box-shadow: 0 14px 32px -10px rgba(15,23,42,.18) !important;
+    padding: 6px !important;
+    margin-top: 4px !important;
+}
+.dropdown-menu > li > a,
+.dropdown-menu .dropdown-item {
+    color: #334155 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    transition: all .12s ease;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu > li.active > a {
+    background: #EEF2FF !important;
+    color: #4F46E5 !important;
+}
+.dropdown-menu .divider,
+.dropdown-menu .dropdown-divider {
+    background: #F1F5F9 !important;
+    margin: 4px 0 !important;
+}
+
+
+/* ─── GLOBAL CALENDAR / GRAPH / PIVOT ───────────────────────────── */
+.o_calendar_view,
+.o_graph_view,
+.o_pivot_view {
+    background: #fff !important;
+    margin: 16px 22px !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05) !important;
+    padding: 18px !important;
+    overflow: hidden;
+}
+
+/* Calendar header */
+.o_calendar_view .fc-toolbar {
+    margin-bottom: 14px !important;
+}
+.o_calendar_view .fc-toolbar h2 {
+    color: #0F172A !important;
+    font-weight: 800 !important;
+    letter-spacing: -.01em;
+}
+.o_calendar_view .fc-button {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    margin: 0 2px !important;
+    padding: 6px 12px !important;
+}
+.o_calendar_view .fc-button:hover,
+.o_calendar_view .fc-button.fc-state-active {
+    background: #4F46E5 !important;
+    color: #fff !important;
+    border-color: #4F46E5 !important;
+}
+.o_calendar_view .fc-event {
+    background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    padding: 2px 6px !important;
+    box-shadow: 0 2px 6px rgba(79,70,229,.22);
+}
+
+/* Pivot table */
+.o_pivot_view table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+.o_pivot_view table thead th,
+.o_pivot_view table .o_pivot_header_cell_opened,
+.o_pivot_view table .o_pivot_header_cell_closed {
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+    color: #475569 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border: 1px solid #E2E8F0 !important;
+}
+.o_pivot_view table tbody td {
+    border: 1px solid #F1F5F9 !important;
+    padding: 8px 12px !important;
+}
+.o_pivot_view table tbody tr:hover td {
+    background: #EEF2FF !important;
+}
+
+
+/* ─── GLOBAL CHIP / TAG STATES (decoration colors) ──────────────── */
+.o_list_view tbody tr.text-success td { color: #047857 !important; }
+.o_list_view tbody tr.text-warning td { color: #B45309 !important; }
+.o_list_view tbody tr.text-danger  td { color: #B91C1C !important; }
+.o_list_view tbody tr.text-info    td { color: #1D4ED8 !important; }
+.o_list_view tbody tr.text-muted   td { color: #94A3B8 !important; }
+
+
+/* ─── GLOBAL SCROLLBARS (webkit) ────────────────────────────────── */
+.o_web_client ::-webkit-scrollbar { width: 10px; height: 10px; }
+.o_web_client ::-webkit-scrollbar-track { background: #F1F5F9; }
+.o_web_client ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 999px;
+    border: 2px solid #F1F5F9;
+}
+.o_web_client ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+
+/* ─── GLOBAL BUTTON RESET ───────────────────────────────────────── */
+.o_web_client .btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+    border: none;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(79,70,229,.24);
+}
+.o_web_client .btn-primary:hover,
+.o_web_client .btn-primary:focus {
+    background: linear-gradient(135deg, #4338CA 0%, #1D4ED8 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 14px rgba(79,70,229,.34);
+    transform: translateY(-1px);
+}
+.o_web_client .btn-success {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    border: none;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(16,185,129,.24);
+}
+.o_web_client .btn-warning {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    border: none;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(245,158,11,.24);
+}
+.o_web_client .btn-danger {
+    background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+    border: none;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(239,68,68,.24);
+}
+
+
+/* ─── LOGIN PAGE THEME ─────────────────────────────────────────── */
+body.o_database_list,
+.oe_single_form_container,
+.oe_login_form {
+    background: linear-gradient(135deg, #1E293B 0%, #312E81 100%) !important;
+}
+.oe_login_form {
+    background: #fff !important;
+    border-radius: 14px !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: 0 24px 60px -12px rgba(15,23,42,.42) !important;
+    padding: 28px !important;
+}
+.oe_login_form .btn-primary {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    box-shadow: 0 4px 10px rgba(79,70,229,.28);
+}
+
+
+/* ─── Dashboard module overrides — keep as-is, but match bg ───── */
+.o_cement_dash,
+.o_kpi_kanban.o_kanban_view {
+    background: #F4F6FA !important;
+}
+
+
+/* =====================================================================
+   PLANNING ROTATIONS CALENDAR — Modern UI/UX, scoped to this page only
+   Design rules followed:
+   - High contrast (WCAG AA): white text on solid colored event chips
+   - Visual hierarchy: bold day numbers, uppercase headers, clear sections
+   - Consistent spacing (multiples of 4px), 12-16px border-radius
+   - Subtle weekend tint (Sat/Sun in red, Western convention)
+   - Plum primary (#6B2C5F) — single accent for this page only
+   - No gradient backgrounds on events (clean, scannable)
+   - Hidden W (week-number) column for cleaner 7-day grid
+   ===================================================================== */
+
+/* Page background — clean off-white */
+.o_action_manager:has(.o_rotation_calendar),
+.o_calendar_view.o_rotation_calendar {
+    background: #F8FAFC !important;
+}
+
+/* ─── Card wrap ────────────────────────────────────────────────── */
+.o_calendar_view.o_rotation_calendar {
+    background: #fff !important;
+    margin: 18px 22px !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 16px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.05), 0 12px 32px -18px rgba(107,44,95,.18) !important;
+    padding: 24px 28px !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    overflow: visible;
+}
+
+/* Hide week-number column completely */
+.o_calendar_view.o_rotation_calendar .fc-week-number,
+.o_calendar_view.o_rotation_calendar th.fc-week-number,
+.o_calendar_view.o_rotation_calendar td.fc-week-number,
+.o_calendar_view.o_rotation_calendar .fc-axis.fc-week-number {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+/* ─── Control panel for this page (plum primary buttons) ───────── */
+.o_action_manager:has(.o_rotation_calendar) .o_control_panel {
+    background: #fff !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    padding: 12px 24px !important;
+}
+.o_action_manager:has(.o_rotation_calendar) .o_control_panel .breadcrumb > li > a {
+    color: #6B2C5F !important;
+}
+.o_action_manager:has(.o_rotation_calendar) .o_control_panel .o_cp_buttons .btn-primary,
+.o_action_manager:has(.o_rotation_calendar) .o_control_panel .o_cp_buttons .o_form_button_create,
+.o_action_manager:has(.o_rotation_calendar) .o_control_panel .o_cp_buttons .o_list_button_add {
+    background: linear-gradient(135deg, #6B2C5F 0%, #8B3A7A 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 8px 16px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 14px rgba(107,44,95,.30) !important;
+}
+.o_action_manager:has(.o_rotation_calendar) .o_control_panel .o_cp_switch_buttons label.active,
+.o_action_manager:has(.o_rotation_calendar) .o_control_panel .o_cp_switch_buttons .btn.active {
+    background: #6B2C5F !important;
+    border-color: #6B2C5F !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(107,44,95,.24) !important;
+}
+
+/* ─── FullCalendar toolbar ──────────────────────────────────────── */
+.o_calendar_view.o_rotation_calendar .fc-toolbar {
+    margin: 0 0 24px !important;
+    padding: 0 0 18px;
+    border-bottom: 1px solid #F1F5F9;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    min-height: 50px;
+}
+.o_calendar_view.o_rotation_calendar .fc-toolbar h2 {
+    color: #0F172A !important;
+    font-weight: 800 !important;
+    font-size: 22px !important;
+    letter-spacing: -.02em !important;
+    margin: 0 16px 0 0 !important;
+    line-height: 1.2 !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-toolbar .fc-left,
+.o_calendar_view.o_rotation_calendar .fc-toolbar .fc-right,
+.o_calendar_view.o_rotation_calendar .fc-toolbar .fc-center {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Nav buttons (prev / today / next) */
+.o_calendar_view.o_rotation_calendar .fc-button {
+    background: #fff !important;
+    background-image: none !important;
+    border: 1px solid #E5E7EB !important;
+    color: #1E1B2E !important;
+    font-family: inherit !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    border-radius: 10px !important;
+    padding: 8px 14px !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 36px;
+    text-shadow: none !important;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04) !important;
+    transition: all .15s ease !important;
+    text-transform: capitalize !important;
+    line-height: 1.2 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+.o_calendar_view.o_rotation_calendar .fc-button .fc-icon {
+    color: #475569 !important;
+    font-size: 14px !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-button:hover {
+    background: #FAF5F4 !important;
+    border-color: #D4B8CD !important;
+    color: #6B2C5F !important;
+    transform: translateY(-1px);
+}
+.o_calendar_view.o_rotation_calendar .fc-button:hover .fc-icon { color: #6B2C5F !important; }
+.o_calendar_view.o_rotation_calendar .fc-button-today { min-width: 84px; }
+
+/* View switcher tabs (Month/Week/Day) — underlined */
+.o_calendar_view.o_rotation_calendar .fc-button-month,
+.o_calendar_view.o_rotation_calendar .fc-button-agendaWeek,
+.o_calendar_view.o_rotation_calendar .fc-button-agendaDay,
+.o_calendar_view.o_rotation_calendar .fc-button-basicWeek,
+.o_calendar_view.o_rotation_calendar .fc-button-basicDay {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #64748B !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    padding: 10px 18px !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    min-height: 0;
+}
+.o_calendar_view.o_rotation_calendar .fc-button-month:hover,
+.o_calendar_view.o_rotation_calendar .fc-button-agendaWeek:hover,
+.o_calendar_view.o_rotation_calendar .fc-button-agendaDay:hover,
+.o_calendar_view.o_rotation_calendar .fc-button-basicWeek:hover,
+.o_calendar_view.o_rotation_calendar .fc-button-basicDay:hover {
+    color: #6B2C5F !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    transform: none;
+}
+.o_calendar_view.o_rotation_calendar .fc-button-month.fc-state-active,
+.o_calendar_view.o_rotation_calendar .fc-button-agendaWeek.fc-state-active,
+.o_calendar_view.o_rotation_calendar .fc-button-agendaDay.fc-state-active,
+.o_calendar_view.o_rotation_calendar .fc-button-basicWeek.fc-state-active,
+.o_calendar_view.o_rotation_calendar .fc-button-basicDay.fc-state-active {
+    color: #6B2C5F !important;
+    background: transparent !important;
+    border-bottom: 2px solid #6B2C5F !important;
+    box-shadow: none !important;
+}
+
+/* ─── Calendar grid wrap ────────────────────────────────────────── */
+.o_calendar_view.o_rotation_calendar .fc-view {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+.o_calendar_view.o_rotation_calendar .fc-view > table {
+    border: none !important;
+    border-collapse: collapse !important;
+}
+
+/* Day-of-week header row */
+.o_calendar_view.o_rotation_calendar thead .fc-day-header,
+.o_calendar_view.o_rotation_calendar .fc-head .fc-day-header {
+    background: #F8FAFC !important;
+    color: #64748B !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    padding: 14px 12px !important;
+    border: none !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    text-align: center !important;
+}
+.o_calendar_view.o_rotation_calendar thead .fc-day-header.fc-sat,
+.o_calendar_view.o_rotation_calendar thead .fc-day-header.fc-sun,
+.o_calendar_view.o_rotation_calendar .fc-head .fc-day-header.fc-sat,
+.o_calendar_view.o_rotation_calendar .fc-head .fc-day-header.fc-sun {
+    color: #B91C1C !important;
+    background: #FEF2F2 !important;
+}
+
+/* Day cells */
+.o_calendar_view.o_rotation_calendar .fc-row {
+    min-height: 110px !important;
+}
+.o_calendar_view.o_rotation_calendar td.fc-day,
+.o_calendar_view.o_rotation_calendar .fc-day-top {
+    border-color: #F1F5F9 !important;
+    background: #fff;
+    transition: background .12s ease;
+}
+
+/* Weekend tint (subtle red, professional) */
+.o_calendar_view.o_rotation_calendar td.fc-sat,
+.o_calendar_view.o_rotation_calendar td.fc-sun {
+    background: #FEF2F2 !important;
+}
+.o_calendar_view.o_rotation_calendar td.fc-day:hover {
+    background: #FAF5F4 !important;
+    cursor: pointer;
+}
+.o_calendar_view.o_rotation_calendar td.fc-sat:hover,
+.o_calendar_view.o_rotation_calendar td.fc-sun:hover {
+    background: #FEE2E2 !important;
+}
+
+/* Day numbers — clean top-right alignment */
+.o_calendar_view.o_rotation_calendar .fc-day-top {
+    text-align: right;
+}
+.o_calendar_view.o_rotation_calendar .fc-day-number {
+    color: #1E1B2E !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+    float: right !important;
+    text-decoration: none !important;
+    line-height: 1 !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-other-month .fc-day-number,
+.o_calendar_view.o_rotation_calendar .fc-day-top.fc-other-month .fc-day-number {
+    color: #CBD5E1 !important;
+    opacity: 1 !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-sat .fc-day-number,
+.o_calendar_view.o_rotation_calendar .fc-sun .fc-day-number {
+    color: #B91C1C !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-sat.fc-other-month .fc-day-number,
+.o_calendar_view.o_rotation_calendar .fc-sun.fc-other-month .fc-day-number {
+    color: #FCA5A5 !important;
+}
+
+/* Today — clean plum filled circle indicator */
+.o_calendar_view.o_rotation_calendar td.fc-today {
+    background: #FAF5F4 !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-today .fc-day-number {
+    background: #6B2C5F !important;
+    color: #fff !important;
+    width: 26px !important;
+    height: 26px !important;
+    line-height: 26px !important;
+    border-radius: 50% !important;
+    text-align: center !important;
+    padding: 0 !important;
+    margin: 6px 8px 0 0 !important;
+    font-weight: 800 !important;
+    font-size: 12px !important;
+    box-shadow: 0 4px 10px rgba(107,44,95,.32);
+    display: inline-block !important;
+    float: right !important;
+}
+
+/* ─── EVENT CHIPS — solid colors, white text, high contrast ────── */
+/* Strong override of Odoo's gradient backgrounds */
+.o_calendar_view.o_rotation_calendar .fc-event,
+.o_calendar_view.o_rotation_calendar .fc-event[style] {
+    background: #6B2C5F !important;
+    background-image: none !important;
+    border: none !important;
+    border-left: none !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+    margin: 2px 6px !important;
+    box-shadow: 0 1px 2px rgba(15,23,42,.08) !important;
+    line-height: 1.4 !important;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all .15s ease !important;
+    text-shadow: none !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-event:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.10);
+    box-shadow: 0 4px 10px rgba(15,23,42,.20) !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-event .fc-content,
+.o_calendar_view.o_rotation_calendar .fc-event .fc-title,
+.o_calendar_view.o_rotation_calendar .fc-event .fc-time,
+.o_calendar_view.o_rotation_calendar .fc-event * {
+    color: #fff !important;
+    background: transparent !important;
+    background-image: none !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-event .fc-title {
+    font-weight: 700 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Per-group SOLID colors — covers all 24 Odoo color indexes (cycles 12) */
+/* Strong overrides: kill default opacity:0.7, gradient, border-color */
+.o_calendar_view.o_rotation_calendar .fc-event[class*="o_calendar_color_"],
+.o_calendar_view.o_rotation_calendar .fc-event[class*="o_calendar_color_"] > div {
+    opacity: 1 !important;
+    background-image: none !important;
+    color: #fff !important;
+}
+
+/* Index → color mapping (12 distinct colors, high contrast, cycle for 13-24) */
+/* GROUP 1: Emerald green */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_1,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_13 {
+    background: #059669 !important;
+    background-color: #059669 !important;
+    border-color: #047857 !important;
+}
+/* GROUP 2: Amber orange */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_2,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_14 {
+    background: #D97706 !important;
+    background-color: #D97706 !important;
+    border-color: #B45309 !important;
+}
+/* GROUP 3: Indigo */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_3,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_15 {
+    background: #4F46E5 !important;
+    background-color: #4F46E5 !important;
+    border-color: #4338CA !important;
+}
+/* GROUP 4: Pink */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_4,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_16 {
+    background: #DB2777 !important;
+    background-color: #DB2777 !important;
+    border-color: #BE185D !important;
+}
+/* GROUP 5: Cyan */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_5,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_17 {
+    background: #0891B2 !important;
+    background-color: #0891B2 !important;
+    border-color: #0E7490 !important;
+}
+/* GROUP 6: Red — used by group "A" (index 6) */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_6,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_18 {
+    background: #DC2626 !important;
+    background-color: #DC2626 !important;
+    border-color: #B91C1C !important;
+}
+/* GROUP 7: Violet */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_7,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_19 {
+    background: #7C3AED !important;
+    background-color: #7C3AED !important;
+    border-color: #6D28D9 !important;
+}
+/* GROUP 8: Lime */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_8,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_20 {
+    background: #65A30D !important;
+    background-color: #65A30D !important;
+    border-color: #4D7C0F !important;
+}
+/* GROUP 9: Sky blue */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_9,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_21 {
+    background: #0284C7 !important;
+    background-color: #0284C7 !important;
+    border-color: #0369A1 !important;
+}
+/* GROUP 10: Fuchsia */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_10,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_22 {
+    background: #C026D3 !important;
+    background-color: #C026D3 !important;
+    border-color: #A21CAF !important;
+}
+/* GROUP 11: Teal — used by group "B" (index 11) */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_11,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_23 {
+    background: #0D9488 !important;
+    background-color: #0D9488 !important;
+    border-color: #0F766E !important;
+}
+/* GROUP 12: Slate dark */
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_12,
+.o_calendar_view.o_rotation_calendar .fc-event.o_calendar_color_24 {
+    background: #475569 !important;
+    background-color: #475569 !important;
+    border-color: #334155 !important;
+}
+
+/* Same color mapping for sidebar filter dots */
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_1,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_13 .o_cw_filter_color { background: #059669 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_2,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_14 .o_cw_filter_color { background: #D97706 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_3,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_15 .o_cw_filter_color { background: #4F46E5 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_4,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_16 .o_cw_filter_color { background: #DB2777 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_5,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_17 .o_cw_filter_color { background: #0891B2 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_6,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_18 .o_cw_filter_color { background: #DC2626 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_7,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_19 .o_cw_filter_color { background: #7C3AED !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_8,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_20 .o_cw_filter_color { background: #65A30D !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_9,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_21 .o_cw_filter_color { background: #0284C7 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_10,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_22 .o_cw_filter_color { background: #C026D3 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_11,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_23 .o_cw_filter_color { background: #0D9488 !important; }
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_12,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.o_calendar_color_24 .o_cw_filter_color { background: #475569 !important; }
+
+/* "+N more" pill */
+.o_calendar_view.o_rotation_calendar .fc-more {
+    color: #6B2C5F !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 3px 8px;
+    background: #FAF5F4;
+    border-radius: 6px;
+    margin: 2px 6px;
+    display: inline-block;
+}
+.o_calendar_view.o_rotation_calendar .fc-more:hover {
+    background: #6B2C5F !important;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-more-popover {
+    border: 1px solid #E5E7EB !important;
+    border-radius: 12px !important;
+    box-shadow: 0 24px 60px -12px rgba(15,23,42,.32) !important;
+    padding: 0 !important;
+}
+.o_calendar_view.o_rotation_calendar .fc-more-popover .fc-header {
+    background: linear-gradient(135deg, #6B2C5F 0%, #8B3A7A 100%) !important;
+    color: #fff !important;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 10px 14px !important;
+    font-weight: 800 !important;
+}
+
+/* ─── Right sidebar (mini-cal + group filters) ─────────────────── */
+.o_calendar_view.o_rotation_calendar .o_calendar_sidebar_container,
+.o_calendar_view.o_rotation_calendar .o_calendar_sidebar {
+    background: #FAFBFD !important;
+    border-left: 1px solid #F1F5F9 !important;
+    padding: 16px !important;
+}
+
+/* Mini calendar (jQuery UI datepicker) */
+.o_calendar_view.o_rotation_calendar .ui-datepicker {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.04) !important;
+    width: 100% !important;
+    font-family: inherit !important;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker-header {
+    background: transparent !important;
+    border: none !important;
+    padding: 4px 0 8px !important;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker-title {
+    color: #0F172A !important;
+    font-weight: 800 !important;
+    font-size: 13px !important;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker-prev,
+.o_calendar_view.o_rotation_calendar .ui-datepicker-next {
+    background: #F8FAFC !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 8px !important;
+    color: #6B2C5F !important;
+    cursor: pointer;
+    width: 26px;
+    height: 26px;
+    top: 4px;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker-prev:hover,
+.o_calendar_view.o_rotation_calendar .ui-datepicker-next:hover {
+    background: #6B2C5F !important;
+    color: #fff !important;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker th {
+    color: #94A3B8 !important;
+    font-weight: 700 !important;
+    font-size: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 6px 0 !important;
+    border: none !important;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker td {
+    padding: 1px !important;
+    border: none !important;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker td a,
+.o_calendar_view.o_rotation_calendar .ui-datepicker td span {
+    background: transparent !important;
+    border: none !important;
+    color: #475569 !important;
+    text-align: center !important;
+    padding: 6px 0 !important;
+    border-radius: 50% !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    transition: all .12s ease;
+    display: block;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker td a:hover {
+    background: #FAF5F4 !important;
+    color: #6B2C5F !important;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker td.ui-datepicker-current-day a,
+.o_calendar_view.o_rotation_calendar .ui-datepicker .ui-state-active {
+    background: #6B2C5F !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 10px rgba(107,44,95,.32);
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker td.ui-datepicker-today a {
+    border: 2px solid #6B2C5F !important;
+    color: #6B2C5F !important;
+    font-weight: 800 !important;
+}
+.o_calendar_view.o_rotation_calendar .ui-datepicker td.ui-datepicker-week-end a,
+.o_calendar_view.o_rotation_calendar .ui-datepicker td.ui-datepicker-week-end span {
+    color: #B91C1C !important;
+}
+
+/* Group filter section title */
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_label,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter h3,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter > strong {
+    color: #94A3B8 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin: 18px 0 10px !important;
+    border: none !important;
+    display: block;
+}
+
+/* Filter items (groups) */
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_items .o_calendar_filter_item,
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 8px !important;
+    color: #0F172A !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    display: flex !important;
+    align-items: center;
+    cursor: pointer;
+    transition: all .12s ease;
+}
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item:hover {
+    border-color: #D4B8CD !important;
+    background: #FAF5F4 !important;
+    transform: translateX(2px);
+}
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item.active {
+    border-color: #6B2C5F !important;
+    box-shadow: 0 4px 10px rgba(107,44,95,.10);
+}
+.o_calendar_view.o_rotation_calendar .o_calendar_filter_item .o_cw_filter_color {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50% !important;
+    margin-right: 12px !important;
+    flex-shrink: 0;
+}
+
+/* ─── Search bar override for this page ────────────────────────── */
+.o_action_manager:has(.o_rotation_calendar) .o_searchview {
+    background: #fff !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 999px !important;
+    padding: 6px 16px !important;
+    min-width: 280px;
+}
+.o_action_manager:has(.o_rotation_calendar) .o_searchview:focus-within {
+    border-color: #6B2C5F !important;
+    box-shadow: 0 0 0 3px rgba(107,44,95,.12) !important;
+}
+.o_action_manager:has(.o_rotation_calendar) .o_searchview .o_searchview_facet {
+    background: #FAF5F4 !important;
+    color: #6B2C5F !important;
+    border: 1px solid #D4B8CD !important;
+    border-radius: 6px !important;
+}
+

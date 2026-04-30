@@ -8,8 +8,10 @@
             <field name="model">cement.daily.report</field>
             <field name="arch" type="xml">
                 <tree string="Rapports Journaliers"
+                      class="o_cement_tree"
                       decoration-success="state == 'generated'"
                       decoration-info="state == 'sent'"
+                      decoration-warning="state == 'started'"
                       decoration-muted="state == 'draft'">
                     <field name="name"/>
                     <field name="date"/>
@@ -29,7 +31,7 @@
             <field name="name">cement.daily.report.form</field>
             <field name="model">cement.daily.report</field>
             <field name="arch" type="xml">
-                <form string="Rapport Journalier de Production">
+                <form string="Rapport Journalier de Production" class="o_cement_form">
                     <header>
                         <button name="action_generate_pdf"
                                 string="Générer / Regénérer PDF"
@@ -37,7 +39,7 @@
                                 class="btn-primary"
                                 groups="cement_production_register.group_cement_chef_service"/>
                         <field name="state" widget="statusbar"
-                               statusbar_visible="draft,generated,sent"/>
+                               statusbar_visible="draft,started,generated,sent"/>
                     </header>
                     <sheet>
                         <group>
@@ -46,6 +48,7 @@
                                 <field name="date"/>
                                 <field name="line_id"/>
                                 <field name="generation_date" readonly="1"/>
+                                <field name="is_started" readonly="1"/>
                             </group>
                             <group string="Totaux Journaliers">
                                 <field name="total_production_day" readonly="1"/>
@@ -98,6 +101,8 @@
                     <field name="name"/>
                     <field name="date"/>
                     <field name="line_id"/>
+                    <filter string="Démarrés" name="started"
+                            domain="[('state', '=', 'started')]"/>
                     <filter string="Générés" name="generated"
                             domain="[('state', 'in', ['generated', 'sent'])]"/>
                     <filter string="Ce Mois" name="this_month"
